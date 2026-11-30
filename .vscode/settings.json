@@ -2,5 +2,24 @@
     "java.debug.settings.onBuildFailureProceed": true,
     "java.compile.nullAnalysis.mode": "disabled",
     "java.configuration.updateBuildConfiguration": "interactive",
-
+    "displayTodos.enable": true,
+    "displayTodos.exclude": [
+        "**/node_modules/**",
+        "**/.git/**",
+        "**/dist/**",
+        "**/build/**",
+        "**/out/**",
+        "**/.next/**",
+        "**/.yarn/**",
+        "**/vendor/**",
+        "**/bin/**",
+        "**/obj/**",
+        "**/target/**",
+        "**/coverage/**",
+        "**/android/**",
+        "**/*.java"
+    ],
+    "[java]": {
+        "displayTodos.enable": false
+    }
 }

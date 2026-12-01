@@ -2,10 +2,16 @@ package org.kirya343.playlist.service;
 
 import java.util.Optional;
 
+import org.kirya343.playlist.datasource.PlaylistSpecification;
 import org.kirya343.playlist.datasource.model.Playlist;
 import org.kirya343.playlist.datasource.repository.PlaylistRepository;
+import org.kirya343.playlist.dto.PlaylistDTO;
+import org.kirya343.playlist.dto.PlaylistsRequest;
 import org.kirya343.playlist.enums.PlaylistType;
 import org.kirya343.user.datasource.UserRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import lombok.RequiredArgsConstructor;
@@ -30,6 +36,21 @@ public class PlaylistQueryService {
         }
 
         return playlist.get();
+    }
+
+    public Page<PlaylistDTO> getPlaylistsPage(PlaylistsRequest request) {
+        if (request == null) return null;
+        
+        Page<Playlist> result = playlistRepository.findAll(
+            PlaylistSpecification.search(request.query()),
+            PageRequest.of(
+                request.page(), 
+                request.size(), 
+                Sort.by("title").ascending()
+            )
+        );
+
+        return result.map(a -> PlaylistDTO.ofPlaylistShort(a));
     }
 
     public Playlist getOrCreateLikedPlaylist(Long ownerId) {

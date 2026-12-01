@@ -7,12 +7,15 @@ import org.kirya343.playlist.datasource.model.Playlist;
 import org.kirya343.playlist.enums.PlaylistType;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.transaction.annotation.Transactional;
 
-public interface PlaylistRepository extends JpaRepository<Playlist, Long> {
+public interface PlaylistRepository extends 
+        JpaRepository<Playlist, Long>,
+        JpaSpecificationExecutor<Playlist> {
 
     @Query("""
         SELECT ps.playlist

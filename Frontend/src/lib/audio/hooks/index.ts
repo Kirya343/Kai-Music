@@ -1,1 +1,1 @@
-export * from "./useLibrary"
+export * from "../../library/useLibrary"

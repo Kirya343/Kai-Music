@@ -1,14 +1,13 @@
-import { IAudio, useLibrary } from "@audio";
+import { IAudio } from "@audio";
 import { useMemo, useState } from "react";
 import styles from "./LibraryPage.module.scss"
 import AudioFileModal from "@/components/modals/AudioFileModal/AudioFileModal";
-import { CirclePlusIcon, CheckmarkIcon, CrossIcon } from "@/assets/icons";
 import LibraryTrack from "@/components/ui/track/variations/LibraryTrack";
 import SearchableLayout from "@/components/layout/SearchableLayout/SearchableLayout";
 import { usePlaybackPlaylist, usePlaybackState } from "@playback";
 import SelectableList from "@/components/ui/SelectableList/SelectableList";
 import Loader from "@/components/ui/Loader/Loader";
-import Pagination from "@/components/ui/Pagination/Pagination";
+import { useLibrary } from "@/lib/library/library.hooks";
 
 const LibraryPage = () => {
 
@@ -17,7 +16,9 @@ const LibraryPage = () => {
     const {
         setSearchQuery,
         searchQuery,
-        audiosPage, loading,
+        audiosPage, 
+        playlistsPage,
+        loading,
         page, setPage
     } = useLibrary();
 
@@ -38,7 +39,7 @@ const LibraryPage = () => {
             search={{ searchQuery, setSearchQuery, filteredList: audiosPage?.content || [] }}
         >
             
-            <Loader loadingActive={!loading && !audiosPage?.content}>
+            <Loader loadingActive={!loading}>
                 <SelectableList
                     className={styles.trackList}
                     data={(audiosPage?.content ?? [])

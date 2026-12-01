@@ -25,6 +25,8 @@
 
             "@common": ["./src/lib/common/index.ts"],
 
+            "@library": ["./src/lib/library/index.ts"],
+
             "@/*": ["./src/*"]
         },
 

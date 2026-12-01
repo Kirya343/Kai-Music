@@ -1,6 +1,8 @@
-import { IPage } from "@/lib/common/common.types";
-import { IAudio, audioService } from "@audio";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react"
+import * as api from "./library.api"
+import { IPage } from "@common"
+import { IAudio } from "@audio"
+import { Playlist } from "@playlist"
 
 /**
  * Controls data for audio library
@@ -12,6 +14,7 @@ import { useCallback, useEffect, useState } from "react";
 export const useLibrary = () => {
 
     const [audiosPage, setAudiosPage] = useState<IPage<IAudio> | null>(null)
+    const [playlistsPage, setPlaylistsPage] = useState<IPage<Playlist> | null>(null)
     
     /** List of current uploads */
     const [loading, setLoading] = useState<boolean>(true)
@@ -21,9 +24,14 @@ export const useLibrary = () => {
     
     const loadLibrary = useCallback(async (searchQuery: string, page: number) => {
         try {
-            const res = await audioService.loadLibrary(searchQuery, page, 50);
+            const res = await api.loadLibrary(searchQuery, page, 50);
 
-            setAudiosPage(res.data)
+            if (res.data.audios) {
+                setAudiosPage(res.data.audios)
+            }
+            if (res.data.playlists) {
+                setPlaylistsPage(res.data.playlists)
+            }
         } finally {
             setLoading(false)
         }
@@ -35,7 +43,7 @@ export const useLibrary = () => {
 
     return { 
         setSearchQuery, searchQuery,
-        audiosPage, loading,
+        audiosPage, playlistsPage, loading,
 
         page, setPage
     };

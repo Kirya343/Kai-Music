@@ -62,14 +62,6 @@ export default function MainPageContent({
 
     return (
         <div className={styles.mainColumn}>
-            {/* <section className={styles.welcome}>
-                <div className={styles.welcomeBadge}>Live Listening Spaces</div>
-                <h1>Welcome to Kai Music</h1>
-                <p>
-                    Kai Music connects friends through shared music experiences. Create rooms,
-                    listen together, and find new tracks with your community.
-                </p>
-            </section> */}
 
             {/* Статистика + текущий акцент */}
             <div className={styles.middleGrid}>
@@ -118,7 +110,7 @@ export default function MainPageContent({
                             size="lg"
                             rounded="lg"
                         />
-                        <div className={styles.spotlightInfo}>
+                        <div className={styles.info}>
                             <span className={styles.genrePill}>Synced Room Pick</span>
                             <strong className={styles.trackTitle}>BABY SAID</strong>
                             <span className={styles.trackArtist}>Måneskin</span>

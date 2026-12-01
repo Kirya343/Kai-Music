@@ -7,7 +7,7 @@ import java.util.stream.Collectors;
 import org.kirya343.audio.event.AudioDeletedEvent;
 import org.kirya343.audio.event.AudioUpdatedEvent;
 import org.kirya343.audio.event.AudioUploadedEvent;
-import org.kirya343.common.event.playback.QueueChangedEvent;
+import org.kirya343.playback.api.QueueChangedEvent;
 import org.kirya343.playlist.datasource.model.Playlist;
 import org.kirya343.playlist.datasource.model.QueueItem;
 import org.kirya343.playlist.datasource.repository.QueueItemRepository;

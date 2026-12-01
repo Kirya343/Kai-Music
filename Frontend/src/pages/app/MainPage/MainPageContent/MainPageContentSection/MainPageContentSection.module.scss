@@ -1,4 +1,6 @@
-.sectionBlock {
+@use "@/css/components/mixins/" as *;
+
+.section {
     padding: 1.25rem;
     border-radius: 1.15rem;
     display: flex;

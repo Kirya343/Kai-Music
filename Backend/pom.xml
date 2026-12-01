@@ -41,12 +41,14 @@
         <module>modules/audio</module>
         <module>modules/authorization</module>
         <module>modules/permission</module>
-        <module>modules/playback</module>
+        <module>modules/playback/api</module>
+        <module>modules/playback/core</module>
         <module>modules/playlist</module>
         <module>modules/presence</module>
         <module>modules/room</module>
         <module>modules/storage</module>
         <module>modules/user</module>
+        <module>modules/library</module>
         
         <module>infrastructure/diagnostics</module>
         <module>infrastructure/security</module>
@@ -80,13 +82,25 @@
 
             <dependency>
                 <groupId>org.kirya343</groupId>
-                <artifactId>playback</artifactId>
+                <artifactId>playback-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.kirya343</groupId>
+                <artifactId>playback-api</artifactId>
                 <version>${project.version}</version>
             </dependency>
 
             <dependency>
                 <groupId>org.kirya343</groupId>
                 <artifactId>playlist</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.kirya343</groupId>
+                <artifactId>library</artifactId>
                 <version>${project.version}</version>
             </dependency>
 

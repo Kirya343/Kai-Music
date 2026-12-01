@@ -19,7 +19,7 @@
 
         <dependency>
 			<groupId>org.kirya343</groupId>
-			<artifactId>playback</artifactId>
+			<artifactId>playback-core</artifactId>
 		</dependency>
 
         <dependency>

@@ -4,13 +4,41 @@ import { HTMLAttributes, ReactNode } from "react";
 
 interface MainPageContentSectionProps extends HTMLAttributes<HTMLDivElement> {
     children: ReactNode;
-    header: ReactNode;
+    title: string;
+    action?: ISectionAction;
+    headerContent?: ReactNode;
 }
 
-const MainPageContentSection = ({className, ...divProps}: MainPageContentSectionProps) => {
+interface ISectionAction {
+    title: string;
+    func?: () => void;
+}
+
+const MainPageContentSection = ({
+    className, 
+    title, 
+    action, 
+    children, 
+    headerContent,
+    ...divProps
+}: MainPageContentSectionProps) => {
+
     return (
-        <section className={clsx(styles.sectionBlock, className)} {...divProps}>
-            
+        <section className={clsx(styles.section, className)} {...divProps}>
+            <div className={styles.header}>
+                <h2>{title}</h2>
+                {action && (
+                    <button
+                        type="button"
+                        className={styles.action}
+                        onClick={action.func}
+                    >
+                        {action.title}
+                    </button>
+                )}
+                {headerContent}
+            </div>
+            {children}
         </section>
     )
 }

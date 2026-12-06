@@ -1,3 +1,5 @@
+group = "${rootProject.group}.infrastructure.security"
+
 dependencies {
     api(project(":common"))
 

@@ -6,8 +6,8 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
-import org.kirya343.security.services.AuthUserArgumentResolver;
-import org.kirya343.security.services.AuthenticationInterceptor;
+import org.kirya343.security.core.services.AuthUserArgumentResolver;
+import org.kirya343.security.core.services.AuthenticationInterceptor;
 
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;

@@ -3,8 +3,8 @@ import { test, expect } from "@playwright/test";
 test("switching tracks starts playback of the new track", async ({ page }) => {
     await page.goto("/app/room");
 
-    // TODO: авторизоваться, если это необходимо.
-    // TODO: подключиться к комнате, если это не происходит автоматически.
+    // NOTE: авторизоваться, если это необходимо.
+    // NOTE: подключиться к комнате, если это не происходит автоматически.
 
     // Выбираем первый трек.
     await page.getByTestId("mini-player")

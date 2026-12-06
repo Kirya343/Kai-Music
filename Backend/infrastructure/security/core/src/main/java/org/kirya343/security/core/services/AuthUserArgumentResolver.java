@@ -1,4 +1,4 @@
-package org.kirya343.security.services;
+package org.kirya343.security.core.services;
 
 import java.util.Optional;
 
@@ -13,7 +13,7 @@ import org.springframework.web.method.support.ModelAndViewContainer;
 import org.kirya343.security.api.annotations.parameters.AuthUser;
 import org.kirya343.security.api.annotations.parameters.OptionalAuthUser;
 import org.kirya343.security.api.dto.UserAuthData;
-import org.kirya343.security.jwt.UserJwtAuthenticationToken;
+import org.kirya343.security.core.jwt.UserJwtAuthenticationToken;
 
 @Component
 public class AuthUserArgumentResolver implements HandlerMethodArgumentResolver {

@@ -1,8 +1,8 @@
-package org.kirya343.security.services;
+package org.kirya343.security.core.services;
 
 import java.io.IOException;
 
-import org.kirya343.security.jwt.CachedPermissionsJwtTokenConverter;
+import org.kirya343.security.core.jwt.CachedPermissionsJwtTokenConverter;
 import org.springframework.security.authentication.AbstractAuthenticationToken;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContextHolder;

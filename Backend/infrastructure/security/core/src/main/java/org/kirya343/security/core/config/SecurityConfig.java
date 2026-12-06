@@ -6,7 +6,7 @@ import lombok.RequiredArgsConstructor;
 import java.util.Arrays;
 
 import org.kirya343.common.logging.HttpRequestStatisticsFilter;
-import org.kirya343.security.services.JwtAuthenticationFilter;
+import org.kirya343.security.core.services.JwtAuthenticationFilter;
 import org.springframework.boot.web.servlet.MultipartConfigFactory;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

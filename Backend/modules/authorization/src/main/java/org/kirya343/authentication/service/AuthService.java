@@ -2,7 +2,7 @@ package org.kirya343.authentication.service;
 
 import java.util.Arrays;
 
-import org.kirya343.security.jwt.JwtService;
+import org.kirya343.security.core.jwt.JwtService;
 import org.kirya343.user.services.UserCommandService;
 import org.kirya343.user.datasource.User;
 import org.kirya343.user.datasource.UserRepository;

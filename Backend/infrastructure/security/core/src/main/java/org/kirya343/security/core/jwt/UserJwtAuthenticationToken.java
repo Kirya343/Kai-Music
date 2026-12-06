@@ -1,4 +1,4 @@
-package org.kirya343.security.jwt;
+package org.kirya343.security.core.jwt;
 
 import java.util.Collection;
 

@@ -1,4 +1,4 @@
-package org.kirya343.security.services;
+package org.kirya343.security.core.services;
 
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;

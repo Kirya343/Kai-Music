@@ -1,4 +1,4 @@
-package org.kirya343.security.services;
+package org.kirya343.security.core.services;
 
 import java.io.IOException;
 import java.lang.reflect.Method;

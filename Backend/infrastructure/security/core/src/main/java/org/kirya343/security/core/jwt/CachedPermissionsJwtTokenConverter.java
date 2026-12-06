@@ -1,8 +1,8 @@
-package org.kirya343.security.jwt;
+package org.kirya343.security.core.jwt;
 
 import java.util.Collection;
 
-import org.kirya343.security.services.PermissionsService;
+import org.kirya343.security.core.services.PermissionsService;
 import org.kirya343.security.api.dto.UserAuthData;
 import org.kirya343.security.api.enums.UserStatus;
 import org.springframework.core.convert.converter.Converter;

@@ -41,6 +41,10 @@ export const useLibrary = () => {
         loadLibrary(searchQuery, page)
     }, [searchQuery, page])
 
+    useEffect(() => {
+        console.log(loading)
+    }, [loading])
+
     return { 
         setSearchQuery, searchQuery,
         audiosPage, playlistsPage, loading,

@@ -1,4 +1,4 @@
-import { useLibrary } from "@audio";
+import { libraryService } from "@library";
 import styles from "./TrackImportLibrary.module.scss"
 import ImportingTrack from "@/components/ui/track/variations/ImportingTrack";
 import { useMemo, useState } from "react";
@@ -14,7 +14,7 @@ const TrackImportLibrary = ({ importPlaylist, onClose }: { importPlaylist: Playl
 
     const { 
         setSearchQuery, searchQuery, audiosPage, loading
-    } = useLibrary();
+    } = libraryService.useLibrary();
 
     const playlistAudioIds = useMemo(() => {
         return new Set(

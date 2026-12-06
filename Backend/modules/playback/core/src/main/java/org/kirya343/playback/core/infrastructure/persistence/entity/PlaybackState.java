@@ -4,9 +4,9 @@ import java.time.Duration;
 import java.time.Instant;
 
 import org.hibernate.annotations.UpdateTimestamp;
+import org.kirya343.playback.api.enums.PlaybackTargetType;
 import org.kirya343.playback.core.domain.dto.PlaybackTarget;
 import org.kirya343.playback.core.domain.enums.PlaybackMode;
-import org.kirya343.playback.core.domain.enums.PlaybackTargetType;
 import org.kirya343.playback.core.presentation.dto.PlaybackStateDTO;
 import org.kirya343.playlist.datasource.model.Playlist;
 import org.kirya343.playlist.enums.PlaylistType;

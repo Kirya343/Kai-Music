@@ -1,6 +1,6 @@
 package org.kirya343.playback.core.infrastructure.persistence.entity;
 
-import org.kirya343.playback.core.domain.enums.PlaybackTargetType;
+import org.kirya343.playback.api.enums.PlaybackTargetType;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

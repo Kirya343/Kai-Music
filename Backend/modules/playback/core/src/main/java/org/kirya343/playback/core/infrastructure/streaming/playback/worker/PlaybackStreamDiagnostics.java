@@ -1,7 +1,7 @@
 package org.kirya343.playback.core.infrastructure.streaming.playback.worker;
 
+import org.kirya343.playback.api.enums.PlaybackTargetType;
 import org.kirya343.playback.core.domain.dto.PlaybackTarget;
-import org.kirya343.playback.core.domain.enums.PlaybackTargetType;
 import org.springframework.stereotype.Component;
 
 import io.github.kirya343.terminal.api.annotations.Command;

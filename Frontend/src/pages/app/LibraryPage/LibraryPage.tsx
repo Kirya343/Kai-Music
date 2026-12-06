@@ -7,7 +7,7 @@ import SearchableLayout from "@/components/layout/SearchableLayout/SearchableLay
 import { usePlaybackPlaylist, usePlaybackState } from "@playback";
 import SelectableList from "@/components/ui/SelectableList/SelectableList";
 import Loader from "@/components/ui/Loader/Loader";
-import { useLibrary } from "@/lib/library/library.hooks";
+import { libraryService } from "@library";
 
 const LibraryPage = () => {
 
@@ -20,7 +20,7 @@ const LibraryPage = () => {
         playlistsPage,
         loading,
         page, setPage
-    } = useLibrary();
+    } = libraryService.useLibrary();
 
     const [audioFileView, setAudioFileView] = useState<IAudio | null>(null);
 
@@ -39,7 +39,7 @@ const LibraryPage = () => {
             search={{ searchQuery, setSearchQuery, filteredList: audiosPage?.content || [] }}
         >
             
-            <Loader loadingActive={!loading}>
+            <Loader loadingActive={loading}>
                 <SelectableList
                     className={styles.trackList}
                     data={(audiosPage?.content ?? [])

@@ -1,10 +1,10 @@
 package org.kirya343.playback.core.application.handler;
 
 import org.kirya343.playback.core.infrastructure.persistence.entity.PlaybackState;
+import org.kirya343.playback.api.enums.PlaybackTargetType;
 import org.kirya343.playback.core.application.event.UpdatePlaybackEvent;
 import org.kirya343.playback.core.application.service.PlaybackSessionService;
 import org.kirya343.playback.core.domain.dto.PlaybackTarget;
-import org.kirya343.playback.core.domain.enums.PlaybackTargetType;
 import org.kirya343.playback.core.infrastructure.persistence.repository.PlaybackStateRepository;
 import org.kirya343.room.dto.PlaybackSubscribeEvent;
 import org.springframework.context.event.EventListener;

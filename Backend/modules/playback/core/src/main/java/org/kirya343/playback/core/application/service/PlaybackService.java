@@ -2,9 +2,9 @@ package org.kirya343.playback.core.application.service;
 
 import java.util.List;
 
+import org.kirya343.playback.api.enums.PlaybackTargetType;
 import org.kirya343.playback.core.domain.dto.PlaybackTarget;
 import org.kirya343.playback.core.domain.enums.PlaybackMode;
-import org.kirya343.playback.core.domain.enums.PlaybackTargetType;
 import org.kirya343.playback.core.infrastructure.persistence.entity.PlaybackState;
 import org.kirya343.playback.core.infrastructure.persistence.entity.UserPlayback;
 import org.kirya343.playback.core.infrastructure.persistence.repository.PlaybackStateRepository;

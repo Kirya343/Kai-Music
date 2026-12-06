@@ -3,7 +3,7 @@ package org.kirya343.playback.core.infrastructure.persistence.repository;
 import java.util.Optional;
 
 import org.kirya343.playback.core.infrastructure.persistence.entity.PlaybackState;
-import org.kirya343.playback.core.domain.enums.PlaybackTargetType;
+import org.kirya343.playback.api.enums.PlaybackTargetType;
 import org.kirya343.playback.core.domain.enums.PlaybackMode;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;

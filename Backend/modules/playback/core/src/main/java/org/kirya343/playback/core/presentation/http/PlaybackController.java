@@ -5,7 +5,6 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 import org.kirya343.playback.core.infrastructure.persistence.entity.PlaybackState;
-import org.kirya343.playback.core.domain.enums.PlaybackTargetType;
 import org.kirya343.playback.core.infrastructure.persistence.repository.PlaybackStateRepository;
 import org.kirya343.playback.core.infrastructure.streaming.playback.worker.PlaybackStreamWorker;
 import org.kirya343.playback.core.infrastructure.streaming.playback.worker.PlaybackStreamWorkerManager;
@@ -14,6 +13,7 @@ import org.kirya343.playback.core.presentation.dto.RoomPlaybackDTO;
 import org.kirya343.room.datasource.ListeningRoomRepository;
 import org.kirya343.room.dto.RoomDTO;
 import org.kirya343.audio.dto.AudioDTO;
+import org.kirya343.playback.api.enums.PlaybackTargetType;
 import org.kirya343.playback.core.application.command.ChangeTrack;
 import org.kirya343.playback.core.application.command.PlaybackCommand;
 import org.kirya343.playback.core.application.command.UpdatePlayback;

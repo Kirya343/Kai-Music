@@ -11,10 +11,9 @@ import org.kirya343.playback.core.infrastructure.persistence.repository.Playback
 import org.kirya343.playback.core.presentation.dto.PlaybackStateDTO;
 import org.kirya343.audio.services.AudioQueryService;
 import org.kirya343.audio.services.storage.AudioStorageService;
+import org.kirya343.playback.api.enums.PlaybackTargetType;
 import org.kirya343.playback.core.application.service.QueueService;
 import org.kirya343.playback.core.domain.dto.PlaybackTarget;
-import org.kirya343.playback.core.domain.enums.PlaybackTargetType;
-
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Component;
 

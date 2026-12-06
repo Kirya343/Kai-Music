@@ -1,7 +1,8 @@
 dependencies {
-    implementation(project(":infrastructure:security-core"))
+    api(project(":infrastructure:security-core"))
+    implementation("org.springframework:spring-context")
 
-    implementation("software.amazon.awssdk:s3") {
+    api("software.amazon.awssdk:s3") {
         exclude(group = "commons-logging", module = "commons-logging")
     }
 

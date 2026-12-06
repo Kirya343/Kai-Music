@@ -1,7 +1,7 @@
 dependencies {
-    implementation(project(":modules:user"))
-    implementation(project(":infrastructure:security"))
-    implementation(project(":modules:storage"))
+    api(project(":modules:user"))
+    api(project(":infrastructure:security"))
+    api(project(":modules:storage"))
 
     implementation(libs.acrcloud)
     implementation(libs.mp3agic)

@@ -21,6 +21,8 @@ dependencies {
     implementation(project(":infrastructure:security"))
     implementation(project(":infrastructure:security-core"))
 
+    implementation(libs.javaControlTerminal)
+
     // Database
     runtimeOnly("org.mariadb.jdbc:mariadb-java-client:3.5.6")
 

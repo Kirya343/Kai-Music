@@ -3,6 +3,8 @@ val mockitoAgent by configurations.creating
 dependencies {
     implementation(project(":modules:room"))
     implementation(project(":modules:playlist"))
+    implementation(project(":modules:playback:api"))
+    implementation(project(":modules:presence"))
     implementation(project(":modules:audio"))
     implementation(project(":infrastructure:security-core"))
 
@@ -12,8 +14,8 @@ dependencies {
     annotationProcessor(libs.lombok)
 
     // Testing
-    testImplementation("org.junit.jupiter:junit-jupiter")
     testImplementation("org.springframework.boot:spring-boot-starter-test")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     testImplementation("org.mockito:mockito-core:5.14.2")
 
     mockitoAgent("org.mockito:mockito-core:5.14.2") {

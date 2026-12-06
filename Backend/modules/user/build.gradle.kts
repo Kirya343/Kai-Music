@@ -1,7 +1,7 @@
 dependencies {
-    implementation(project(":infrastructure:security-core"))
-    implementation(project(":modules:permission"))
-    implementation(project(":common"))
+    api(project(":infrastructure:security-core"))
+    api(project(":modules:permission"))
+    api(project(":common"))
 
     compileOnly(libs.lombok)
     annotationProcessor(libs.lombok)

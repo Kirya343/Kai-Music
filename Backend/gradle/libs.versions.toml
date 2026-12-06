@@ -13,7 +13,7 @@ jackson = "2.17.2"
 jnanoid = { module = "com.aventrix.jnanoid:jnanoid", version.ref = "jnanoid" }
 lombok = { module = "org.projectlombok:lombok", version.ref = "lombok" }
 
-java-control-terminal = { module = "io.github.kirya343:java-control-terminal", version.ref = "java-control-terminal" }
+javaControlTerminal = { module = "io.github.kirya343:java-control-terminal", version.ref = "java-control-terminal" }
 
 acrcloud = { module = "com.acrcloud.sdks:com.acrcloud.sdks.recognizer", version.ref = "acrcloud" }
 mp3agic = { module = "com.mpatric:mp3agic", version.ref = "mp3agic" }

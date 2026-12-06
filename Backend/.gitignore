@@ -9,6 +9,7 @@ logs/application.log
 
 .gradle
 **/build/**
+**/bin/**
 gradlew
 gradle
 gradlew.bat

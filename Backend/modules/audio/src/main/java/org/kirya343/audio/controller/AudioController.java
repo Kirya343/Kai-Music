@@ -1,9 +1,9 @@
 package org.kirya343.audio.controller;
 
-import org.kirya343.security.core.annotations.controllers.Authenticated;
-import org.kirya343.security.core.annotations.parameters.AuthUser;
-import org.kirya343.security.core.dto.UserAuthData;
-import org.kirya343.security.services.UserAuthDataService;
+import org.kirya343.security.api.annotations.controllers.Authenticated;
+import org.kirya343.security.api.annotations.parameters.AuthUser;
+import org.kirya343.security.api.dto.UserAuthData;
+import org.kirya343.security.core.services.UserAuthDataService;
 import org.kirya343.audio.dto.AudioUpdateDTO;
 import org.kirya343.audio.services.AudioCommandService;
 import org.kirya343.audio.services.storage.AudioFileManager;

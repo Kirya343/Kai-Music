@@ -9,7 +9,7 @@ import org.kirya343.user.datasource.UserRepository;
 import org.kirya343.authentication.dto.AuthResponse;
 import org.kirya343.authentication.dto.LoginRequest;
 import org.kirya343.authentication.dto.RegisterRequest;
-import org.kirya343.security.core.enums.AuthProvider;
+import org.kirya343.security.api.enums.AuthProvider;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;

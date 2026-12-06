@@ -14,7 +14,7 @@ import org.kirya343.playlist.datasource.repository.PlaylistRepository;
 import org.kirya343.playlist.datasource.repository.QueueItemRepository;
 import org.kirya343.playlist.dto.queue.QueueItemCreateDTO;
 import org.kirya343.playlist.enums.PlaylistType;
-import org.kirya343.security.core.dto.UserAuthData;
+import org.kirya343.security.api.dto.UserAuthData;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;

@@ -6,7 +6,7 @@ dependencies {
     implementation(project(":modules:playback:api"))
     implementation(project(":modules:presence"))
     implementation(project(":modules:audio"))
-    implementation(project(":infrastructure:security-core"))
+    implementation(project(":infrastructure:security:api"))
 
     implementation(libs.javaControlTerminal)
 

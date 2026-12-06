@@ -1,5 +1,5 @@
 dependencies {
-    implementation(project(":infrastructure:security-core"))
+    implementation(project(":infrastructure:security:api"))
 
     compileOnly(libs.lombok)
     annotationProcessor(libs.lombok)

@@ -17,7 +17,7 @@ import org.kirya343.playlist.dto.queue.QueueItemCreateDTO;
 import org.kirya343.playlist.service.PlaylistQueueService;
 import org.kirya343.room.datasource.ListeningRoom;
 import org.kirya343.room.services.RoomCommandService;
-import org.kirya343.security.core.dto.UserAuthData;
+import org.kirya343.security.api.dto.UserAuthData;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

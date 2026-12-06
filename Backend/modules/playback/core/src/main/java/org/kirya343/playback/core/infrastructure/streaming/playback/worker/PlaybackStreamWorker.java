@@ -18,7 +18,7 @@ import org.kirya343.playback.core.infrastructure.streaming.user.worker.UserStrea
 import org.kirya343.playback.core.presentation.dto.PlaybackStateDTO;
 import org.kirya343.playlist.datasource.model.QueueItem;
 import org.kirya343.presence.playback.PlaybackPresence;
-import org.kirya343.security.core.dto.UserAuthData;
+import org.kirya343.security.api.dto.UserAuthData;
 import org.kirya343.user.dto.ShortUserDTO;
 import org.springframework.context.ApplicationEventPublisher;
 

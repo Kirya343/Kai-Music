@@ -1,9 +1,9 @@
 package org.kirya343.user.controller;
 
 import org.kirya343.user.services.UserQueryService;
-import org.kirya343.security.core.annotations.controllers.Authenticated;
-import org.kirya343.security.core.annotations.parameters.AuthUser;
-import org.kirya343.security.core.dto.UserAuthData;
+import org.kirya343.security.api.annotations.controllers.Authenticated;
+import org.kirya343.security.api.annotations.parameters.AuthUser;
+import org.kirya343.security.api.dto.UserAuthData;
 import org.kirya343.user.dto.UserDTO;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;

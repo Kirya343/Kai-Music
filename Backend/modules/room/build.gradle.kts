@@ -1,5 +1,5 @@
 dependencies {
-    implementation(project(":infrastructure:security-core"))
+    implementation(project(":infrastructure:security:api"))
     implementation(project(":modules:presence"))
     implementation(project(":modules:playlist"))
     implementation(project(":modules:audio"))

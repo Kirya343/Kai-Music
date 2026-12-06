@@ -1,5 +1,5 @@
 dependencies {
-    api(project(":infrastructure:security-core"))
+    api(project(":infrastructure:security:api"))
     api(project(":modules:permission"))
     api(project(":common"))
 

@@ -5,9 +5,9 @@ import org.kirya343.playback.core.application.service.PlaybackSessionService;
 import org.kirya343.playback.core.domain.dto.PlaybackTarget;
 import org.kirya343.playback.core.infrastructure.streaming.user.worker.UserStreamWorkerManager;
 import org.kirya343.playback.core.presentation.dto.SubscribePlaybackRequest;
-import org.kirya343.security.core.annotations.controllers.Authenticated;
-import org.kirya343.security.core.annotations.parameters.AuthUser;
-import org.kirya343.security.core.dto.UserAuthData;
+import org.kirya343.security.api.annotations.controllers.Authenticated;
+import org.kirya343.security.api.annotations.parameters.AuthUser;
+import org.kirya343.security.api.dto.UserAuthData;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.stereotype.Controller;
 

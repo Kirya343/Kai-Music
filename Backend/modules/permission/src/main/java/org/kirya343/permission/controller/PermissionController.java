@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.kirya343.permission.services.PermissionCommandSevice;
 import org.kirya343.permission.services.PermissionQueryService;
-import org.kirya343.security.core.annotations.controllers.RequiredPermission;
+import org.kirya343.security.api.annotations.controllers.RequiredPermission;
 import org.kirya343.permission.datasource.repository.PermissionRepository;
 import org.kirya343.permission.datasource.repository.RoleRepository;
 import org.kirya343.permission.dto.PermissionDTO;

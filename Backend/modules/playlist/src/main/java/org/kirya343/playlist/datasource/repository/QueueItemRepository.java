@@ -101,7 +101,10 @@ public interface QueueItemRepository extends JpaRepository<QueueItem, Long> {
         ORDER BY q.position ASC
         LIMIT 1
     """, nativeQuery = true)
-    Optional<QueueItem> findNextTrack(Long playlistId, Long entryId);
+    Optional<QueueItem> findNextTrack(
+        @Param("playlistId") Long playlistId, 
+        @Param("entryId") Long entryId
+    );
 
     @Query(value = """
         SELECT q.* FROM queue_items q
@@ -116,7 +119,10 @@ public interface QueueItemRepository extends JpaRepository<QueueItem, Long> {
         ORDER BY q.position DESC
         LIMIT 1
     """, nativeQuery = true)
-    Optional<QueueItem> findPrevTrack(Long playlistId, Long entryId);
+    Optional<QueueItem> findPrevTrack(
+        @Param("playlistId") Long playlistId, 
+        @Param("entryId") Long entryId
+    );
 
     @Query("""
         SELECT q
@@ -148,7 +154,7 @@ public interface QueueItemRepository extends JpaRepository<QueueItem, Long> {
         ORDER BY RAND()
         LIMIT 1
     """, nativeQuery = true)
-    Optional<QueueItem> findRandomTrack(Long playlistId);
+    Optional<QueueItem> findRandomTrack(@Param("playlistId") Long playlistId);
 
     @Modifying(
         clearAutomatically = true,

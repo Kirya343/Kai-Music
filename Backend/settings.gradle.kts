@@ -15,6 +15,6 @@ include(
     "modules:library",
 
     "infrastructure:diagnostics",
-    "infrastructure:security",
-    "infrastructure:security-core"
+    "infrastructure:security:api",
+    "infrastructure:security:core"
 )

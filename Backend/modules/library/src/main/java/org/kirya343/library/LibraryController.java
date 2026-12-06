@@ -2,7 +2,7 @@ package org.kirya343.library;
 
 import org.kirya343.library.dto.LibraryResponseDTO;
 import org.kirya343.library.services.LibraryService;
-import org.kirya343.security.core.annotations.controllers.Authenticated;
+import org.kirya343.security.api.annotations.controllers.Authenticated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;

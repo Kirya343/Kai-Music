@@ -3,11 +3,11 @@ package org.kirya343.user.services;
 import java.util.List;
 
 import org.kirya343.user.services.UserQueryService;
-import org.kirya343.security.core.dto.UserAuthData;
+import org.kirya343.security.api.dto.UserAuthData;
 import org.kirya343.user.datasource.User;
 import org.kirya343.user.datasource.UserRepository;
 import org.kirya343.user.dto.UserDTO;
-import org.kirya343.security.core.enums.UserStatus;
+import org.kirya343.security.api.enums.UserStatus;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;

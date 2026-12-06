@@ -5,7 +5,7 @@ import java.time.ZoneId;
 import java.util.List;
 
 import org.kirya343.user.datasource.User;
-import org.kirya343.security.core.enums.UserStatus;
+import org.kirya343.security.api.enums.UserStatus;
 import org.kirya343.permission.dto.RoleDTO;
 
 public record FullUserDTO(

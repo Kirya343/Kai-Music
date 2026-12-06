@@ -10,7 +10,7 @@ import org.kirya343.playback.core.infrastructure.streaming.playback.worker.Playb
 import org.kirya343.playback.core.infrastructure.streaming.user.worker.UserStreamWorkerManager;
 import org.kirya343.playlist.datasource.model.QueueItem;
 import org.kirya343.playlist.datasource.repository.QueueItemRepository;
-import org.kirya343.security.core.dto.UserAuthData;
+import org.kirya343.security.api.dto.UserAuthData;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 

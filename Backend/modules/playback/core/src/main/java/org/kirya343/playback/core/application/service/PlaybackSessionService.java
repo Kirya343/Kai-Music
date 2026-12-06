@@ -12,7 +12,7 @@ import org.kirya343.playback.core.infrastructure.streaming.playback.worker.Playb
 import org.kirya343.playback.core.infrastructure.streaming.playback.worker.PlaybackStreamWorkerManager;
 import org.kirya343.playback.core.infrastructure.streaming.user.worker.UserStreamWorker;
 import org.kirya343.playback.core.infrastructure.streaming.user.worker.UserStreamWorkerManager;
-import org.kirya343.security.core.dto.UserAuthData;
+import org.kirya343.security.api.dto.UserAuthData;
 import org.kirya343.user.datasource.User;
 import org.kirya343.user.datasource.UserRepository;
 import org.kirya343.user.dto.ShortUserDTO;

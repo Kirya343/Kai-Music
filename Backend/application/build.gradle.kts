@@ -18,8 +18,8 @@ dependencies {
     implementation(project(":modules:library"))
 
     implementation(project(":infrastructure:diagnostics"))
-    implementation(project(":infrastructure:security"))
-    implementation(project(":infrastructure:security-core"))
+    implementation(project(":infrastructure:security:core"))
+    implementation(project(":infrastructure:security:api"))
 
     implementation(libs.javaControlTerminal)
 

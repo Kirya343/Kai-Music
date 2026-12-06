@@ -24,12 +24,14 @@ export const useLibrary = () => {
     
     const loadLibrary = useCallback(async (searchQuery: string, page: number) => {
         try {
-            const res = await api.loadLibrary(searchQuery, page, 50);
+            const res = await api.loadLibrary(searchQuery, page, 10);
 
-            if (res.data.audios) {
+            console.log(res.data)
+
+            if (res.data.audios !== undefined) {
                 setAudiosPage(res.data.audios)
             }
-            if (res.data.playlists) {
+            if (res.data.playlists !== undefined) {
                 setPlaylistsPage(res.data.playlists)
             }
         } finally {
@@ -45,10 +47,18 @@ export const useLibrary = () => {
         console.log(loading)
     }, [loading])
 
+    const changeAudioPage = (page: number) => {
+        setSearchQuery(prev => {
+            const query = prev.replace(/include:\S+\s*/g, "").trim();
+
+            return `include:audios ${query}`.trim();
+        });
+        setPage(page)
+    }
+
     return { 
         setSearchQuery, searchQuery,
         audiosPage, playlistsPage, loading,
-
-        page, setPage
+        changeAudioPage,
     };
 }

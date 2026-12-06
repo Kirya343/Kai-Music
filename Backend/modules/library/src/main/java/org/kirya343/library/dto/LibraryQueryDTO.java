@@ -7,12 +7,16 @@ import org.kirya343.playlist.dto.PlaylistsRequest;
 
 import lombok.Getter;
 import lombok.Setter;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j 
 public class LibraryQueryDTO {
 
     public LibraryQueryDTO(int page, int size) {
         this.page = page;
-        this.size = Math.max(size, 100);
+        this.size = Math.clamp(size, 5, 100);
+
+        log.debug("built LibraryQueryDTO with page: {} and size: {}", this.page, this.size);
     }
 
     private int page;
@@ -44,7 +48,7 @@ public class LibraryQueryDTO {
 
     private void buildPlaylistRequest(boolean noPage) {
         if (noPage) {
-            playlistsRequest = new PlaylistsRequest(query);
+            playlistsRequest = PlaylistsRequest.noPage(size, query);
         } else {
             playlistsRequest = new PlaylistsRequest(page, size, query);
         }
@@ -52,7 +56,7 @@ public class LibraryQueryDTO {
 
     private void buildAudiosRequest(boolean noPage) {
         if (noPage) {
-            audiosRequest = new AudiosRequest(query);
+            audiosRequest = AudiosRequest.noPage(size, query);
         } else {
             audiosRequest = new AudiosRequest(page, size, query);
         }

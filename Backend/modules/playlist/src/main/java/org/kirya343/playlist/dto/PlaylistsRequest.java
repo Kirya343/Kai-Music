@@ -6,11 +6,7 @@ public record PlaylistsRequest(
     String query
 ) {
 
-    public PlaylistsRequest(String query) {
-        this(0, 50, query);
-    }
-
-    public PlaylistsRequest(int page, String query) {
-        this(page, 50, query);
+    public static PlaylistsRequest noPage(int size, String query) {
+        return new PlaylistsRequest(0, size, query);
     }
 }

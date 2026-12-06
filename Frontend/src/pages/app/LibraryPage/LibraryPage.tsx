@@ -19,7 +19,7 @@ const LibraryPage = () => {
         audiosPage, 
         playlistsPage,
         loading,
-        page, setPage
+        changeAudioPage
     } = libraryService.useLibrary();
 
     const [audioFileView, setAudioFileView] = useState<IAudio | null>(null);
@@ -39,6 +39,7 @@ const LibraryPage = () => {
             search={{ searchQuery, setSearchQuery, filteredList: audiosPage?.content || [] }}
         >
             
+            {/* audios */}
             <Loader loadingActive={loading}>
                 <SelectableList
                     className={styles.trackList}
@@ -63,9 +64,9 @@ const LibraryPage = () => {
                     trackedItem={playbackState?.entryId}
                     initialVisible={50}
                     pagination={audiosPage ? {
-                        page: page,
+                        page: audiosPage.page.number,
                         totalPages: audiosPage.page.totalPages,
-                        onPageChange: (i) => setPage(i)
+                        onPageChange: (i) => changeAudioPage(i)
                     } : undefined}
                 />
             </Loader>

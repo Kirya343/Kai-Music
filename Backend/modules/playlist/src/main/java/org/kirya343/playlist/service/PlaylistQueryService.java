@@ -50,7 +50,7 @@ public class PlaylistQueryService {
             )
         );
 
-        return result.map(a -> PlaylistDTO.ofPlaylistShort(a));
+        return result.map(PlaylistDTO::ofPlaylistShort);
     }
 
     public Playlist getOrCreateLikedPlaylist(Long ownerId) {

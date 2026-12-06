@@ -41,27 +41,27 @@ public class LibraryService {
     private LibraryQueryDTO parseQuery(int page, int size, String query) {
         LibraryQueryDTO queryDTO = new LibraryQueryDTO(page, size);
 
-        String[] tokens = query.split(" ");
-
-        List<String> params = List.of(tokens).stream().filter(t -> t.contains(":")).toList();
+        if (query == null || query.isBlank()) {
+            return queryDTO;
+        }
 
         StringBuilder searchQuery = new StringBuilder();
 
-        for (String param : params) {
-            if (param.startsWith("include:")) {
-                String[] values = param.replace("include:", "").split(",");
+        for (String token : query.trim().split("\\s+")) {
+            if (token.startsWith("include:")) {
+                String[] values = token.substring(8).split(",");
                 queryDTO.setInclude(List.of(values));
-            } else {
-                if (!searchQuery.isEmpty()) {
-                    searchQuery.append(" ");
-                }
-
-                searchQuery.append(param);
+                continue;
             }
+
+            if (!searchQuery.isEmpty()) {
+                searchQuery.append(" ");
+            }
+
+            searchQuery.append(token);
         }
 
         queryDTO.setQuery(searchQuery.toString());
-
         queryDTO.applyParams();
 
         return queryDTO;

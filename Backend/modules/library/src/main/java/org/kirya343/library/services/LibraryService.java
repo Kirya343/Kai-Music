@@ -41,10 +41,6 @@ public class LibraryService {
     private LibraryQueryDTO parseQuery(int page, int size, String query) {
         LibraryQueryDTO queryDTO = new LibraryQueryDTO(page, size);
 
-        if (query == null || query.isBlank()) {
-            return queryDTO;
-        }
-
         StringBuilder searchQuery = new StringBuilder();
 
         for (String token : query.trim().split("\\s+")) {

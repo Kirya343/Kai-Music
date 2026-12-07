@@ -1,8 +1,8 @@
-package org.kirya343.security.config;
+package org.kirya343.security.core.config;
 
-import org.kirya343.security.websocket.AuthChannelInterceptor;
-import org.kirya343.security.websocket.AuthHandshakeInterceptor;
-import org.kirya343.security.websocket.WebSocketAuthUserArgumentResolver;
+import org.kirya343.security.core.websocket.AuthChannelInterceptor;
+import org.kirya343.security.core.websocket.AuthHandshakeInterceptor;
+import org.kirya343.security.core.websocket.WebSocketAuthUserArgumentResolver;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
 import org.springframework.core.Ordered;

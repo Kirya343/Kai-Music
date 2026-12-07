@@ -1,4 +1,4 @@
-package org.kirya343.security.websocket;
+package org.kirya343.security.core.websocket;
 
 import java.util.Optional;
 

@@ -1,4 +1,4 @@
-package org.kirya343.security.config;
+package org.kirya343.security.core.config;
 
 import java.util.ArrayList;
 import java.util.List;

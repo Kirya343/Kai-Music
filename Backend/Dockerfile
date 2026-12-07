@@ -1,10 +1,11 @@
-FROM maven:3.9-eclipse-temurin-21 AS build
+FROM gradle:8.14-jdk21 AS build
 
 WORKDIR /app
 
 COPY . .
 
-RUN mvn clean package -DskipTests -pl application -am
+RUN chmod +x ./gradlew \
+    && ./gradlew :application:clean :application:bootJar --no-daemon
 
 FROM eclipse-temurin:21-jre
 
@@ -14,7 +15,7 @@ RUN apt-get update \
 
 WORKDIR /app
 
-COPY --from=build /app/application/target/*.jar app.jar
+COPY --from=build /app/application/build/libs/*.jar app.jar
 
 EXPOSE 8080
 

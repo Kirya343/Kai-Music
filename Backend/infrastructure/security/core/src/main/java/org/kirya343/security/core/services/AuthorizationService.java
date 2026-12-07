@@ -85,6 +85,7 @@ public class AuthorizationService {
             //             "true"
             //     );
             // }
+            // TODO: если метод публичный, вернуть призыв обновить токен
 
             return;
         }

@@ -1,4 +1,4 @@
-package org.kirya343.security.config.jwt;
+package org.kirya343.security.core.config.jwt;
 
 import java.security.KeyFactory;
 import java.security.interfaces.RSAPrivateKey;

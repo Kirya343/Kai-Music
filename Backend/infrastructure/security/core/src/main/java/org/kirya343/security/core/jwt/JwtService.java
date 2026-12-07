@@ -10,7 +10,7 @@ import lombok.extern.slf4j.Slf4j;
 
 import com.nimbusds.jose.jwk.RSAKey;
 
-import org.kirya343.security.config.AuthTokenConfiguration;
+import org.kirya343.security.core.config.AuthTokenConfiguration;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.jwt.Jwt;

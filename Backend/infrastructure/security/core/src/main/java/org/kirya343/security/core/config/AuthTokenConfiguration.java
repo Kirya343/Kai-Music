@@ -1,4 +1,4 @@
-package org.kirya343.security.config;
+package org.kirya343.security.core.config;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;

@@ -39,6 +39,12 @@ subprojects {
         useJUnitPlatform()
     }
 
+    base {
+        archivesName.set(
+            path.removePrefix(":").replace(":", "-")
+        )
+    }
+
     dependencies {
         add(
             "implementation",

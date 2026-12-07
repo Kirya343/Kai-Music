@@ -8,6 +8,8 @@ import { usePlaybackPlaylist, usePlaybackState } from "@playback";
 import SelectableList from "@/components/ui/SelectableList/SelectableList";
 import Loader from "@/components/ui/Loader/Loader";
 import { libraryService } from "@library";
+import LibraryPlaylistCard from "@/components/ui/playlist/LibraryPlaylistCard/LibraryPlaylistCard";
+import { useNavigate } from "react-router-dom";
 
 const LibraryPage = () => {
 
@@ -23,12 +25,13 @@ const LibraryPage = () => {
     } = libraryService.useLibrary();
 
     const [audioFileView, setAudioFileView] = useState<IAudio | null>(null);
+    const navigate = useNavigate()
 
     const { playbackState } = usePlaybackState();
     const { playbackPlaylist } = usePlaybackPlaylist();
 
     const playingAudioId = useMemo(() => {
-        return playbackPlaylist?.queue.find(
+        return playbackPlaylist?.queue?.find(
             item => item.id === playbackState?.entryId
         )?.audio.id;
     }, [playbackPlaylist?.queue, playbackState?.entryId]);
@@ -38,6 +41,15 @@ const LibraryPage = () => {
             title="Library"
             search={{ searchQuery, setSearchQuery, filteredList: audiosPage?.content || [] }}
         >
+            <div className={styles.playlists}>
+                {playlistsPage?.content.map(playlist => (
+                    <LibraryPlaylistCard
+                        onClick={() => navigate(`/app/playlists/${playlist.id}`)}
+                        key={playlist.id}
+                        playlist={playlist}
+                    />
+                ))}
+            </div>
             
             {/* audios */}
             <Loader loadingActive={loading}>

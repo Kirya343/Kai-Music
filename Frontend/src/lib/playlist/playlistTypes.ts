@@ -9,7 +9,7 @@ export interface Playlist {
     position: number;
     saved: number;
     sourcePlaylistId: number;
-    queue: IQueueItem[];
+    queue?: IQueueItem[];
     type: PlaylistType;
 }
 

@@ -11,7 +11,7 @@ import org.kirya343.audio.services.recognition.AcrCloudRecognitionService;
 import org.kirya343.audio.services.recognition.AcrCloudResponse;
 import org.kirya343.audio.services.storage.AudioStorageService;
 import org.kirya343.audio.services.util.M4aBuilder;
-import org.kirya343.security.core.dto.UserAuthData;
+import org.kirya343.security.api.dto.UserAuthData;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

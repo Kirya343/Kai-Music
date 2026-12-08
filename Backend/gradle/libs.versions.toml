@@ -1,0 +1,24 @@
+[versions]
+jnanoid = "2.0.0"
+lombok = "1.18.38"
+java-control-terminal = "0.0.8"
+acrcloud = "1.0.6"
+mp3agic = "0.9.1"
+jave = "3.5.0"
+jaudiotagger = "2.0.3"
+bouncycastle = "1.82"
+jackson = "2.17.2"
+
+[libraries]
+jnanoid = { module = "com.aventrix.jnanoid:jnanoid", version.ref = "jnanoid" }
+lombok = { module = "org.projectlombok:lombok", version.ref = "lombok" }
+
+javaControlTerminal = { module = "io.github.kirya343:java-control-terminal", version.ref = "java-control-terminal" }
+
+acrcloud = { module = "com.acrcloud.sdks:com.acrcloud.sdks.recognizer", version.ref = "acrcloud" }
+mp3agic = { module = "com.mpatric:mp3agic", version.ref = "mp3agic" }
+jave = { module = "ws.schild:jave-all-deps", version.ref = "jave" }
+jaudiotagger = { module = "org:jaudiotagger", version.ref = "jaudiotagger" }
+
+bouncycastle = { module = "org.bouncycastle:bcprov-jdk18on", version.ref = "bouncycastle" }
+jackson = { module = "com.fasterxml.jackson.core:jackson-databind", version.ref = "jackson" }

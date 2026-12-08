@@ -6,8 +6,8 @@ import java.util.Set;
 
 import org.hibernate.annotations.CreationTimestamp;
 import org.kirya343.common.config.datasource.Constants;
-import org.kirya343.security.core.enums.AuthProvider;
-import org.kirya343.security.core.enums.UserStatus;
+import org.kirya343.security.api.enums.AuthProvider;
+import org.kirya343.security.api.enums.UserStatus;
 import org.kirya343.permission.datasource.model.Role;
 
 import com.aventrix.jnanoid.jnanoid.NanoIdUtils;

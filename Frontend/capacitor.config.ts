@@ -1,5 +1,5 @@
 export default {
-    appId: 'org.workswap.kai',
+    appId: 'app.kaimusic',
     appName: 'Kai',
     webDir: 'dist',
     bundledWebRuntime: false

@@ -6,6 +6,7 @@ import org.kirya343.audio.datasource.AudioFile;
 import org.kirya343.audio.datasource.AudioFileRepository;
 import org.kirya343.audio.datasource.AudioFileSpecification;
 import org.kirya343.audio.dto.AudioDTO;
+import org.kirya343.audio.dto.AudiosRequest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -24,10 +25,16 @@ public class AudioQueryService {
         return AudioDTO.ofList(audios);
     }
 
-    public Page<AudioDTO> getLibrary(int page, int size, String query) {
+    public Page<AudioDTO> getAudiosPage(AudiosRequest request) {
+        if (request == null) return null;
+
         Page<AudioFile> result = audioFileRepository.findAll(
-            AudioFileSpecification.search(query),
-            PageRequest.of(page, size, Sort.by("title").ascending())
+            AudioFileSpecification.search(request.query()),
+            PageRequest.of(
+                request.page(), 
+                request.size(), 
+                Sort.by("title").ascending()
+            )
         );
 
         return result.map(a -> AudioDTO.ofAudioFile(a));

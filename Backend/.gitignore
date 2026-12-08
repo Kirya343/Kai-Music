@@ -6,3 +6,10 @@
 **/target/
 logs/application.log
 /config
+
+.gradle
+**/build/**
+**/bin/**
+gradlew
+gradle
+gradlew.bat

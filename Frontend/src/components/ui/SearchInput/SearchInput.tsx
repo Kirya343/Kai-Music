@@ -6,6 +6,7 @@ interface SearchInputProps {
     onChange: (value: string) => void;
     className?: string;
     foundCount?: number;
+    placeholder?: string;
 }
 
 /**
@@ -15,7 +16,8 @@ export const SearchInput = ({
     value,
     onChange,
     className,
-    foundCount
+    foundCount,
+    placeholder
 }: SearchInputProps) => {
     return (
         <div className={styles.wrapper}>
@@ -23,11 +25,11 @@ export const SearchInput = ({
                 type="search"
                 value={value}
                 onChange={event => onChange(event.target.value)}
-                placeholder="Search..."
+                placeholder={placeholder ?? "Search..."}
                 className={clsx(className, styles.searchInput)}
             />
 
-            <span className={styles.foundCount}>Found {foundCount}</span>
+            {foundCount && <span className={styles.foundCount}>Found {foundCount}</span>}
         </div>
     );
 };

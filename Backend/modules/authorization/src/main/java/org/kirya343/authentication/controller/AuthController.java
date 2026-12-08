@@ -2,8 +2,8 @@ package org.kirya343.authentication.controller;
 
 import java.io.IOException;
 
-import org.kirya343.security.core.annotations.controllers.Authenticated;
-import org.kirya343.security.core.annotations.controllers.PublicEndpoint;
+import org.kirya343.security.api.annotations.controllers.Authenticated;
+import org.kirya343.security.api.annotations.controllers.PublicEndpoint;
 import org.kirya343.authentication.service.AuthCookiesService;
 import org.kirya343.authentication.service.AuthService;
 import org.kirya343.authentication.dto.AuthResponse;

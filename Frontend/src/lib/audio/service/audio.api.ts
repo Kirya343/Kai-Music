@@ -10,11 +10,6 @@ const audioApi = createApi('/audio')
 export const loadAudioInfo = (entryId: number) => audioApi.get<IAudio>(`/${entryId}/info`)
 
 /**
- * Retrieves all audio tracks available in the library.
- */
-export const loadLibrary = (query?: string, page?: number, size?: number) => audioApi.get<IPage<IAudio>>("/library", { params: { page, size, query }})
-
-/**
  * Uploads an audio file.
  *
  * @param formData - Form data containing the audio file.

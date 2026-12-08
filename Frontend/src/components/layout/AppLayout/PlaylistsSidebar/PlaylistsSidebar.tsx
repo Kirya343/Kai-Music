@@ -200,7 +200,7 @@ export const PlaylistsSidebar: React.FC<PlaylistsSidebarProps> = ({
                                     isActive && styles.activeItem
                                 )}
                                 onClick={() => handleSelect(item)}
-                                title={collapsed ? `${item.title} — ${item.queue.length || 0} tracks` : item.title}
+                                title={collapsed ? `${item.title} — ${item.queue?.length || 0} tracks` : item.title}
                             >
                                 <Artwork
                                     src={item.title}
@@ -219,7 +219,7 @@ export const PlaylistsSidebar: React.FC<PlaylistsSidebarProps> = ({
                                                 <span className={styles.pinDot} title="Pinned" />
                                             )}
                                         </div>
-                                        <span className={styles.subtitle}>{`by ${item.owner.name} • ${item.queue.length} tracks`}</span>
+                                        <span className={styles.subtitle}>{`by ${item.owner.name} • ${item.queue?.length} tracks`}</span>
                                     </div>
                                 )}
                             </button>

@@ -1,7 +1,7 @@
 import { playlistService } from "@playlist";
 import { TrashIcon } from "@/assets/icons";
 import { IQueueItem, playbackService, usePlaybackControls, usePlaybackPlaylist, usePlaybackState } from "@playback";
-import { HTMLAttributes } from "react";
+import { HTMLAttributes, useMemo } from "react";
 import { ITrackAction } from "../types";
 import Track from "../Track/Track";
 
@@ -35,16 +35,12 @@ const PlaybackQueueTrack = ({
         }
     }
 
-    const actions: ITrackAction[] = []
-
-    if (playbackPlaylist?.id) {
-        actions.push({
+    const actions: ITrackAction[] = useMemo(
+        () => playbackPlaylist?.id ? [{
             icon: <TrashIcon/>,
-            title: "deleteAudio",
+            title: "Delete audio",
             func: () => playlistService.removeEntry(playbackPlaylist?.id, queueItem)
-        })
-    }
-
+        }] : [], [])
 
     return (
         <Track
@@ -56,10 +52,21 @@ const PlaybackQueueTrack = ({
             visualProps={{
                 id: true,
                 title: true,
-                artist: true
+                artist: true,
+                album: false,
+                duration: false
             }}
 
             playing={playing}
+
+            settings={{
+                body: {
+                    artwork: {
+                        size: "sm",
+                        rounded: "md"
+                    }
+                }
+            }}
 
             {...props}
         />

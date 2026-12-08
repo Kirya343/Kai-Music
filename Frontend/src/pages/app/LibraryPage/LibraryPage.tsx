@@ -1,44 +1,62 @@
-import { IAudio, useLibrary } from "@audio";
-import { useMemo, useState } from "react";
+import { IAudio } from "@audio";
+import { useEffect, useMemo, useState } from "react";
 import styles from "./LibraryPage.module.scss"
 import AudioFileModal from "@/components/modals/AudioFileModal/AudioFileModal";
-import { CirclePlusIcon, CheckmarkIcon, CrossIcon } from "@/assets/icons";
 import LibraryTrack from "@/components/ui/track/variations/LibraryTrack";
-import SearchableLayout from "@/components/layout/SearchableLayout/SearchableLayout";
 import { usePlaybackPlaylist, usePlaybackState } from "@playback";
 import SelectableList from "@/components/ui/SelectableList/SelectableList";
 import Loader from "@/components/ui/Loader/Loader";
-import Pagination from "@/components/ui/Pagination/Pagination";
+import { libraryService } from "@library";
+import LibraryPlaylistCard from "@/components/ui/playlist/LibraryPlaylistCard/LibraryPlaylistCard";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import PageLayout from "@/components/layout/PageLayout/PageLayout";
 
 const LibraryPage = () => {
 
     const [selectMode, setSelectMode] = useState<boolean>(false);
 
+    const [searchParams] = useSearchParams(); 
+
+    const query = searchParams.get("query") ?? "";
+    const page = Number(searchParams.get("page") ?? 0);
+    const params = searchParams.get("params") ?? "";
+    
     const {
-        setSearchQuery,
-        searchQuery,
-        audiosPage, loading,
-        page, setPage
-    } = useLibrary();
+        audiosPage,
+        playlistsPage,
+        loading,
+        changeAudioPage
+    } = libraryService.useLibrary(query, page, params);
+
+    console.log(query, page)
+    console.log(audiosPage, playlistsPage)
 
     const [audioFileView, setAudioFileView] = useState<IAudio | null>(null);
+    const navigate = useNavigate()
 
     const { playbackState } = usePlaybackState();
     const { playbackPlaylist } = usePlaybackPlaylist();
 
     const playingAudioId = useMemo(() => {
-        return playbackPlaylist?.queue.find(
+        return playbackPlaylist?.queue?.find(
             item => item.id === playbackState?.entryId
         )?.audio.id;
     }, [playbackPlaylist?.queue, playbackState?.entryId]);
 
     return (
-        <SearchableLayout
-            title="Library"
-            search={{ searchQuery, setSearchQuery, filteredList: audiosPage?.content || [] }}
-        >
+        <PageLayout header={"Library"}>
+            <div className={styles.playlists}>
+                {playlistsPage?.content.map(playlist => (
+                    <LibraryPlaylistCard
+                        onClick={() => navigate(`/app/playlists/${playlist.id}`)}
+                        key={playlist.id}
+                        playlist={playlist}
+                    />
+                ))}
+            </div>
             
-            <Loader loadingActive={!loading && !audiosPage?.content}>
+            {/* audios */}
+            <Loader loadingActive={loading}>
                 <SelectableList
                     className={styles.trackList}
                     data={(audiosPage?.content ?? [])
@@ -62,9 +80,9 @@ const LibraryPage = () => {
                     trackedItem={playbackState?.entryId}
                     initialVisible={50}
                     pagination={audiosPage ? {
-                        page: page,
+                        page: audiosPage.page.number,
                         totalPages: audiosPage.page.totalPages,
-                        onPageChange: (i) => setPage(i)
+                        onPageChange: (i) => changeAudioPage(i)
                     } : undefined}
                 />
             </Loader>
@@ -73,7 +91,7 @@ const LibraryPage = () => {
                 audioFile={audioFileView} 
                 onClose={() => setAudioFileView(null)} 
             />
-        </SearchableLayout>
+        </PageLayout>
     )
 }
 

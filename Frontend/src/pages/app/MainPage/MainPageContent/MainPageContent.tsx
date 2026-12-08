@@ -5,6 +5,7 @@ import { Artwork } from "@/components/ui/Artwork/Artwork";
 import { roomService } from "@room";
 import { useNavigate } from "react-router-dom";
 import { loggerFactory } from "@common";
+import Section from "./MainPageContentSection/MainPageContentSection";
 
 function formatListeners(count: number): string {
     return `${count} ${count === 1 ? "person" : "people"}`;
@@ -62,23 +63,13 @@ export default function MainPageContent({
 
     return (
         <div className={styles.mainColumn}>
-            {/* <section className={styles.welcome}>
-                <div className={styles.welcomeBadge}>Live Listening Spaces</div>
-                <h1>Welcome to Kai Music</h1>
-                <p>
-                    Kai Music connects friends through shared music experiences. Create rooms,
-                    listen together, and find new tracks with your community.
-                </p>
-            </section> */}
 
             {/* Статистика + текущий акцент */}
             <div className={styles.middleGrid}>
-                <section className={styles.community}>
-                    <div className={styles.sectionHeader}>
-                        <h2>Community Buzz</h2>
-                        <span className={styles.liveDot}>Live</span>
-                    </div>
-
+                <Section 
+                    title="Community Buzz"
+                    headerContent={<span className={styles.liveDot}>Live</span>}
+                >
                     <div className={styles.statsRow}>
                         <div className={styles.statItem}>
                             <UserGroupIcon className={styles.icon} />
@@ -103,14 +94,12 @@ export default function MainPageContent({
                             </div>
                         </div>
                     </div>
-                </section>
+                </Section>
 
-                <section className={styles.spotlight}>
-                    <div className={styles.sectionHeader}>
-                        <h2>Now Spinning</h2>
-                        <span className={styles.metaTag}>Alt Rock</span>
-                    </div>
-
+                <Section 
+                    title="Now Spinning"
+                    headerContent={<span className={styles.metaTag}>Alt Rock</span>}
+                >
                     <div className={styles.spotlightCard}>
                         <Artwork
                             title="BABY SAID"
@@ -118,7 +107,7 @@ export default function MainPageContent({
                             size="lg"
                             rounded="lg"
                         />
-                        <div className={styles.spotlightInfo}>
+                        <div className={styles.info}>
                             <span className={styles.genrePill}>Synced Room Pick</span>
                             <strong className={styles.trackTitle}>BABY SAID</strong>
                             <span className={styles.trackArtist}>Måneskin</span>
@@ -127,22 +116,17 @@ export default function MainPageContent({
                             </span>
                         </div>
                     </div>
-                </section>
+                </Section>
             </div>
 
             {/* Идеи комнат */}
-            <section className={styles.sectionBlock}>
-                <div className={styles.sectionHeader}>
-                    <h2>Room Ideas</h2>
-                    <button
-                        type="button"
-                        className={styles.sectionAction}
-                        onClick={createRoom}
-                    >
-                        Start room
-                    </button>
-                </div>
-
+            <Section
+                title="Room Ideas"
+                action={{
+                    title: "Start room",
+                    func: createRoom
+                }}
+            >
                 <div className={styles.vibesGrid}>
                     {VIBE_PRESETS.map((preset) => (
                         <button
@@ -165,21 +149,16 @@ export default function MainPageContent({
                         </button>
                     ))}
                 </div>
-            </section>
+            </Section>
 
             {/* Плейлисты по настроению */}
-            <section className={styles.sectionBlock}>
-                <div className={styles.sectionHeader}>
-                    <h2>Mood Playlists</h2>
-                    <button
-                        type="button"
-                        className={styles.sectionAction}
-                        //onClick={() => navigate("/app/playlists")}
-                    >
-                        All playlists
-                    </button>
-                </div>
-
+            <Section
+                title="Mood Playlists"
+                action={{
+                    title: "All playlists",
+                    func: () => {}
+                }}
+            >
                 <div className={styles.cardsGrid3}>
                     {MOOD_PLAYLISTS.map((item) => (
                         <div
@@ -201,22 +180,18 @@ export default function MainPageContent({
                         </div>
                     ))}
                 </div>
-            </section>
+            </Section>
 
             {/* Последние загруженные треки + Аудиокниги */}
             <div className={styles.bottomSplit}>
-                <section className={styles.sectionBlock}>
-                    <div className={styles.sectionHeader}>
-                        <h2>Recent Tracks</h2>
-                        <button
-                            type="button"
-                            className={styles.sectionAction}
-                            onClick={() => navigate("/app/library")}
-                        >
-                            Library
-                        </button>
-                    </div>
 
+                <Section
+                    title="Recent Tracks"
+                    action={{
+                        title: "Library",
+                        func: () => navigate("/app/library")
+                    }}
+                >
                     <div className={styles.tracksList}>
                         {RECENT_TRACKS.map((track) => (
                             <div key={track.seed} className={styles.trackRow}>
@@ -237,20 +212,15 @@ export default function MainPageContent({
                             </div>
                         ))}
                     </div>
-                </section>
+                </Section>
 
-                <section className={styles.sectionBlock}>
-                    <div className={styles.sectionHeader}>
-                        <h2>Audiobooks</h2>
-                        <button
-                            type="button"
-                            className={styles.sectionAction}
-                            onClick={() => navigate("/app/library")}
-                        >
-                            Explore
-                        </button>
-                    </div>
-
+                <Section
+                    title="Audiobooks"
+                    action={{
+                        title: "Explore",
+                        func: () => navigate("/app/library")
+                    }}
+                >
                     <div className={styles.booksList}>
                         {AUDIOBOOKS.map((book) => (
                             <div key={book.seed} className={styles.bookCard}>
@@ -268,22 +238,17 @@ export default function MainPageContent({
                             </div>
                         ))}
                     </div>
-                </section>
+                </Section>
             </div>
 
             {/* Плейлисты от пользователей */}
-            <section className={styles.sectionBlock}>
-                <div className={styles.sectionHeader}>
-                    <h2>User Playlists</h2>
-                    <button
-                        type="button"
-                        className={styles.sectionAction}
-                        //onClick={() => navigate("/app/playlists")}
-                    >
-                        Browse all
-                    </button>
-                </div>
-
+            <Section
+                title="User Playlists"
+                action={{
+                    title: "Browse all",
+                    func: () => {}
+                }}
+            >
                 <div className={styles.cardsGrid3}>
                     {USER_PLAYLISTS.map((pl) => (
                         <div
@@ -305,7 +270,7 @@ export default function MainPageContent({
                         </div>
                     ))}
                 </div>
-            </section>
+            </Section>
         </div>
     );
 }

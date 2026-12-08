@@ -8,7 +8,7 @@ import org.kirya343.audio.services.util.Fmp4Parser;
 import org.kirya343.audio.datasource.AudioFile;
 import org.kirya343.audio.datasource.AudioFileRepository;
 import org.kirya343.user.datasource.User;
-import org.kirya343.security.core.dto.UserAuthData;
+import org.kirya343.security.api.dto.UserAuthData;
 import org.kirya343.audio.dto.AudioChunk;
 import org.kirya343.audio.dto.AudioMetadataDTO;
 import org.kirya343.audio.event.AudioUploadedEvent;

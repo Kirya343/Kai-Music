@@ -39,3 +39,15 @@
         @include glass(true);
     }
 }
+
+.playlists {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+
+    padding-top: 0.5rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    width: 100%;
+}

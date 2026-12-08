@@ -1,7 +1,7 @@
 @use "@/css/components/mixins/" as *;
 
 .track {
-    @include glassCard(true);
+    @include glassCard(light);
 }
 
 .trackIdx {

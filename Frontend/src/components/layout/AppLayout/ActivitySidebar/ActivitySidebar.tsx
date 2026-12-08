@@ -206,22 +206,22 @@ export const ActivitySidebar: React.FC<ActivitySidebarProps> = ({
 
                     <div className={styles.divider} />
 
-                    {friends.map((friend) => (
+                    {activity?.map((playback) => (
                         <button
-                            key={friend.id}
+                            key={playback.room.id}
                             type="button"
                             className={styles.collapsedAvatar}
                             onClick={() =>
-                                friend.roomCode ? handleJoinRoom(friend.roomCode) : setCollapsed(false)
+                                playback.room.code ? handleJoinRoom(playback.room.code) : setCollapsed(false)
                             }
-                            title={`${friend.username}: ${friend.artist} — ${friend.trackTitle}`}
+                            title={`${playback.room.title}: ${playback.audio.artist} — ${playback.audio.title}`}
                         >
                             <Artwork
-                                title={friend.username}
-                                seed={friend.username}
+                                title={playback.room.title}
+                                seed={playback.room.title}
                                 size="sm"
                                 rounded="full"
-                                isPlaying={friend.isOnline}
+                                isPlaying={false}
                             />
                         </button>
                     ))}

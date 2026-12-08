@@ -6,13 +6,16 @@ type ArtworkRounded = "md" | "lg" | "xl" | "full";
 type PatternType = "none" | "dots" | "grid" | "rings" | "diagonals";
 type LayoutVariant = "initials" | "monogram" | "badge";
 
-interface ArtworkProps {
+export interface ArtworkSettings {
+  size?: ArtworkSize;
+  rounded?: ArtworkRounded;
+}
+
+interface ArtworkProps extends ArtworkSettings {
   src?: string | null;
   title: string;
   subtitle?: string; // например, имя исполнителя для более богатой генерации
   seed?: string;
-  size?: ArtworkSize;
-  rounded?: ArtworkRounded;
   isPlaying?: boolean;
   className?: string;
 }

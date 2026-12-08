@@ -1,6 +1,6 @@
 package org.kirya343.user.datasource;
 
-import org.kirya343.security.core.enums.UserStatus;
+import org.kirya343.security.api.enums.UserStatus;
 import org.kirya343.permission.datasource.model.Role;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

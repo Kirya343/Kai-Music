@@ -2,18 +2,21 @@ import { IKebabAction } from "@/components/ui/KebabMenu/KebabMenu";
 import KebabMenu from "@/components/ui/KebabMenu/KebabMenu";
 import styles from "./TrackActions.module.scss";
 import { ITrackAction } from "../../types";
+import { HTMLAttributes } from "react";
+import clsx from "clsx";
 
-interface TrackActionsProps {
+interface TrackActionsProps extends HTMLAttributes<HTMLDivElement> {
     actions: ITrackAction[];
     extraActions?: IKebabAction[];
 }
 
 export const TrackActions = ({
     actions,
-    extraActions
+    extraActions,
+    className
 }: TrackActionsProps) => {
     return (
-        <div className={styles.actions}>
+        <div className={clsx(className, styles.actions)}>
             {actions.map(action => (
                 <button
                     key={action.title}

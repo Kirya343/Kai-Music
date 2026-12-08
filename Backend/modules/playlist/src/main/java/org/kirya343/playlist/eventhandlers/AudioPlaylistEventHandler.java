@@ -7,11 +7,12 @@ import java.util.stream.Collectors;
 import org.kirya343.audio.event.AudioDeletedEvent;
 import org.kirya343.audio.event.AudioUpdatedEvent;
 import org.kirya343.audio.event.AudioUploadedEvent;
-import org.kirya343.common.event.playback.QueueChangedEvent;
+import org.kirya343.playback.api.QueueChangedEvent;
 import org.kirya343.playlist.datasource.model.Playlist;
 import org.kirya343.playlist.datasource.model.QueueItem;
 import org.kirya343.playlist.datasource.repository.QueueItemRepository;
 import org.kirya343.playlist.dto.queue.QueueItemCreateDTO;
+import org.kirya343.playlist.enums.PlaylistType;
 import org.kirya343.playlist.service.PlaylistQueryService;
 import org.kirya343.playlist.service.PlaylistQueueService;
 import org.springframework.context.ApplicationEventPublisher;
@@ -71,7 +72,7 @@ public class AudioPlaylistEventHandler {
 
         log.debug("AudioUploadedEvent handle: {}", event.audioId());
 
-        Playlist playlist = playlistQueryService.getOrCreateUploadedPlaylist(event.userId());
+        Playlist playlist = playlistQueryService.getOrCreatePlaylist(event.userId(), PlaylistType.UPLOADED);
 
         playlistQueueService.addToQueue(
             playlist.getId(), 

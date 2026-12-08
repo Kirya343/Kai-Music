@@ -5,7 +5,7 @@ import org.kirya343.playlist.datasource.repository.PlaylistRepository;
 import org.kirya343.playlist.dto.PlaylistCreateDTO;
 import org.kirya343.user.datasource.User;
 import org.kirya343.user.datasource.UserRepository;
-import org.kirya343.security.core.dto.UserAuthData;
+import org.kirya343.security.api.dto.UserAuthData;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

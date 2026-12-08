@@ -3,9 +3,9 @@ package org.kirya343.authentication.service;
 import java.time.Duration;
 import java.util.Objects;
 
-import org.kirya343.security.core.dto.UserAuthData;
-import org.kirya343.security.jwt.JwtIssuer;
-import org.kirya343.security.services.UserAuthDataService;
+import org.kirya343.security.api.dto.UserAuthData;
+import org.kirya343.security.core.jwt.JwtIssuer;
+import org.kirya343.security.core.services.UserAuthDataService;
 import org.kirya343.user.datasource.User;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

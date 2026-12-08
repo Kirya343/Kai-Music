@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import org.kirya343.playlist.datasource.model.QueueItem;
+import org.kirya343.playlist.dto.queue.PlaylistQueueItemDTO;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -101,7 +102,10 @@ public interface QueueItemRepository extends JpaRepository<QueueItem, Long> {
         ORDER BY q.position ASC
         LIMIT 1
     """, nativeQuery = true)
-    Optional<QueueItem> findNextTrack(Long playlistId, Long entryId);
+    Optional<QueueItem> findNextTrack(
+        @Param("playlistId") Long playlistId, 
+        @Param("entryId") Long entryId
+    );
 
     @Query(value = """
         SELECT q.* FROM queue_items q
@@ -116,7 +120,10 @@ public interface QueueItemRepository extends JpaRepository<QueueItem, Long> {
         ORDER BY q.position DESC
         LIMIT 1
     """, nativeQuery = true)
-    Optional<QueueItem> findPrevTrack(Long playlistId, Long entryId);
+    Optional<QueueItem> findPrevTrack(
+        @Param("playlistId") Long playlistId, 
+        @Param("entryId") Long entryId
+    );
 
     @Query("""
         SELECT q
@@ -148,7 +155,7 @@ public interface QueueItemRepository extends JpaRepository<QueueItem, Long> {
         ORDER BY RAND()
         LIMIT 1
     """, nativeQuery = true)
-    Optional<QueueItem> findRandomTrack(Long playlistId);
+    Optional<QueueItem> findRandomTrack(@Param("playlistId") Long playlistId);
 
     @Modifying(
         clearAutomatically = true,
@@ -298,4 +305,15 @@ public interface QueueItemRepository extends JpaRepository<QueueItem, Long> {
     int normalizePositions(
         @Param("playlistId") Long playlistId
     );
+
+    @Query("""
+        SELECT new org.kirya343.playlist.dto.queue.PlaylistQueueItemDTO(
+            q.id,
+            q.position,
+            q.playlist.id
+        )
+        FROM QueueItem q
+        WHERE q.playlist.id IN :playlistIds
+    """)
+    List<PlaylistQueueItemDTO> findAllByPlaylistsIds(@Param("playlistIds") List<Long> playlistIds);
 }

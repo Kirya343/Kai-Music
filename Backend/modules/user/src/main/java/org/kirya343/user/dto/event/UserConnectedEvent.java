@@ -1,6 +1,6 @@
 package org.kirya343.user.dto.event;
 
-import org.kirya343.security.core.dto.UserAuthData;
+import org.kirya343.security.api.dto.UserAuthData;
 
 public record UserConnectedEvent(
     UserAuthData authData

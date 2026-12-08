@@ -3,14 +3,14 @@ import type { LoggerConfig } from "./logger";
 import { LoggerFactory } from "./logger";
 
 const config: LoggerConfig = {
-    defaultLevel: "INFO",
+    defaultLevel: "NONE",
 
     categories: {
         Audio: {
             AudioBufferManager: "INFO",
-            MediaSource: "DEBUG",
-            Playback: "DEBUG",
-            PlaybackController: "DEBUG"
+            MediaSource: "NONE",
+            Playback: "NONE",
+            PlaybackController: "NONE"
         },
         WebSocket: "ERROR",
         GlobalContext: "INFO",
@@ -23,9 +23,11 @@ const config: LoggerConfig = {
         },
 
         Data: {
-            Room: "DEBUG",
-            Playlist: "DEBUG"
-        }
+            Room: "NONE",
+            Playlist: "NONE"
+        },
+
+        ContextMenuProvider: "NONE"
     },
 
     isGroupCollapsed: false

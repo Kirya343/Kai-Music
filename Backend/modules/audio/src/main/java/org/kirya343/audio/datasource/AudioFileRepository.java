@@ -21,7 +21,7 @@ public interface AudioFileRepository extends
         WHERE q.id = :queueItemId
     """)
     Optional<AudioFile> findAudioByQueueItem(
-        Long queueItemId
+        @Param("queueItemId") Long queueItemId
     );
 
     List<AudioFile> findByOwnerId(Long ownerId);

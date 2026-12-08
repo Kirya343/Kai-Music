@@ -2,7 +2,7 @@ package org.kirya343.room.services;
 
 import org.kirya343.room.datasource.ListeningRoom;
 import org.kirya343.user.datasource.User;
-import org.kirya343.security.core.dto.UserAuthData;
+import org.kirya343.security.api.dto.UserAuthData;
 import org.kirya343.room.datasource.ListeningRoomRepository;
 import org.kirya343.common.event.room.RoomDeletedEvent;
 import org.kirya343.common.event.room.RoomDisconnectedEvent;

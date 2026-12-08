@@ -8,13 +8,13 @@ import java.util.Map;
 import java.util.Set;
 
 import org.kirya343.audio.datasource.AudioFileRepository;
-import org.kirya343.common.event.playback.QueueChangedEvent;
+import org.kirya343.playback.api.QueueChangedEvent;
 import org.kirya343.playlist.datasource.model.Playlist;
 import org.kirya343.playlist.datasource.repository.PlaylistRepository;
 import org.kirya343.playlist.datasource.repository.QueueItemRepository;
 import org.kirya343.playlist.dto.queue.QueueItemCreateDTO;
 import org.kirya343.playlist.enums.PlaylistType;
-import org.kirya343.security.core.dto.UserAuthData;
+import org.kirya343.security.api.dto.UserAuthData;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -50,7 +50,7 @@ public class PlaylistQueueService {
 
     @Transactional
     public void setAudiosLiked(List<QueueItemCreateDTO> list, UserAuthData authData) {
-        Playlist playlist = playlistQueryService.getOrCreateLikedPlaylist(authData.id());
+        Playlist playlist = playlistQueryService.getOrCreatePlaylist(authData.id(), PlaylistType.LIKED);
 
         addQueueList(list, playlist.getId(), authData);
     }

@@ -11,6 +11,7 @@ import { TrackBody } from "../components/TrackBody/TrackBody";
 import { TrackActions } from "../components/TrackActions/TrackActions";
 import { TrackDragPreview } from "../components/TrackDragPreview/TrackDragPreview";
 import { IKebabAction } from "@/components/ui/KebabMenu/KebabMenu";
+import ContextKebabMenu from "../../KebabMenu/ContextKebabMenu";
 
 export interface TrackProps extends HTMLAttributes<HTMLDivElement> {
     audio: IAudio;
@@ -42,7 +43,7 @@ const Track = ({
     const { playlistsData } = useData();
     const dragGhostRef = useRef<HTMLDivElement>(null);
 
-    const isLiked = !!playlistsData.liked?.queue.some(
+    const isLiked = !!playlistsData.liked?.queue?.some(
         qi => qi.audio.id === audio.id
     );
 
@@ -56,7 +57,7 @@ const Track = ({
     ], [isLiked, actions, audio.id]);
 
     return (
-        <>
+        <ContextKebabMenu actions={finalActions}>
             <div
                 {...divProps}
                 className={clsx(
@@ -102,7 +103,7 @@ const Track = ({
                 ref={dragGhostRef}
                 audio={audio}
             />
-        </>
+        </ContextKebabMenu>
     );
 };
 

@@ -1,10 +1,12 @@
 "use client"
 
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import styles from "./KebabMenu.module.scss";
 import { EllipsisVerticalIcon } from "@/assets/icons";
 import clsx from "clsx";
 import { ReactNode } from "react";
+import styles from "./KebabMenu.module.scss";
+
+export { styles };
 
 /**
  * IKebabAction is interface for kebab-menu-action

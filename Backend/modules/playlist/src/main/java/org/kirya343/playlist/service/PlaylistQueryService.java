@@ -59,7 +59,10 @@ public class PlaylistQueryService {
 
         List<PlaylistQueueItemDTO> qis = queueItemRepository.findAllByPlaylistsIds(playlistIds);
 
-        return result.map(p -> PlaylistDTO.ofPlaylist(p, QueueItemDTO.ofPlaylistItems(qis)));
+        return result.map(p -> PlaylistDTO.ofPlaylist(
+            p, 
+            QueueItemDTO.ofListForPlaylist(p.getId(), qis)
+        ));
     }
 
     public Playlist getOrCreatePlaylist(Long ownerId, PlaylistType type) {

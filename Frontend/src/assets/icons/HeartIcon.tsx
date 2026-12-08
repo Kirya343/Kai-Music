@@ -1,15 +1,19 @@
-const HeartIcon = ({
-    filled
-}: {
+import { HTMLAttributes } from "react";
+
+interface HeartIconProps extends HTMLAttributes<HTMLOrSVGElement> {
     filled?: boolean
-}) => {
+}
+
+const HeartIcon = ({
+    filled,
+    ...props
+}: HeartIconProps) => {
     return (
         <svg 
             xmlns="http://www.w3.org/2000/svg" 
             viewBox="0 0 640 640"
             fill="currentColor"
-            width={35}
-            height={35}
+            {...props}
         >
             <path 
                 d={filled ? 

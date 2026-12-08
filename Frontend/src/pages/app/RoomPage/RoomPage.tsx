@@ -16,6 +16,7 @@ import AvatarStack from "@/components/ui/AvatarStack/AvatarStack";
 import { usePlaybackData, usePlaybackPlaylist, usePlaybackState } from "@playback";
 import { Artwork } from "@/components/ui/Artwork/Artwork";
 import clsx from "clsx";
+import ContextKebabMenu from "@/components/ui/KebabMenu/ContextKebabMenu";
 
 const logger = loggerFactory.getLogger("Pages.Room");
 
@@ -124,6 +125,31 @@ const RoomPage = () => {
         const rem = mins % 60;
         return `${h}h ${rem}m`;
     }, [totalDurationSec]);
+
+    const queueActions = useMemo(() => [
+        {
+            icon: <CheckBoxIcon />,
+            title: "Select tracks",
+            func: () => setSelectMode((prev) => !prev),
+        },
+        {
+            icon: <PlusIcon />,
+            title: "Add tracks",
+            func: () => setImportOpen(true),
+        },
+        {
+            icon: <ShuffleIcon />,
+            title: "Add random (30)",
+            func: async () => {
+                if (playbackPlaylist) {
+                    await playlistService.addRandomTracks(
+                        playbackPlaylist.id,
+                        30
+                    );
+                }
+            },
+        },
+    ], [])
 
     return (
         <>
@@ -298,109 +324,87 @@ const RoomPage = () => {
 
                         {/* Правая колонка: очередь воспроизведения */}
                         {(!isMobile || (isMobile && queueVisible)) && (
-                            <section className={styles.queueCard}>
-                                <div className={styles.queueHeader}>
-                                    <div className={styles.queueTitleGroup}>
-                                        <ArrowIcon direction="left" onClick={() => isMobile && setQueueVisible(false)}/>
-                                        <h2>Playback queue</h2>
-                                        <span className={styles.countBadge}>{sortedQueue.length}</span>
-                                    </div>
+                            <ContextKebabMenu actions={queueActions}>
+                                <section className={styles.queueCard}>
+                                    <div className={styles.queueHeader}>
+                                        <div className={styles.queueTitleGroup}>
+                                            <ArrowIcon direction="left" onClick={() => isMobile && setQueueVisible(false)}/>
+                                            <h2>Playback queue</h2>
+                                            <span className={styles.countBadge}>{sortedQueue.length}</span>
+                                        </div>
 
-                                    <div className={styles.queueControls}>
-                                        <button
-                                            type="button"
-                                            className={`${styles.ghostBtn} ${
-                                                selectMode ? styles.ghostBtnActive : ""
-                                            }`}
-                                            onClick={() => setSelectMode((prev) => !prev)}
-                                        >
-                                            {selectMode ? "Done" : "Select"}
-                                        </button>
-
-                                        <KebabMenu
-                                            actions={[
-                                                {
-                                                    icon: <CheckBoxIcon />,
-                                                    title: "Select tracks",
-                                                    func: () => setSelectMode((prev) => !prev),
-                                                },
-                                                {
-                                                    icon: <PlusIcon />,
-                                                    title: "Add tracks",
-                                                    func: () => setImportOpen(true),
-                                                },
-                                                {
-                                                    icon: <ShuffleIcon />,
-                                                    title: "Add random (30)",
-                                                    func: async () => {
-                                                        if (playbackPlaylist) {
-                                                            await playlistService.addRandomTracks(
-                                                                playbackPlaylist.id,
-                                                                30
-                                                            );
-                                                        }
-                                                    },
-                                                },
-                                            ]}
-                                        />
-                                    </div>
-                                </div>
-
-                                {sortedQueue.length > 0 ? (
-                                    <SelectableList
-                                        className={styles.trackList}
-                                        data={sortedQueue.map((qi) => ({
-                                            id: qi.audio.id,
-                                            node: (
-                                                <PlaybackQueueTrack
-                                                    key={qi.id}
-                                                    queueItem={qi}
-                                                    playing={playbackState?.entryId === qi.id}
-                                                />
-                                            ),
-                                        }))}
-                                        extraActions={[
-                                            {
-                                                title: "Remove from queue",
-                                                func: (ids) =>
-                                                    playlistService.removeEntry(
-                                                        playbackPlaylist?.id,
-                                                        ids
-                                                    ),
-                                                influence: "selected",
-                                            },
-                                        ]}
-                                        selectMode={selectMode}
-                                        setSelectMode={setSelectMode}
-                                        trackedItem={playbackState?.entryId}
-                                        initialVisible={"all"}
-                                    />
-                                ) : (
-                                    <div className={styles.emptyQueue}>
-                                        <div className={styles.emptyTitle}>Queue is empty right now</div>
-                                        <p className={styles.emptyDesc}>
-                                            Add tracks from your library or fill it with a random mix to
-                                            get the room going.
-                                        </p>
-                                        <div className={styles.emptyActions}>
+                                        <div className={styles.queueControls}>
                                             <button
                                                 type="button"
-                                                className={styles.primaryAction}
-                                                onClick={() => setImportOpen(true)}
+                                                className={clsx(
+                                                    styles.ghostBtn,
+                                                    selectMode ? styles.ghostBtnActive : ""
+                                                )}
+                                                onClick={() => setSelectMode((prev) => !prev)}
                                             >
-                                                Add tracks
+                                                {selectMode ? "Done" : "Select"}
                                             </button>
-                                            <button
-                                                type="button"
-                                                className={styles.secondaryAction}
-                                                onClick={handleAddRandom}
-                                            >
-                                                Fill random tracks
-                                            </button>
+
+                                            <KebabMenu actions={queueActions}/>
                                         </div>
                                     </div>
-                                )}
-                            </section>
+
+                                    {sortedQueue.length > 0 ? (
+                                        <SelectableList
+                                            className={styles.trackList}
+                                            data={sortedQueue.map((qi) => ({
+                                                id: qi.audio.id,
+                                                node: (
+                                                    <PlaybackQueueTrack
+                                                        key={qi.id}
+                                                        queueItem={qi}
+                                                        playing={playbackState?.entryId === qi.id}
+                                                    />
+                                                ),
+                                            }))}
+                                            extraActions={[
+                                                {
+                                                    title: "Remove from queue",
+                                                    func: (ids) =>
+                                                        playlistService.removeEntry(
+                                                            playbackPlaylist?.id,
+                                                            ids
+                                                        ),
+                                                    influence: "selected",
+                                                },
+                                            ]}
+                                            selectMode={selectMode}
+                                            setSelectMode={setSelectMode}
+                                            trackedItem={playbackState?.entryId}
+                                            initialVisible={"all"}
+                                        />
+                                    ) : (
+                                        <div className={styles.emptyQueue}>
+                                            <div className={styles.emptyTitle}>Queue is empty right now</div>
+                                            <p className={styles.emptyDesc}>
+                                                Add tracks from your library or fill it with a random mix to
+                                                get the room going.
+                                            </p>
+                                            <div className={styles.emptyActions}>
+                                                <button
+                                                    type="button"
+                                                    className={styles.primaryAction}
+                                                    onClick={() => setImportOpen(true)}
+                                                >
+                                                    Add tracks
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    className={styles.secondaryAction}
+                                                    onClick={handleAddRandom}
+                                                >
+                                                    Fill random tracks
+                                                </button>
+                                            </div>
+                                        </div>
+                                    )}
+                                </section>
+                            </ContextKebabMenu>
                         )}
                     </div>
                 </Loader>

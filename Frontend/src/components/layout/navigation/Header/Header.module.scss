@@ -109,3 +109,54 @@
         }
     }
 }
+
+.searchWrapper {
+    position: relative;
+    max-width: 500px;
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-right: .5rem;
+
+    border: 2px solid;
+    width: 100%;
+    border-radius: 100px;
+
+    overflow: hidden;
+
+    @include glass;
+}
+
+.searchInput {
+    padding: 8px 15px;
+    width: 100%;
+    border-radius: 0;
+    border: none;
+    color: #cac9c8;
+    background-color: transparent;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    
+    &:focus {
+        outline: none;
+    }
+}
+
+.libraryLink {
+
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    svg {
+        width: 22px;
+    }
+
+    &:global(.active) {
+        color: #77da77;
+    }
+}

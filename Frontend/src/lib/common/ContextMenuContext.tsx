@@ -2,6 +2,7 @@ import { IKebabAction } from "@/components/ui/KebabMenu/KebabMenu";
 import * as ContextMenu from "@radix-ui/react-context-menu";
 import { createContext, ReactNode, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { styles } from "@/components/ui/KebabMenu/KebabMenu"
+import { loggerFactory } from "./utils";
 
 interface MenuRegistration {
     id: symbol;
@@ -24,6 +25,8 @@ const ContextMenuContext = createContext<ContextMenuContextValue | null>(null);
 
 const CONTEXT_MENU_ATTRIBUTE = "data-context-kebab";
 
+const logger = loggerFactory.getLogger("ContextMenuProvider")
+
 export const useContextMenu = () => {
     const context = useContext(ContextMenuContext);
 
@@ -44,7 +47,6 @@ export const ContextMenuProvider = ({
     );
 
     const [activeActions, setActiveActions] = useState<IKebabAction[]>([]);
-
     const [open, setOpen] = useState(false);
 
     const triggerRef = useRef<HTMLButtonElement>(null);
@@ -53,6 +55,11 @@ export const ContextMenuProvider = ({
         element: HTMLElement,
         actions: IKebabAction[]
     ) => {
+        if (!(element instanceof HTMLElement)) {
+            logger.error("[ContextMenu] Invalid registration element", element);
+            return () => {};
+        }
+
         const id = Symbol("context-menu");
 
         registrations.current.set(id, {
@@ -61,7 +68,15 @@ export const ContextMenuProvider = ({
             actions
         });
 
+        logger.debug("[ContextMenu] REGISTER", {
+            id: id.toString(),
+            element,
+            html: element.outerHTML.slice(0, 300),
+            actions: actions.map(action => action.title)
+        });
+
         return () => {
+            logger.debug("[ContextMenu] UNREGISTER", id.toString());
             registrations.current.delete(id);
         };
     }, []);

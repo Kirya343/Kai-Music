@@ -1,12 +1,13 @@
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import styles from "./Header.module.scss"
 import { useAuth } from "@user";
 import { PlaylistIcon, DoorIcon, LibraryIcon, UserIcon, HomeIcon } from "@/assets/icons";
 import { useGlobal } from "@common";
-import { ReactNode } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import clsx from "clsx";
 import Logo from "@/components/ui/Logo/Logo";
 import { usePlaybackData } from "@playback";
+import { SearchInput } from "@/components/ui/SearchInput/SearchInput";
 
 /**
  * interface for NavigationLink conponents
@@ -31,6 +32,11 @@ const Header = () => {
     const { user, isAuthenticated } = useAuth();
     const playbackData = usePlaybackData();
     const { isMobile } = useGlobal();
+    const navigate = useNavigate();
+
+    const [searchParams] = useSearchParams(); 
+
+    const [searchQuery, setSearchQuery] = useState(searchParams.get("query") ?? "");
 
     /**
      * disabling on mobile displays
@@ -39,8 +45,7 @@ const Header = () => {
 
     const links: INavigationLink[] = [
         { to: "/app", icon: <HomeIcon className={styles.linkIcon} />, title: "Home" },
-        { to: "/app/room", icon: <DoorIcon className={styles.linkIcon} />, title: "Room", condition: !!playbackData.room },
-        { to: "/app/library", icon: <LibraryIcon className={styles.linkIcon} />, title: "Library", condition: isAuthenticated },
+        { to: "/app/room", icon: <DoorIcon className={styles.linkIcon} />, title: "Room", condition: !!playbackData.room }
     ]
     
     return (
@@ -51,6 +56,24 @@ const Header = () => {
                 </div>
                 <div className={styles.navigation}>
                     {links.map(l => <NavigationLink key={l.title} link={l} />)}
+                    <div className={styles.searchWrapper}>
+                        <input
+                            type="search"
+                            value={searchQuery}
+                            onChange={event => setSearchQuery(event.target.value)}
+                            placeholder="What do you want to play?"
+                            className={clsx(styles.searchInput)}
+                            onKeyDown={event => {
+                                if (event.key === "Enter") {
+                                    navigate(`/app/library?query=${encodeURIComponent(searchQuery)}`);
+                                }
+                            }}
+                        />
+
+                        <NavLink to={"/app/library"} className={styles.libraryLink} > 
+                            <LibraryIcon />
+                        </NavLink>
+                    </div>
                 </div>
                 <div className={styles.authenticationContainer}>
                     {isAuthenticated ? (
@@ -77,7 +100,6 @@ const NavigationLink = ({ link }: { link: INavigationLink }) => {
     return (link.condition ?? true) && (
         <NavLink to={link.to} className={clsx(styles.link, isActive && styles.active)}>
             {link.icon}
-            <span className={styles.subtitle}>{link.title}</span>
         </NavLink>
     )
 }

@@ -1,28 +1,35 @@
 import { IAudio } from "@audio";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import styles from "./LibraryPage.module.scss"
 import AudioFileModal from "@/components/modals/AudioFileModal/AudioFileModal";
 import LibraryTrack from "@/components/ui/track/variations/LibraryTrack";
-import SearchableLayout from "@/components/layout/SearchableLayout/SearchableLayout";
 import { usePlaybackPlaylist, usePlaybackState } from "@playback";
 import SelectableList from "@/components/ui/SelectableList/SelectableList";
 import Loader from "@/components/ui/Loader/Loader";
 import { libraryService } from "@library";
 import LibraryPlaylistCard from "@/components/ui/playlist/LibraryPlaylistCard/LibraryPlaylistCard";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import PageLayout from "@/components/layout/PageLayout/PageLayout";
 
 const LibraryPage = () => {
 
     const [selectMode, setSelectMode] = useState<boolean>(false);
 
+    const [searchParams] = useSearchParams(); 
+
+    const query = searchParams.get("query") ?? "";
+    const page = Number(searchParams.get("page") ?? 0);
+    const params = searchParams.get("params") ?? "";
+    
     const {
-        setSearchQuery,
-        searchQuery,
-        audiosPage, 
+        audiosPage,
         playlistsPage,
         loading,
         changeAudioPage
-    } = libraryService.useLibrary();
+    } = libraryService.useLibrary(query, page, params);
+
+    console.log(query, page)
+    console.log(audiosPage, playlistsPage)
 
     const [audioFileView, setAudioFileView] = useState<IAudio | null>(null);
     const navigate = useNavigate()
@@ -37,10 +44,7 @@ const LibraryPage = () => {
     }, [playbackPlaylist?.queue, playbackState?.entryId]);
 
     return (
-        <SearchableLayout
-            title="Library"
-            search={{ searchQuery, setSearchQuery, filteredList: audiosPage?.content || [] }}
-        >
+        <PageLayout header={"Library"}>
             <div className={styles.playlists}>
                 {playlistsPage?.content.map(playlist => (
                     <LibraryPlaylistCard
@@ -87,7 +91,7 @@ const LibraryPage = () => {
                 audioFile={audioFileView} 
                 onClose={() => setAudioFileView(null)} 
             />
-        </SearchableLayout>
+        </PageLayout>
     )
 }
 

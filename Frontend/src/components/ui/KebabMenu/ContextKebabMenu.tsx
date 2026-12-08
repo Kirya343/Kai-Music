@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode, useEffect, useRef } from "react";
+import { cloneElement, Fragment, isValidElement, ReactElement, useEffect, useRef } from "react";
 import { useContextMenu } from "@/lib/common/ContextMenuContext";
 import { IKebabAction } from "./KebabMenu";
 
@@ -11,29 +11,39 @@ export const ContextKebabMenu = ({
     children
 }: {
     actions: IKebabAction[];
-    children: ReactNode;
+    children: ReactElement;
 }) => {
     const { register } = useContextMenu();
-    const ref = useRef<HTMLDivElement>(null);
+    const ref = useRef<HTMLElement | null>(null);
 
     useEffect(() => {
-        const element = ref.current;
-
-        if (!element) {
+        if (!ref.current) {
             return;
         }
 
-        return register(element, actions);
+        return register(ref.current, actions);
     }, [register, actions]);
 
-    return (
-        <div
-            ref={ref}
-            {...{ [CONTEXT_MENU_ATTRIBUTE]: "" }}
-        >
-            {children}
-        </div>
-    );
+    if (!isValidElement(children) || children.type === Fragment) {
+        throw new Error(
+            "[ContextKebabMenu] Children must be a single DOM element or a component that forwards its ref."
+        );
+    }
+
+    return cloneElement(children, {
+        [CONTEXT_MENU_ATTRIBUTE]: "",
+        ref: (node: HTMLElement | null) => {
+            ref.current = node;
+
+            const childRef = (
+                children.props as { ref?: (node: HTMLElement | null) => void }
+            ).ref;
+
+            if (typeof childRef === "function") {
+                childRef(node);
+            }
+        }
+    } as any);
 };
 
 

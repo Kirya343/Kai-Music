@@ -25,4 +25,14 @@
         padding: 0;
         padding-right: 5px;
     }
+
+    @include mobile-exclude {
+        .actions {
+            display: none;
+        }
+
+        &:hover .actions {
+            display: flex;
+        }
+    }
 }

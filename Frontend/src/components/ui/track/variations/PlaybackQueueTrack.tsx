@@ -52,10 +52,21 @@ const PlaybackQueueTrack = ({
             visualProps={{
                 id: true,
                 title: true,
-                artist: true
+                artist: true,
+                album: false,
+                duration: false
             }}
 
             playing={playing}
+
+            settings={{
+                body: {
+                    artwork: {
+                        size: "sm",
+                        rounded: "md"
+                    }
+                }
+            }}
 
             {...props}
         />

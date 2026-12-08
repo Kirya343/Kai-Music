@@ -3,6 +3,7 @@ import * as api from "./library.api"
 import { IPage } from "@common"
 import { IAudio } from "@audio"
 import { Playlist } from "@playlist"
+import { useNavigate } from "react-router-dom"
 
 /**
  * Controls data for audio library
@@ -11,20 +12,26 @@ import { Playlist } from "@playlist"
  * 
  * @returns data to view the library tracks and voids to filter the list
  */
-export const useLibrary = () => {
+export const useLibrary = (
+    searchQuery: string = "", 
+    page: number = 0, 
+    params: string = ""
+) => {
 
     const [audiosPage, setAudiosPage] = useState<IPage<IAudio> | null>(null)
     const [playlistsPage, setPlaylistsPage] = useState<IPage<Playlist> | null>(null)
     
     /** List of current uploads */
     const [loading, setLoading] = useState<boolean>(true)
-
-    const [searchQuery, setSearchQuery] = useState<string>("")
-    const [page, setPage] = useState<number>(0)
+    const navigate = useNavigate();
     
-    const loadLibrary = useCallback(async (searchQuery: string, page: number) => {
+    const loadLibrary = useCallback(async () => {
         try {
-            const res = await api.loadLibrary(searchQuery, page, 10);
+            const query = `${params} ${searchQuery}`.trim();
+
+            console.log("query", query)
+
+            const res = await api.loadLibrary(query, page, 10);
 
             console.log(res.data)
 
@@ -37,27 +44,25 @@ export const useLibrary = () => {
         } finally {
             setLoading(false)
         }
-    }, [setLoading])
+    }, [searchQuery, page, params])
 
     useEffect(() => {
-        loadLibrary(searchQuery, page)
-    }, [searchQuery, page])
-
-    useEffect(() => {
-        console.log(loading)
-    }, [loading])
+        loadLibrary()
+    }, [searchQuery, page, params])
 
     const changeAudioPage = (page: number) => {
-        setSearchQuery(prev => {
-            const query = prev.replace(/include:\S+\s*/g, "").trim();
+        if (params.includes("include:audios")) {
+            navigate(`/app/library?query=${searchQuery}&page=${page}&params=${params}`)
+        } else {
 
-            return `include:audios ${query}`.trim();
-        });
-        setPage(page)
+            const clearedParams = params.replace(/include:\S+\s*/g, "").trim();
+            const newParams = `include:audios ${clearedParams}`.trim()
+
+            navigate(`/app/library?query=${searchQuery}&page=${page}&params=${newParams}`)
+        }
     }
 
     return { 
-        setSearchQuery, searchQuery,
         audiosPage, playlistsPage, loading,
         changeAudioPage,
     };

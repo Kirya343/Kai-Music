@@ -31,8 +31,6 @@ const DesktopAudioPlayer = () => {
     const { playingAudio } = usePlaybackPlaylist();
     const playbackData = usePlaybackData();
 
-    console.log(!autoPlay, playbackData.room, !playbackState?.pause)
-
     return playingAudio && playbackState && !isMobile && (
         <div 
             className={styles.player} 

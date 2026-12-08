@@ -47,7 +47,7 @@ button {
 
     transition: transform 0.2s ease, filter 0.2s ease;
 
-    @include click
+    @include click(1, false)
 }
 
 a {

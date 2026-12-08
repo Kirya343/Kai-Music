@@ -10,7 +10,7 @@ public record QueueItemDTO(
     Long id,
     Long position,
     AudioDTO audio
-) {
+) implements IQueueItem {
 
     public static QueueItemDTO ofQueueItem(QueueItem qi) {
         return new QueueItemDTO(
@@ -20,7 +20,19 @@ public record QueueItemDTO(
         );
     }
 
+    public static QueueItemDTO ofPlaylistItem(IPlaylistQueueItem queueItem) {
+        return new QueueItemDTO(
+            queueItem.id(),
+            queueItem.position(),
+            null
+        );
+    }
+
     public static List<QueueItemDTO> ofList(Collection<QueueItem> queueItems) {
-        return queueItems.stream().map(qi -> QueueItemDTO.ofQueueItem(qi)).toList();
+        return queueItems.stream().map(QueueItemDTO::ofQueueItem).toList();
+    }
+
+    public static List<QueueItemDTO> ofPlaylistItems(Collection<? extends IPlaylistQueueItem> queueItems) {
+        return queueItems.stream().map(QueueItemDTO::ofPlaylistItem).toList();
     }
 }

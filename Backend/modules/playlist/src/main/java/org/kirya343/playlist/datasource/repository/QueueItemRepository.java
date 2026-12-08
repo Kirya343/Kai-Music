@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import org.kirya343.playlist.datasource.model.QueueItem;
+import org.kirya343.playlist.dto.queue.PlaylistQueueItemDTO;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -304,4 +305,15 @@ public interface QueueItemRepository extends JpaRepository<QueueItem, Long> {
     int normalizePositions(
         @Param("playlistId") Long playlistId
     );
+
+    @Query("""
+        SELECT new org.kirya343.playlist.dto.queue.PlaylistQueueItemDTO(
+            q.id,
+            q.position,
+            q.playlist.id
+        )
+        FROM QueueItem q
+        WHERE q.playlist.id IN :playlistIds
+    """)
+    List<PlaylistQueueItemDTO> findAllByPlaylistsIds(@Param("playlistIds") List<Long> playlistIds);
 }

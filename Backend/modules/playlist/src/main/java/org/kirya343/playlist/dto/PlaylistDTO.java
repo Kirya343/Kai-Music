@@ -18,7 +18,8 @@ public record PlaylistDTO(
     String title,
     List<QueueItemDTO> queue
 ) {
-    public static PlaylistDTO ofPlaylist(Playlist playlist) {
+
+    public static PlaylistDTO ofPlaylist(Playlist playlist, List<QueueItemDTO> queue) {
 
         return new PlaylistDTO(
             playlist.getId(),
@@ -29,23 +30,16 @@ public record PlaylistDTO(
             playlist.isPublic(),
             playlist.getType(),
             playlist.getTitle(),
-            QueueItemDTO.ofList(playlist.getQueue())
+            queue
         );
     }
 
-    public static PlaylistDTO ofPlaylistShort(Playlist playlist) {
+    public static PlaylistDTO ofPlaylist(Playlist playlist) {
+        return PlaylistDTO.ofPlaylist(playlist, QueueItemDTO.ofList(playlist.getQueue()));
+    }
 
-        return new PlaylistDTO(
-            playlist.getId(),
-            ShortUserDTO.ofUser(playlist.getOwner()),
-            playlist.getSourcePlaylistId(),
-            0,
-            playlist.getPosition(),
-            playlist.isPublic(),
-            playlist.getType(),
-            playlist.getTitle(),
-            null
-        );
+    public static PlaylistDTO ofPlaylistShort(Playlist playlist) {
+        return PlaylistDTO.ofPlaylist(playlist, null);
     }
 
     public static List<PlaylistDTO> ofListShort(List<Playlist> playlists) {

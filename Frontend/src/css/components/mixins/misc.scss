@@ -1,11 +1,13 @@
 @use "sass:math";
 
-@mixin click($size: 1) {
+@mixin click($size: 1, $shadow: true) {
     $scale: 0.97 - math.div($size, 100);
 
-    box-shadow:
-        0 2px 4px #00000020,
-        0 1px 2px #00000010;
+    @if $shadow == true {
+        box-shadow:
+            0 2px 4px #00000020,
+            0 1px 2px #00000010;
+    }
 
     transition:
         transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1),

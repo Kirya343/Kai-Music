@@ -50,7 +50,7 @@ public class PlaylistQueueService {
 
     @Transactional
     public void setAudiosLiked(List<QueueItemCreateDTO> list, UserAuthData authData) {
-        Playlist playlist = playlistQueryService.getOrCreateLikedPlaylist(authData.id());
+        Playlist playlist = playlistQueryService.getOrCreatePlaylist(authData.id(), PlaylistType.LIKED);
 
         addQueueList(list, playlist.getId(), authData);
     }

@@ -62,11 +62,7 @@ public class PlaylistQueryService {
         return result.map(p -> PlaylistDTO.ofPlaylist(p, QueueItemDTO.ofPlaylistItems(qis)));
     }
 
-    public Playlist getOrCreateLikedPlaylist(Long ownerId) {
-        return getOrCreatePlaylistByType(ownerId, PlaylistType.LIKED, "Liked songs");
-    }
-
-    public Playlist getOrCreateUploadedPlaylist(Long ownerId) {
-        return getOrCreatePlaylistByType(ownerId, PlaylistType.UPLOADED, "Uploaded songs");
+    public Playlist getOrCreatePlaylist(Long ownerId, PlaylistType type) {
+        return getOrCreatePlaylistByType(ownerId, type, type.getTitle());
     }
 }

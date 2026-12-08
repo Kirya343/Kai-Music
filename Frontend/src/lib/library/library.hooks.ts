@@ -31,7 +31,7 @@ export const useLibrary = (
 
             console.log("query", query)
 
-            const res = await api.loadLibrary(query, page, 10);
+            const res = await api.loadLibrary(query, page, 50);
 
             console.log(res.data)
 

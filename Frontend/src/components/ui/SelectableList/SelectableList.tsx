@@ -19,7 +19,8 @@ interface SelectableListProps<T extends ItemKey> extends HTMLAttributes<HTMLDivE
         page: number;
         totalPages: number;
         onPageChange: (page: number) => void
-    }
+    },
+    noScroll?: true
 }
 
 interface ListActionBase {
@@ -48,6 +49,7 @@ export default function SelectableList<T extends ItemKey>({
     trackedItem,
     initialVisible = 50,
     pagination,
+    noScroll,
     ...props
 }: SelectableListProps<T>) {
 
@@ -221,7 +223,7 @@ export default function SelectableList<T extends ItemKey>({
             </div>
         </div>, modalRoot
     ) : (
-        <div className={styles.wrapper}>
+        <div className={clsx(styles.wrapper, noScroll && styles.noScroll)}>
             {renderList()}
 
             <button 

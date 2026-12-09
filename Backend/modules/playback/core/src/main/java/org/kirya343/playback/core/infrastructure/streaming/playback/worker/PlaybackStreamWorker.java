@@ -39,6 +39,8 @@ public class PlaybackStreamWorker extends DiagnosticLoggable {
     private final PlaybackTrackManager trackManager; 
     private final PlaybackTickScheduler tickScheduler;
 
+    private final Runnable onEmpty;
+
     public void applyState(PlaybackStateDTO state) {
         if (state == null) return;
 
@@ -91,6 +93,10 @@ public class PlaybackStreamWorker extends DiagnosticLoggable {
 
     public void unsubscribe(String userSub) {
         subscriberManager.unsubscribe(userSub);
+
+        if (!subscriberManager.hasSubscribers()) {
+            onEmpty.run();
+        }
     }
 
     public PlaybackPresence getPresence() {
@@ -130,11 +136,13 @@ public class PlaybackStreamWorker extends DiagnosticLoggable {
         PlaybackStateDTO currentState,
         QueueService queueService,
         AudioStorageService audioStorageService,
-        AudioQueryService audioQueryService
+        AudioQueryService audioQueryService, 
+        Runnable onEmpty
     ) {
 
         this.target = target;
         this.eventPublisher = eventPublisher;
+        this.onEmpty = onEmpty;
 
         this.trackManager = new PlaybackTrackManager(
             target, 

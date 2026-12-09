@@ -53,7 +53,7 @@ const PlaylistPage = ({}: {}) => {
     }, [filteredList]);
 
     const playingAudioId = useMemo(() => {
-        return playbackPlaylist?.queue.find((item) => item.id === playbackState?.entryId)?.audio.id;
+        return playbackPlaylist?.queue?.find((item) => item.id === playbackState?.entryId)?.audio.id;
     }, [playbackPlaylist?.queue, playbackState?.entryId]);
 
     const handleAddRandom = async () => {
@@ -257,6 +257,7 @@ const PlaylistPage = ({}: {}) => {
             )}
             {sortedQueue.length > 0 ? (
                 <SelectableList
+                    noScroll
                     className={styles.trackList}
                     data={sortedQueue.map((qi, idx) => ({
                         id: qi.audio.id,

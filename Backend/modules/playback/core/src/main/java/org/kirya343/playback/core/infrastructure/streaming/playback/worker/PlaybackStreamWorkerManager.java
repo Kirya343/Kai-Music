@@ -98,7 +98,8 @@ public class PlaybackStreamWorkerManager {
                 PlaybackStateDTO.ofState(state),
                 queueService,
                 audioStorageService,
-                audioQueryService
+                audioQueryService,
+                () -> removeWorker(target)
             );
 
             log.debug("Успешно создан воркер {}", target);
@@ -119,5 +120,9 @@ public class PlaybackStreamWorkerManager {
         if (worker != null) {
             worker.shutdown();
         }
+    }
+
+    public void removeWorker(PlaybackTarget target) {
+        removeWorker(target.type(), target.id());
     }
 }

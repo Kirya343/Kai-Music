@@ -12,6 +12,7 @@
 
     @include mobile {
         gap: .5rem;
+        overflow: auto;
     }
 }
 
@@ -19,16 +20,19 @@
     display: flex;
     flex-direction: column;
     flex: 1;
-    min-height: 0;
+    min-height: max-content;
     min-width: 0;
 
     gap: 0.5rem;
-    overflow: auto;
+    overflow: visible;
+
+    @include mobile {
+        overflow: auto;
+        min-height: 0;
+    }
 }
 
 .header {
-    position: sticky;
-    top: 0;
     text-align: center;
     padding: 1rem 0;
     display: flex;
@@ -40,6 +44,8 @@
     }
 
     @include mobile {
+        position: sticky;
+        top: 0;
         padding: .5rem 0;
     }
 }

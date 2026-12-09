@@ -9,6 +9,17 @@
     display: flex;
     flex-direction: column;
     flex: 1;
+
+    &.noScroll {
+        overflow: visible;
+        height: fit-content;
+        flex: none;
+
+        .list {
+            overflow-y: visible;
+            height: fit-content;
+        }
+    }
 }
 
 .list {

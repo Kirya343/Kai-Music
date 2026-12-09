@@ -64,7 +64,7 @@ const Track = ({
 
     return (
         <>
-            <ContextKebabMenu actions={finalActions}>
+            <ContextKebabMenu actions={[...extraActions ?? [], ...finalActions]}>
                 <div
                     {...divProps}
                     className={clsx(

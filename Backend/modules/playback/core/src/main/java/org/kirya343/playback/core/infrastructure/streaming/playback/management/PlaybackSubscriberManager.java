@@ -31,7 +31,6 @@ public class PlaybackSubscriberManager {
     public PlaybackSubscriberManager(
         PlaybackTarget target,
         PlaybackContext currentPlayback
-
     ) {
         this.target = target;
         this.currentPlayback = currentPlayback;
@@ -39,6 +38,10 @@ public class PlaybackSubscriberManager {
         
     public void broadcast(Consumer<UserStreamWorker> action) {
         userStreamWorkers.values().forEach(action);
+    }
+
+    public boolean hasSubscribers() {
+        return presence.countAll() != 0;
     }
 
     public void subscribe(UserStreamWorker worker, ShortUserDTO userDto) {

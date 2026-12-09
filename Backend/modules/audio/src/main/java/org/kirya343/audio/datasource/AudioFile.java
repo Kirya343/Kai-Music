@@ -7,7 +7,6 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -15,7 +14,6 @@ import lombok.Setter;
 @Entity
 @Getter
 @NoArgsConstructor
-@AllArgsConstructor 
 public class AudioFile {
     
     @Id
@@ -44,4 +42,28 @@ public class AudioFile {
 
     @ManyToOne
     private User owner;
+
+    public AudioFile(
+            String name, 
+            String path, 
+            String format, 
+            User owner,
+            String title, 
+            String artist, 
+            String album, 
+            String coverUrl,
+            Long duration,
+            Integer chunks
+        ) {
+        this.name = name;
+        this.path = path;
+        this.format = format;
+        this.owner = owner;
+        this.title = title;
+        this.artist = artist;
+        this.album = album;
+        this.coverUrl = coverUrl;
+        this.duration = duration;
+        this.chunks = chunks;
+    }
 }

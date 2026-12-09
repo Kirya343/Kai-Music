@@ -23,5 +23,9 @@
     ],
     "[java]": {
         "displayTodos.enable": false
-    }
+    },
+    "java.project.outputPath": "build",
+    "java.autobuild.enabled": false,
+
+    "java.gradle.buildServer.enabled": "on"
 }

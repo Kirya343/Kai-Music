@@ -22,6 +22,13 @@ allprojects {
 
 subprojects {
     apply(plugin = "java-library")
+    apply(plugin = "eclipse")
+
+    layout.buildDirectory.set(
+        rootProject.layout.buildDirectory.dir(
+            path.removePrefix(":").replace(":", "/")
+        )
+    )
 
     extensions.configure<JavaPluginExtension> {
         toolchain {

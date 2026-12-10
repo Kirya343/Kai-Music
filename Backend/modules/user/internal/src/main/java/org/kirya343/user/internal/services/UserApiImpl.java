@@ -1,10 +1,19 @@
 package org.kirya343.user.internal.services;
 
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
 import org.kirya343.user.api.UserApi;
+import org.kirya343.user.api.dto.ShortUserDTO;
 import org.kirya343.user.api.model.User;
+import org.kirya343.user.internal.datasource.UserModel;
 import org.kirya343.user.internal.datasource.UserRepository;
 import org.springframework.stereotype.Service;
 
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 
 @Service 
@@ -12,8 +21,38 @@ import lombok.RequiredArgsConstructor;
 public class UserApiImpl implements UserApi {
     
     private final UserRepository userRepository;
+    private final UserCommandService userCommandService;
 
-    public User findById(Long userId) {
-        return userRepository.findById(userId).orElseThrow();
+    public Optional<User> findById(Long userId) {
+        return userRepository.findById(userId).map(User.class::cast);
+    }
+
+    public Optional<User> findByEmail(String email) {
+        return userRepository.findByEmail(email).map(User.class::cast);
+    }
+
+    public boolean existsByEmail(String email) {
+        return userRepository.existsByEmail(email);
+    }
+
+    public boolean authenticate(User user, String rawPassword) {
+        UserModel userModel = (UserModel) user;
+        return userCommandService.authenticate(userModel, rawPassword);
+    }
+
+    public User registerLocal(String email, String name, String password, HttpServletRequest request) {
+        return userCommandService.registerLocal(email, name, password, request);
+    }
+
+    public Map<Long, ShortUserDTO> getShortUsers(Collection<Long> userIds) {
+        List<UserModel> users = userRepository.findAllById(userIds);
+
+        Map<Long, ShortUserDTO> usersMap = users.stream()
+            .collect(Collectors.toMap(
+                User::getId,
+                ShortUserDTO::ofModel
+            ));
+
+        return usersMap;
     }
 }

@@ -42,7 +42,7 @@ public interface PlaylistRepository extends
     @Query("""
         SELECT p
         FROM Playlist p
-        WHERE p.owner.id = :userId 
+        WHERE p.ownerId = :userId 
         AND p.type = :type
         """)
     Optional<Playlist> findPlaylistByTypeByOwnerId(
@@ -54,7 +54,7 @@ public interface PlaylistRepository extends
         SELECT p
         FROM Playlist p
         WHERE (
-            p.owner.id = :userId
+            p.ownerId = :userId
             OR EXISTS (
                 SELECT sp
                 FROM SavedPlaylist sp

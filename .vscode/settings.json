@@ -25,7 +25,7 @@
         "displayTodos.enable": false
     },
     "java.project.outputPath": "build",
-    "java.autobuild.enabled": false,
+    "java.autobuild.enabled": true,
 
-    "java.settings.url": "/home/kirill/.config/Code/java-settings/settings.prefs"
+    "java.settings.url": "/home/kirya343/.config/Code/java-settings/settings.prefs"
 }

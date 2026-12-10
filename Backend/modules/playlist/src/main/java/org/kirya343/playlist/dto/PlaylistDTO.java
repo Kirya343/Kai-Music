@@ -19,11 +19,11 @@ public record PlaylistDTO(
     List<QueueItemDTO> queue
 ) {
 
-    public static PlaylistDTO ofPlaylist(Playlist playlist, List<QueueItemDTO> queue) {
+    public static PlaylistDTO ofPlaylist(Playlist playlist, ShortUserDTO owner, List<QueueItemDTO> queue) {
 
         return new PlaylistDTO(
             playlist.getId(),
-            ShortUserDTO.ofUser(playlist.getOwner()),
+            owner,
             playlist.getSourcePlaylistId(),
             playlist.getSavedBy().size(),
             playlist.getPosition(),
@@ -33,13 +33,18 @@ public record PlaylistDTO(
             queue
         );
     }
+    
+    public static PlaylistDTO ofPlaylist(Playlist playlist, ShortUserDTO owner) {
+        return PlaylistDTO.ofPlaylist(playlist, owner, QueueItemDTO.ofList(playlist.getQueue()));
+    }
 
     public static PlaylistDTO ofPlaylist(Playlist playlist) {
-        return PlaylistDTO.ofPlaylist(playlist, QueueItemDTO.ofList(playlist.getQueue()));
+        // TODO: Resolve problem about fetching user
+        return PlaylistDTO.ofPlaylist(playlist, null, QueueItemDTO.ofList(playlist.getQueue()));
     }
 
     public static PlaylistDTO ofPlaylistShort(Playlist playlist) {
-        return PlaylistDTO.ofPlaylist(playlist, null);
+        return PlaylistDTO.ofPlaylist(playlist, null, null);
     }
 
     public static List<PlaylistDTO> ofListShort(List<Playlist> playlists) {

@@ -3,9 +3,8 @@ package org.kirya343.authentication.service;
 import java.util.Arrays;
 
 import org.kirya343.security.internal.jwt.JwtService;
-import org.kirya343.user.internal.services.UserCommandService;
-import org.kirya343.user.internal.datasource.UserModel;
-import org.kirya343.user.internal.datasource.UserRepository;
+import org.kirya343.user.api.UserApi;
+import org.kirya343.user.api.model.User;
 import org.kirya343.authentication.dto.AuthResponse;
 import org.kirya343.authentication.dto.LoginRequest;
 import org.kirya343.authentication.dto.RegisterRequest;
@@ -25,16 +24,15 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j 
 public class AuthService {
 
-    private final UserRepository userRepository;
+    private final UserApi userApi;
     private final JwtService jwtService;
-    private final UserCommandService userCommandService;
     private final AuthCookiesService cookiesService;
     
     public AuthResponse login(LoginRequest request, HttpServletResponse response) {
 
         long start = System.nanoTime();
 
-        UserModel user = userRepository.findByEmail(request.email()).orElse(null);
+        User user = userApi.findByEmail(request.email()).orElse(null);
 
         long afterQuery = System.nanoTime();
 
@@ -46,7 +44,7 @@ public class AuthService {
             return new AuthResponse(false, "This account does not support local logging in");
         }
 
-        if (!userCommandService.authenticate(user, request.password())) {
+        if (!userApi.authenticate(user, request.password())) {
             return new AuthResponse(false, "Incorrect password");
         }
 
@@ -72,12 +70,12 @@ public class AuthService {
         HttpServletResponse response
     ) {
 
-        if (userRepository.existsByEmail(regRequest.email())) {
+        if (userApi.existsByEmail(regRequest.email())) {
             log.debug("Пользователь с таким именем уже зарегистрирован");
             return new AuthResponse(false, "This email is already registered");
         }
 
-        UserModel user = userCommandService.registerLocal(
+        User user = userApi.registerLocal(
             regRequest.email(), 
             regRequest.name(), 
             regRequest.password(), 
@@ -114,7 +112,7 @@ public class AuthService {
 
         if (userId == null) throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "UserId is undefined");
 
-        UserModel user = userRepository.findById(userId).orElse(null);
+        User user = userApi.findById(userId).orElse(null);
 
         log.debug("Пользователь найден");
 

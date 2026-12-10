@@ -7,7 +7,6 @@ import org.kirya343.audio.services.util.AudioConverter;
 import org.kirya343.audio.services.util.Fmp4Parser;
 import org.kirya343.audio.datasource.AudioFile;
 import org.kirya343.audio.datasource.AudioFileRepository;
-import org.kirya343.user.internal.datasource.UserModel;
 import org.kirya343.security.api.dto.UserAuthData;
 import org.kirya343.audio.dto.AudioChunk;
 import org.kirya343.audio.dto.AudioMetadataDTO;
@@ -16,7 +15,6 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import jakarta.persistence.EntityManager;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -28,7 +26,6 @@ public class AudioFileManager {
     private final AudioFileRepository audioFileRepository;
     private final AudioStorageService audioStorageService;
     private final ApplicationEventPublisher eventPublisher;
-    private final EntityManager entityManager;
 
     public void uploadAudio(MultipartFile uploadedFile, UserAuthData authData) {
 
@@ -83,7 +80,7 @@ public class AudioFileManager {
                 title,
                 audioDirectory,
                 "mp3",
-                entityManager.getReference(UserModel.class, authData.id()),
+                authData.id(),
                 metadata.title(),
                 metadata.artist(),
                 metadata.album(),

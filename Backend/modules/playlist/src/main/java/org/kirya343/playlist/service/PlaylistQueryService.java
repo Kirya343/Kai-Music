@@ -1,7 +1,10 @@
 package org.kirya343.playlist.service;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import org.kirya343.playlist.datasource.PlaylistSpecification;
 import org.kirya343.playlist.datasource.model.Playlist;
@@ -12,7 +15,8 @@ import org.kirya343.playlist.dto.PlaylistsRequest;
 import org.kirya343.playlist.dto.queue.PlaylistQueueItemDTO;
 import org.kirya343.playlist.dto.queue.QueueItemDTO;
 import org.kirya343.playlist.enums.PlaylistType;
-import org.kirya343.user.internal.datasource.UserRepository;
+import org.kirya343.user.api.UserApi;
+import org.kirya343.user.api.dto.ShortUserDTO;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -25,8 +29,8 @@ import lombok.RequiredArgsConstructor;
 public class PlaylistQueryService {
 
     private final PlaylistRepository playlistRepository;
-    private final UserRepository userRepository;
     private final QueueItemRepository queueItemRepository;
+    private final UserApi userApi;
     
     public Playlist getOrCreatePlaylistByType(Long ownerId, PlaylistType type, String playlistName) {
         Optional<Playlist> playlist = playlistRepository.findPlaylistByTypeByOwnerId(ownerId, PlaylistType.LIKED);
@@ -35,7 +39,7 @@ public class PlaylistQueryService {
             return playlistRepository.save(
                 new Playlist(
                     "Liked songs", 
-                    userRepository.getReferenceById(ownerId), 
+                    ownerId, 
                     PlaylistType.LIKED
                 ));
         }
@@ -59,8 +63,15 @@ public class PlaylistQueryService {
 
         List<PlaylistQueueItemDTO> qis = queueItemRepository.findAllByPlaylistsIds(playlistIds);
 
+        Set<Long> ownerIds = result.getContent().stream()
+            .map(Playlist::getOwnerId)
+            .collect(Collectors.toSet());
+
+        Map<Long, ShortUserDTO> owners = userApi.getShortUsers(ownerIds);
+
         return result.map(p -> PlaylistDTO.ofPlaylist(
             p, 
+            owners.get(p.getOwnerId()),
             QueueItemDTO.ofListForPlaylist(p.getId(), qis)
         ));
     }

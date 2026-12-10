@@ -200,14 +200,14 @@ public interface QueueItemRepository extends JpaRepository<QueueItem, Long> {
             playlist_id,
             audio_id,
             position,
-            added_by_id,
+            added_by,
             created_at
         )
         SELECT
             :playlistId,
             items.audio_id,
             base.position + items.row_num - 1,
-            :addedById,
+            :addedBy,
             CURRENT_TIMESTAMP
         FROM (
             SELECT
@@ -242,7 +242,7 @@ public interface QueueItemRepository extends JpaRepository<QueueItem, Long> {
     int insertQueueItemsAtEnd(
         @Param("playlistId") Long playlistId,
         @Param("audioIds") String audioIds, // json
-        @Param("addedById") Long addedById
+        @Param("addedBy") Long addedBy
     );
 
     @Modifying(
@@ -254,14 +254,14 @@ public interface QueueItemRepository extends JpaRepository<QueueItem, Long> {
             playlist_id,
             audio_id,
             position,
-            added_by_id,
+            added_by,
             created_at
         )
         SELECT
             :playlistId,
             items.audio_id,
             items.position,
-            :addedById,
+            :addedBy,
             CURRENT_TIMESTAMP
         FROM JSON_TABLE(
             :items,
@@ -280,7 +280,7 @@ public interface QueueItemRepository extends JpaRepository<QueueItem, Long> {
     int insertQueueItems(
         @Param("playlistId") Long playlistId,
         @Param("items") String items,
-        @Param("addedById") Long addedById
+        @Param("addedBy") Long addedBy
     );
 
     @Modifying(

@@ -41,7 +41,7 @@ public class PlaybackSessionService {
         PlaybackStreamWorker playbackWorker = playbackStreamWorkerManager.get(target);
         UserStreamWorker userWorker = audioStreamWorkerManager.get(authData.sub());
 
-        User user = userApi.findById(authData.id());
+        User user = userApi.findById(authData.id()).orElseThrow();
 
         userWorker.subscribe(playbackWorker, ShortUserDTO.ofModel(user));
 

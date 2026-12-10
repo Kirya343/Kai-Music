@@ -6,7 +6,7 @@ import java.util.Objects;
 import org.kirya343.security.api.dto.UserAuthData;
 import org.kirya343.security.internal.jwt.JwtIssuer;
 import org.kirya343.security.internal.services.UserAuthDataService;
-import org.kirya343.user.internal.datasource.UserModel;
+import org.kirya343.user.api.model.User;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -38,7 +38,7 @@ public class AuthCookiesService {
     @Value("${app.cookie.sameSite}")
     private String cookieSameSite;
     
-    public void setAuthCookies(HttpServletResponse response, UserModel user) {
+    public void setAuthCookies(HttpServletResponse response, User user) {
 
         UserAuthData authData = authDataService.load(
             Objects.requireNonNull(user.getId())

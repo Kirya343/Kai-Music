@@ -1,7 +1,6 @@
 package org.kirya343.room.services;
 
 import org.kirya343.room.datasource.ListeningRoom;
-import org.kirya343.user.internal.datasource.UserModel;
 import org.kirya343.security.api.dto.UserAuthData;
 import org.kirya343.room.datasource.ListeningRoomRepository;
 import org.kirya343.common.event.room.RoomDeletedEvent;
@@ -11,7 +10,6 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import jakarta.persistence.EntityManager;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -21,7 +19,6 @@ import lombok.extern.slf4j.Slf4j;
 public class RoomCommandService {
 
     private final ListeningRoomRepository listeningRoomRepository;
-    private final EntityManager entityManager;
     private final ApplicationEventPublisher eventPublisher;
 
     @Transactional 
@@ -32,13 +29,9 @@ public class RoomCommandService {
     @Transactional 
     public ListeningRoom createRoom(UserAuthData authData, String vibe) {
         listeningRoomRepository.findAllByOwnerId(authData.id())
-            .forEach(r -> deleteRoom(r));
+            .forEach(this::deleteRoom);
 
-        ListeningRoom room = new ListeningRoom(
-            entityManager.getReference(UserModel.class, authData.id())
-        );
-
-        ListeningRoom saved = listeningRoomRepository.save(room);
+        ListeningRoom room = listeningRoomRepository.save(new ListeningRoom(authData));
 
         eventPublisher.publishEvent(new PlaybackSubscribeEvent(authData, "ROOM", room.getId()));
 
@@ -46,7 +39,7 @@ public class RoomCommandService {
             // TODO написать логику согздания плейлиста с рандомными аудио
         }
 
-        return saved;
+        return room;
     }
 
     @Transactional

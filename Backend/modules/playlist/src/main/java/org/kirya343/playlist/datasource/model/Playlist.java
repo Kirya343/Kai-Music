@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Set;
 
 import org.hibernate.annotations.CreationTimestamp;
-import org.kirya343.user.internal.datasource.UserModel;
 import org.kirya343.common.config.datasource.Constants;
 import org.kirya343.playlist.enums.PlaylistType;
 
@@ -21,7 +20,6 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -42,9 +40,9 @@ public class Playlist {
         Constants.ALPHANUMERIC,
         6
     );
-    
-    @ManyToOne
-    private UserModel owner;
+
+    @Column(name = "owner_id", nullable = false)
+    private Long ownerId;
 
     private Long position;
 
@@ -69,15 +67,15 @@ public class Playlist {
     @Column(nullable = false)
     private boolean isPublic = false;
 
-    public Playlist(String title, UserModel owner) {
+    public Playlist(String title, Long ownerId) {
         this.title = title;
-        this.owner = owner;
+        this.ownerId = ownerId;
         this.type = PlaylistType.PLAYBACK_QUEUE;
     }
 
-    public Playlist(String title, UserModel owner, PlaylistType type) {
+    public Playlist(String title, Long ownerId, PlaylistType type) {
         this.title = title;
-        this.owner = owner;
+        this.ownerId = ownerId;
         this.type = type;
     }
 

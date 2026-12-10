@@ -1,12 +1,10 @@
 package org.kirya343.audio.datasource;
 
-import org.kirya343.user.internal.datasource.UserModel;
-
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.ManyToOne;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -40,14 +38,14 @@ public class AudioFile {
 
     private Integer chunks;
 
-    @ManyToOne
-    private UserModel owner;
+    @Column(name = "user_id")
+    private Long ownerId;
 
     public AudioFile(
             String name, 
             String path, 
             String format, 
-            UserModel owner,
+            Long ownerId,
             String title, 
             String artist, 
             String album, 
@@ -58,7 +56,7 @@ public class AudioFile {
         this.name = name;
         this.path = path;
         this.format = format;
-        this.owner = owner;
+        this.ownerId = ownerId;
         this.title = title;
         this.artist = artist;
         this.album = album;

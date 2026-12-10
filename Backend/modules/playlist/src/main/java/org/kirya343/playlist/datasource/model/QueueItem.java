@@ -4,7 +4,6 @@ import java.time.Instant;
 
 import org.hibernate.annotations.CreationTimestamp;
 import org.kirya343.audio.datasource.AudioFile;
-import org.kirya343.user.internal.datasource.UserModel;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -36,7 +35,7 @@ import lombok.Setter;
 @NoArgsConstructor
 public class QueueItem {
 
-    public QueueItem(Playlist playlist, AudioFile audio, Long position, UserModel addedBy) {
+    public QueueItem(Playlist playlist, AudioFile audio, Long position, Long addedBy) {
         this.playlist = playlist;
         this.audio = audio;
         this.position = position;
@@ -57,8 +56,8 @@ public class QueueItem {
     @Column(nullable = false)
     private Long position;
 
-    @ManyToOne
-    private UserModel addedBy;
+    @Column(name = "added_by", nullable = false)
+    private Long addedBy;
 
     @CreationTimestamp
     private Instant createdAt = Instant.now();

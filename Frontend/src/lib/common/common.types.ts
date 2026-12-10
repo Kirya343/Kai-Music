@@ -7,3 +7,8 @@ export interface IPage<T> {
         number: number;
     }
 }
+
+export interface IUserFeedback {
+    message: string;
+    status: "success" | "info" | "warn" | "error"
+}

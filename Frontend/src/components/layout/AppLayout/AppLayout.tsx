@@ -10,7 +10,8 @@ import DesktopAudioPlayer from "@/components/ui/player/DesktopAudioPlayer/Deskto
 import { AppProviders } from "@/AppProviders";
 import PlaylistsSidebar from "./PlaylistsSidebar/PlaylistsSidebar";
 import ActivitySidebar from "./ActivitySidebar/ActivitySidebar";
-import ScrollArea from "../ScrollArea/ScrollArea";
+import { IUserFeedback } from "@common";
+import clsx from "clsx";
 
 /**
  * AppLayout is layout for the entire application to keep same style
@@ -19,8 +20,14 @@ const AppLayout = () => {
 
     const [started, setStarted] = useState<boolean>(false);
     const { user, loading } = useAuth();
-    const { isReady } = useWebSocket();
+    const { isReady, error } = useWebSocket();
     const [loadingPercent, setLoadingPercent] = useState<number>(0);
+
+    const [feedBack, setFeedBack] = useState<IUserFeedback | null>(null)
+
+    useEffect(() => {
+        if (error) setFeedBack({ message: "WebSocket error", status: "error" })
+    }, [error])
 
     useEffect(() => {
         const target = (user && !loading ? 50 : 0) + (isReady ? 50 : 0);
@@ -71,6 +78,12 @@ const AppLayout = () => {
                 </div>
             ) : (
                 <div className={styles.loadingWrapper}>
+                    {feedBack && (
+                        <div className={clsx(styles.feedBack, styles[feedBack.status])}>
+                            {feedBack.message}
+                        </div>
+                    )}
+
                     <div className={styles.loadingContent}>
                         <div className={styles.musicVisualizer}>
                             {Array.from({ length: 9 }, (_, i) => (

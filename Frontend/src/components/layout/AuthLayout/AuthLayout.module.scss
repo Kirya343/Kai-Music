@@ -26,7 +26,7 @@
     height: 32px;
 }
 
-.message {
+.feedBack {
     border: 1px solid #858585;
     background-color: #6666667a;
     padding: 5px 10px;
@@ -35,6 +35,11 @@
     &.success {
         border-color: rgb(76, 165, 76);
         background-color: #4f854a7a;
+    }
+
+    &.warn {
+        border-color: rgb(165, 137, 76);
+        background-color: #857a4a7a;
     }
 
     &.error {

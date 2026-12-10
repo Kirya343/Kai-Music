@@ -27,5 +27,5 @@
     "java.project.outputPath": "build",
     "java.autobuild.enabled": false,
 
-    "java.gradle.buildServer.enabled": "on"
+    "java.settings.url": "/home/kirill/.config/Code/java-settings/settings.prefs"
 }

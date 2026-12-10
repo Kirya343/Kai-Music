@@ -1,4 +1,4 @@
-import { api } from "@common"
+import { api, IUserFeedback } from "@common"
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import AuthLayout from "@/components/layout/AuthLayout/AuthLayout";
@@ -10,11 +10,11 @@ const LoginPage = () => {
     const redirect = params.get("redirect") || `/`;
     const [email, setEmail] = useState<string>('');
     const [password, setPassword] = useState<string>('');
-    const [message, setMessage] = useState<{message: string, success: boolean} | "loading" | null>(null);
+    const [feedBack, setFeedBack] = useState<IUserFeedback | "loading" | null>(null);
 
     function validateEmail(name: string) {
         if (!name) {
-            setMessage({success: false, message: "Enter email"});
+            setFeedBack({ message: "Enter email", status: "warn"});
             return false;
         }
         return true;
@@ -23,7 +23,7 @@ const LoginPage = () => {
     function validatePassword(password: string) {
 
         if (!password) {
-            setMessage({success: false, message: "Enter password"});
+            setFeedBack({ message: "Enter password", status: "warn"});
             return false;
         }
         return true;
@@ -41,9 +41,12 @@ const LoginPage = () => {
         }
 
         try {
-            setMessage("loading")
+            setFeedBack("loading");
             const res = await api.post("/auth/login", data);
-            setMessage(res.data);
+            setFeedBack({
+                message: res.data.message,
+                status: res.data.success == true ? "success" : "error"
+            });
 
             if (res.data.success == true) {
                 setTimeout(() => {
@@ -51,14 +54,14 @@ const LoginPage = () => {
                 }, 1500);
             }
         } catch (e) {
-            setMessage({ success: false, message: String(e)});
+            setFeedBack({ message: String(e), status: "warn"});
         }
     };
 
     return (
         <AuthLayout
             title={"Login"}
-            message={message}
+            feedBack={feedBack}
             inputs={(
                 <>
                     <input 

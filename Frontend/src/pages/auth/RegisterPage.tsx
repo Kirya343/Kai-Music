@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "@user";
-import { api } from "@common";
+import { api, getValidationErrors, IUserFeedback } from "@common";
 import AuthLayout from "@/components/layout/AuthLayout/AuthLayout";
 
 const RegisterPage = () => {
@@ -15,7 +15,7 @@ const RegisterPage = () => {
     const [email, setEmail] = useState<string>('');
     const [password, setPassword] = useState<string>('');
     const [passwordConfirm, setPasswordConfirm] = useState<string>('');
-    const [message, setMessage] = useState<{message: string, success: boolean} | "loading" | null>(null);
+    const [feedBack, setFeedBack] = useState<IUserFeedback | "loading" | null>(null);
 
     useEffect(() => {
         loadUser();
@@ -31,17 +31,23 @@ const RegisterPage = () => {
         const data = { email, name, password }
 
         try {
-            setMessage("loading")
+            setFeedBack("loading")
             const res = await api.post("/auth/register", data);
-            setMessage(res.data);
+            setFeedBack({
+                message: res.data.message,
+                status: res.data.status == true ? "success" : "error"
+            });
 
             if (res.data.success == true) {
                 setTimeout(() => {
                     navigate(`/login/success?redirect=${encodeURIComponent(redirect)}`)
                 }, 1500);
             }
-        } catch (e) {
-            setMessage({ success: false, message: String(e)});
+        } catch (error) {
+            setFeedBack({ 
+                message: Object.values(getValidationErrors(error))[0], 
+                status: "error"
+            });
         }
     };
 
@@ -50,12 +56,12 @@ const RegisterPage = () => {
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
         if (!email) {
-            setMessage({success: false, message: "Enter email"});
+            setFeedBack({ message: "Enter email", status: "warn"});
             return false;
         }
 
         if (!emailRegex.test(email)) {
-            setMessage({success: false, message: "This doesn't look like an email"});
+            setFeedBack({ message: "This doesn't look like an email", status: "warn"});
             return false;
         }
         return true;
@@ -63,13 +69,13 @@ const RegisterPage = () => {
 
     function validateName(name: string) {
         if (!name) {
-            setMessage({success: false, message: "Enter name"});
+            setFeedBack({ message: "Enter name", status: "warn"});
             return false;
         }
         const pattern = /^[A-Za-z0-9_]{3,16}$/;
         if(!pattern.test(name.trim())) {
-            setMessage({success: false, message: "The name can only contain Latin letters and numbers"});
-            return false;
+            setFeedBack({ message: "The name can only contain Latin letters and numbers", status: "warn"});
+            return true;
         }
         return true;
     }
@@ -77,17 +83,17 @@ const RegisterPage = () => {
     function validatePassword(password: string) {
 
         if (!password) {
-            setMessage({success: false, message: "Enter Password"});
+            setFeedBack({ message: "Enter Password", status: "warn"});
             return false;
         }
 
         if (password.length < 8) {
-            setMessage({success: false, message: "The password must be at least 8 characters long"});
+            setFeedBack({ message: "The password must be at least 8 characters long", status: "warn"});
             return false;
         }
 
         if (password != passwordConfirm) {
-            setMessage({success: false, message: "The passwords do not match"});
+            setFeedBack({ message: "The passwords do not match", status: "warn"});
             return false;
         }
         return true;
@@ -96,7 +102,7 @@ const RegisterPage = () => {
     return (
         <AuthLayout
             title={"Register"}
-            message={message}
+            feedBack={feedBack}
             inputs={(
                 <>
                     <input 

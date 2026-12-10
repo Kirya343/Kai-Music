@@ -6,18 +6,18 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 public record RegisterRequest(
-    @NotBlank
+    @NotBlank(message = "Username is required")
     @Pattern(
         regexp = "^[A-Za-z0-9_]{3,16}$",
-        message = "Ник должен содержать только латинские буквы, цифры и знак подчеркивания, длина 3–16 символов"
+        message = "Username must contain only Latin letters, numbers, and underscores (3–16 characters)"
     )
     String name,
 
-    @NotBlank
-    @Email
+    @NotBlank(message = "Email is required")
+    @Email(message = "Invalid email address")
     String email,
 
-    @Size(min = 8)
+    @NotBlank(message = "Password is required")
+    @Size(min = 8, message = "Password must be at least 8 characters long")
     String password
-) {
-}
+) {}

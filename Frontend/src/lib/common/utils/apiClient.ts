@@ -3,6 +3,12 @@ import { API_BASE } from "@/config";
 import axios from "axios";
 import { setupHttpLogging } from "./logging/api/setupHttpConfig";
 
+export interface ValidationErrorResponse {
+    status: number;
+    message: string;
+    errors: Record<string, string>;
+}
+
 /**
  * Base Axios instance configured for API requests.
  */
@@ -85,5 +91,13 @@ export const createApi = (prefix: string) =>
             baseURL: `${api.defaults.baseURL}${prefix}`,
         })
     );
+
+export function getValidationErrors(error: unknown): Record<string, string> {
+    if (!axios.isAxiosError<ValidationErrorResponse>(error)) {
+        return {};
+    }
+
+    return error.response?.data?.errors ?? {};
+}
 
 export default api;

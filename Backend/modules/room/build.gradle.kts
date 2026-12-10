@@ -4,7 +4,7 @@ dependencies {
     implementation(project(":modules:playlist"))
     implementation(project(":modules:audio"))
     implementation(project(":common"))
-    implementation(project(":modules:user:internal"))
+    implementation(project(":modules:user:api"))
 
     compileOnly(libs.lombok)
     annotationProcessor(libs.lombok)

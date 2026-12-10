@@ -3,8 +3,8 @@ package org.kirya343.security.internal.services;
 import java.io.IOException;
 import java.lang.reflect.Method;
 
-import org.springframework.security.internal.Authentication;
-import org.springframework.security.internal.context.SecurityContextHolder;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.HandlerInterceptor;

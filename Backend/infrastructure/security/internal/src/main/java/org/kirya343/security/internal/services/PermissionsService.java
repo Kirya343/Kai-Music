@@ -9,8 +9,8 @@ import org.kirya343.permission.datasource.model.Role;
 import org.kirya343.permission.datasource.repository.RoleRepository;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.lang.NonNull;
-import org.springframework.security.internal.GrantedAuthority;
-import org.springframework.security.internal.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.stereotype.Service;
 
 import lombok.RequiredArgsConstructor;

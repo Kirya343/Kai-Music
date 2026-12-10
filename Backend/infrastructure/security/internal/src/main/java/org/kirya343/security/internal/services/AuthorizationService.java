@@ -2,7 +2,7 @@ package org.kirya343.security.internal.services;
 
 import java.lang.reflect.Method;
 
-import org.springframework.security.internal.Authentication;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
 import org.kirya343.security.api.annotations.controllers.Authenticated;
 import org.kirya343.security.api.annotations.controllers.PublicEndpoint;

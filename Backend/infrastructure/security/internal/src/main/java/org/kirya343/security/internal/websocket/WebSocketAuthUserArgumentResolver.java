@@ -2,11 +2,11 @@ package org.kirya343.security.internal.websocket;
 
 import java.util.Optional;
 
-import org.springframework.internal.MethodParameter;
+import org.springframework.core.MethodParameter;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.handler.invocation.HandlerMethodArgumentResolver;
-import org.springframework.security.internal.Authentication;
-import org.springframework.security.internal.context.SecurityContextHolder;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 
 import org.kirya343.security.api.annotations.parameters.AuthUser;

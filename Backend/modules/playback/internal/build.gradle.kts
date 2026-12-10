@@ -1,3 +1,5 @@
+group = "${rootProject.group}.modules.playback"
+
 val mockitoAgent by configurations.creating
 
 dependencies {

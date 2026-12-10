@@ -4,8 +4,8 @@ import java.io.IOException;
 
 import org.kirya343.security.internal.jwt.CachedPermissionsJwtTokenConverter;
 import org.springframework.security.authentication.AbstractAuthenticationToken;
-import org.springframework.security.internal.AuthenticationException;
-import org.springframework.security.internal.context.SecurityContextHolder;
+import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.jwt.JwtException;

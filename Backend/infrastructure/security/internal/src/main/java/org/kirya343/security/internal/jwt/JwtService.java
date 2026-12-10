@@ -11,8 +11,8 @@ import lombok.extern.slf4j.Slf4j;
 import com.nimbusds.jose.jwk.RSAKey;
 
 import org.kirya343.security.internal.config.AuthTokenConfiguration;
-import org.springframework.security.internal.GrantedAuthority;
-import org.springframework.security.internal.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Service;
 

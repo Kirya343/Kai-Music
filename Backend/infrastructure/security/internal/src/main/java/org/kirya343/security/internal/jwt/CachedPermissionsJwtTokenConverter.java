@@ -5,10 +5,10 @@ import java.util.Collection;
 import org.kirya343.security.internal.services.PermissionsService;
 import org.kirya343.security.api.dto.UserAuthData;
 import org.kirya343.security.api.enums.UserStatus;
-import org.springframework.internal.convert.converter.Converter;
+import org.springframework.core.convert.converter.Converter;
 import org.springframework.lang.NonNull;
 import org.springframework.security.authentication.AbstractAuthenticationToken;
-import org.springframework.security.internal.GrantedAuthority;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Component;
 

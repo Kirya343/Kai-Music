@@ -1,4 +1,4 @@
-package org.kirya343.user.dto;
+package org.kirya343.user.internal.dto;
 
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -6,7 +6,7 @@ import java.util.Collection;
 import java.util.List;
 
 import org.kirya343.permission.dto.RoleDTO;
-import org.kirya343.user.internal.datasource.User;
+import org.kirya343.user.internal.datasource.UserModel;
 
 public record UserDTO(
     Long id,
@@ -19,7 +19,7 @@ public record UserDTO(
     LocalDateTime createdAt
 ) {
 
-    public static UserDTO ofUser(User user) {
+    public static UserDTO ofModel(UserModel user) {
 
         if (user == null) return null;
          
@@ -35,7 +35,7 @@ public record UserDTO(
         );
     }
 
-    public static List<UserDTO> ofList(Collection<User> users) {
-        return users.stream().map(u -> UserDTO.ofUser(u)).toList();
+    public static List<UserDTO> ofList(Collection<UserModel> users) {
+        return users.stream().map(UserDTO::ofModel).toList();
     }
 }

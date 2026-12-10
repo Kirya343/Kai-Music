@@ -1,4 +1,4 @@
-package org.kirya343.user.controller;
+package org.kirya343.user.internal.controller;
 
 import org.springframework.stereotype.Controller;
 

@@ -2,7 +2,7 @@ package org.kirya343.security.internal.services;
 
 import java.util.Objects;
 
-import org.kirya343.user.internal.datasource.User;
+import org.kirya343.user.internal.datasource.UserModel;
 import org.kirya343.user.internal.datasource.UserRepository;
 import org.kirya343.security.api.dto.UserAuthData;
 import org.springframework.lang.NonNull;
@@ -21,7 +21,7 @@ public class UserAuthDataService {
     @Transactional(readOnly = true)
     public UserAuthData load(@NonNull Long userId) {
 
-        User user = userRepository.findById(userId).orElseThrow(
+        UserModel user = userRepository.findById(userId).orElseThrow(
             () -> new EntityNotFoundException("Пользователь не найден"));
 
         return new UserAuthData(
@@ -35,7 +35,7 @@ public class UserAuthDataService {
     @Transactional(readOnly = true)
     public UserAuthData load(@NonNull String apiKey) {
 
-        User user = userRepository.findByApiKey(apiKey).orElseThrow(
+        UserModel user = userRepository.findByApiKey(apiKey).orElseThrow(
             () -> new EntityNotFoundException("Пользователь не найден"));
 
         return new UserAuthData(
@@ -46,7 +46,7 @@ public class UserAuthDataService {
         );
     }
 
-    public User parse(UserAuthData authData) {
+    public UserModel parse(UserAuthData authData) {
         return userRepository.findById(authData.id()).orElse(null);
     }
 }

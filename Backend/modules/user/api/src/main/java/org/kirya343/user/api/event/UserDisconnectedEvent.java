@@ -1,8 +1,8 @@
-package org.kirya343.user.dto.event;
+package org.kirya343.user.api.event;
 
 import org.kirya343.security.api.dto.UserAuthData;
 
-public record UserConnectedEvent(
+public record UserDisconnectedEvent(
     UserAuthData authData
 ) {
 }

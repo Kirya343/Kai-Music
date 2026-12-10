@@ -1,7 +1,7 @@
 package org.kirya343.room.services;
 
 import org.kirya343.room.datasource.ListeningRoom;
-import org.kirya343.user.internal.datasource.User;
+import org.kirya343.user.internal.datasource.UserModel;
 import org.kirya343.security.api.dto.UserAuthData;
 import org.kirya343.room.datasource.ListeningRoomRepository;
 import org.kirya343.common.event.room.RoomDeletedEvent;
@@ -35,7 +35,7 @@ public class RoomCommandService {
             .forEach(r -> deleteRoom(r));
 
         ListeningRoom room = new ListeningRoom(
-            entityManager.getReference(User.class, authData.id())
+            entityManager.getReference(UserModel.class, authData.id())
         );
 
         ListeningRoom saved = listeningRoomRepository.save(room);

@@ -6,7 +6,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
-import org.kirya343.user.dto.ShortUserDTO;
+import org.kirya343.user.api.dto.ShortUserDTO;
 
 public class PlaybackPresence {
     

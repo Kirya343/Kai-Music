@@ -1,10 +1,10 @@
-package org.kirya343.user.dto;
+package org.kirya343.user.internal.dto;
 
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.List;
 
-import org.kirya343.user.internal.datasource.User;
+import org.kirya343.user.internal.datasource.UserModel;
 import org.kirya343.security.api.enums.UserStatus;
 import org.kirya343.permission.dto.RoleDTO;
 
@@ -17,7 +17,7 @@ public record FullUserDTO(
     List<RoleDTO> roles,
     LocalDateTime createdAt
 ) {
-    public static FullUserDTO ofUser(User user) {
+    public static FullUserDTO ofUser(UserModel user) {
 
         if (user == null) return null;
 

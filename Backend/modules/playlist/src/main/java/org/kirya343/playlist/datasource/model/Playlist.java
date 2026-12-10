@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Set;
 
 import org.hibernate.annotations.CreationTimestamp;
-import org.kirya343.user.internal.datasource.User;
+import org.kirya343.user.internal.datasource.UserModel;
 import org.kirya343.common.config.datasource.Constants;
 import org.kirya343.playlist.enums.PlaylistType;
 
@@ -44,7 +44,7 @@ public class Playlist {
     );
     
     @ManyToOne
-    private User owner;
+    private UserModel owner;
 
     private Long position;
 
@@ -69,13 +69,13 @@ public class Playlist {
     @Column(nullable = false)
     private boolean isPublic = false;
 
-    public Playlist(String title, User owner) {
+    public Playlist(String title, UserModel owner) {
         this.title = title;
         this.owner = owner;
         this.type = PlaylistType.PLAYBACK_QUEUE;
     }
 
-    public Playlist(String title, User owner, PlaylistType type) {
+    public Playlist(String title, UserModel owner, PlaylistType type) {
         this.title = title;
         this.owner = owner;
         this.type = type;

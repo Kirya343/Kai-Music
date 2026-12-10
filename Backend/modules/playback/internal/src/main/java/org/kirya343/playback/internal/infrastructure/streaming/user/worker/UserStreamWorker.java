@@ -19,7 +19,7 @@ import org.kirya343.playback.internal.presentation.dto.PlaybackEvent;
 import org.kirya343.playback.internal.presentation.dto.PlaybackStateDTO;
 import org.kirya343.playback.internal.presentation.websocket.PlaybackWebsocketService;
 import org.kirya343.playlist.datasource.model.Playlist;
-import org.kirya343.user.dto.ShortUserDTO;
+import org.kirya343.user.api.dto.ShortUserDTO;
 
 import io.github.kirya343.terminal.api.components.DiagnosticLoggable;
 import io.github.kirya343.terminal.formatting.DiagnosticTextBuilder;

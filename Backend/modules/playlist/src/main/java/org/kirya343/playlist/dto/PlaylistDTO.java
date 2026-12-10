@@ -5,7 +5,7 @@ import java.util.List;
 import org.kirya343.playlist.datasource.model.Playlist;
 import org.kirya343.playlist.dto.queue.QueueItemDTO;
 import org.kirya343.playlist.enums.PlaylistType;
-import org.kirya343.user.dto.ShortUserDTO;
+import org.kirya343.user.api.dto.ShortUserDTO;
 
 public record PlaylistDTO(
     Long id,

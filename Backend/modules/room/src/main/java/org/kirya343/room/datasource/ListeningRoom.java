@@ -4,7 +4,7 @@ import java.time.Instant;
 
 import org.hibernate.annotations.CreationTimestamp;
 import org.kirya343.common.config.datasource.Constants;
-import org.kirya343.user.internal.datasource.User;
+import org.kirya343.user.internal.datasource.UserModel;
 
 import com.aventrix.jnanoid.jnanoid.NanoIdUtils;
 
@@ -23,7 +23,7 @@ import lombok.Setter;
 @NoArgsConstructor
 public class ListeningRoom {
 
-    public ListeningRoom(User owner) {
+    public ListeningRoom(UserModel owner) {
         this.owner = owner;
         this.title = owner.getName() + "\'s room";
     }
@@ -40,7 +40,7 @@ public class ListeningRoom {
     );
  
     @ManyToOne
-    private User owner;
+    private UserModel owner;
 
     @Setter
     private String title;

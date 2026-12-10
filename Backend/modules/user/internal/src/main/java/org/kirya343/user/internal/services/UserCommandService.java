@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.Set;
 
 import org.kirya343.user.internal.services.UserCommandService;
-import org.kirya343.user.internal.datasource.User;
+import org.kirya343.user.internal.datasource.UserModel;
 import org.kirya343.permission.datasource.model.Role;
 import org.kirya343.user.internal.datasource.UserRepository;
 import org.kirya343.security.api.enums.AuthProvider;
@@ -25,7 +25,7 @@ public class UserCommandService {
     private final RoleRepository roleRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public void modifyUserParam(User user, Map<String, Object> updates) {
+    public void modifyUserParam(UserModel user, Map<String, Object> updates) {
 
         if (user != null) {
             updates.forEach((key, value) -> {
@@ -43,19 +43,19 @@ public class UserCommandService {
         }
     }
 
-    public User registerOauthUser(User user) {
+    public UserModel registerOauthUser(UserModel user) {
         user.setStatus(UserStatus.ACTIVE);
 
         return userRepository.save(user);
     }
 
-    public User registerLocal(String email, String name, String password, HttpServletRequest request) {
+    public UserModel registerLocal(String email, String name, String password, HttpServletRequest request) {
         
         String hashed = passwordEncoder.encode(password);
         Role role = roleRepository.getReferenceById("USER");
         Set<Role> roles = new HashSet<>();
         roles.add(role);
-        User user = new User(
+        UserModel user = new UserModel(
             email,
             name, 
             hashed, 
@@ -65,12 +65,12 @@ public class UserCommandService {
         return userRepository.save(user);
     }
 
-    public boolean authenticate(User user, String rawPassword) {
+    public boolean authenticate(UserModel user, String rawPassword) {
         if (user == null) return false;
         return passwordEncoder.matches(rawPassword, user.getPasswordHash());
     }
 
-    public Map<String, String> updateUserPassword(User user, String oldPassword, String newPassword) {
+    public Map<String, String> updateUserPassword(UserModel user, String oldPassword, String newPassword) {
         String oldHashed = passwordEncoder.encode(oldPassword);
         String newHashed = passwordEncoder.encode(newPassword);
         if (user.getPasswordHash() == null && !user.getProviders().contains(AuthProvider.LOCAL)) {

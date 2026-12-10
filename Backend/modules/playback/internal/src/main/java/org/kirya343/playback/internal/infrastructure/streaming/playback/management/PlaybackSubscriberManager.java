@@ -9,7 +9,7 @@ import org.kirya343.playback.internal.domain.dto.PlaybackTarget;
 import org.kirya343.playback.internal.infrastructure.streaming.user.worker.UserStreamWorker;
 import org.kirya343.playback.internal.presentation.dto.PlaybackStateDTO;
 import org.kirya343.presence.playback.PlaybackPresence;
-import org.kirya343.user.dto.ShortUserDTO;
+import org.kirya343.user.api.dto.ShortUserDTO;
 
 import io.github.kirya343.terminal.formatting.DiagnosticTextBuilder;
 import lombok.Getter;

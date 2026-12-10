@@ -1,3 +1,6 @@
 group = "${rootProject.group}.modules.user"
 
-// No dependensies needed
+dependencies {
+    implementation(project(":infrastructure:security:api"))
+    implementation(project(":modules:permission"))
+}

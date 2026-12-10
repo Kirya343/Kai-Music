@@ -7,7 +7,7 @@ import org.kirya343.audio.services.util.AudioConverter;
 import org.kirya343.audio.services.util.Fmp4Parser;
 import org.kirya343.audio.datasource.AudioFile;
 import org.kirya343.audio.datasource.AudioFileRepository;
-import org.kirya343.user.internal.datasource.User;
+import org.kirya343.user.internal.datasource.UserModel;
 import org.kirya343.security.api.dto.UserAuthData;
 import org.kirya343.audio.dto.AudioChunk;
 import org.kirya343.audio.dto.AudioMetadataDTO;
@@ -83,7 +83,7 @@ public class AudioFileManager {
                 title,
                 audioDirectory,
                 "mp3",
-                entityManager.getReference(User.class, authData.id()),
+                entityManager.getReference(UserModel.class, authData.id()),
                 metadata.title(),
                 metadata.artist(),
                 metadata.album(),

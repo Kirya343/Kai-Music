@@ -13,9 +13,9 @@ import org.kirya343.playback.internal.infrastructure.streaming.playback.worker.P
 import org.kirya343.playback.internal.infrastructure.streaming.user.worker.UserStreamWorker;
 import org.kirya343.playback.internal.infrastructure.streaming.user.worker.UserStreamWorkerManager;
 import org.kirya343.security.api.dto.UserAuthData;
-import org.kirya343.user.internal.datasource.User;
-import org.kirya343.user.internal.datasource.UserRepository;
-import org.kirya343.user.dto.ShortUserDTO;
+import org.kirya343.user.api.UserApi;
+import org.kirya343.user.api.dto.ShortUserDTO;
+import org.kirya343.user.api.model.User;
 import org.springframework.stereotype.Service;
 
 import lombok.RequiredArgsConstructor;
@@ -29,7 +29,7 @@ public class PlaybackSessionService {
     private final UserStreamWorkerManager audioStreamWorkerManager;
     private final PlaybackStreamWorkerManager playbackStreamWorkerManager;
     private final UserPlaybackRepository userPlaybackRepository;
-    private final UserRepository userRepository;
+    private final UserApi userApi;
     private final PlaybackStateRepository playbackStateRepository;
 
     public void subscribe(UserAuthData authData, PlaybackTarget uncheckedTarget) {
@@ -41,9 +41,9 @@ public class PlaybackSessionService {
         PlaybackStreamWorker playbackWorker = playbackStreamWorkerManager.get(target);
         UserStreamWorker userWorker = audioStreamWorkerManager.get(authData.sub());
 
-        User user = userRepository.findById(authData.id()).orElseThrow();
+        User user = userApi.findById(authData.id());
 
-        userWorker.subscribe(playbackWorker, ShortUserDTO.ofUser(user));
+        userWorker.subscribe(playbackWorker, ShortUserDTO.ofModel(user));
 
         userPlaybackRepository.save(new UserPlayback(authData.id(), target.id(), target.type()));
 

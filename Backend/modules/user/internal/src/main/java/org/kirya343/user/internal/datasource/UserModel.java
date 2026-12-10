@@ -8,6 +8,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.kirya343.common.config.datasource.Constants;
 import org.kirya343.security.api.enums.AuthProvider;
 import org.kirya343.security.api.enums.UserStatus;
+import org.kirya343.user.api.model.User;
 import org.kirya343.permission.datasource.model.Role;
 
 import com.aventrix.jnanoid.jnanoid.NanoIdUtils;
@@ -35,9 +36,9 @@ import lombok.Setter;
 @NoArgsConstructor
 @Table(name = "users")
 @Getter
-public class User {
+public class UserModel implements User {
 
-    public User(String email, String name, String passwordHash, Set<Role> roles) {
+    public UserModel(String email, String name, String passwordHash, Set<Role> roles) {
         this.email = email;
         this.name = name;
         this.passwordHash = passwordHash;

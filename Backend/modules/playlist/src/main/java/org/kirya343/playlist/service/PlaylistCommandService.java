@@ -3,7 +3,7 @@ package org.kirya343.playlist.service;
 import org.kirya343.playlist.datasource.model.Playlist;
 import org.kirya343.playlist.datasource.repository.PlaylistRepository;
 import org.kirya343.playlist.dto.PlaylistCreateDTO;
-import org.kirya343.user.internal.datasource.User;
+import org.kirya343.user.internal.datasource.UserModel;
 import org.kirya343.user.internal.datasource.UserRepository;
 import org.kirya343.security.api.dto.UserAuthData;
 import org.springframework.stereotype.Service;
@@ -23,7 +23,7 @@ public class PlaylistCommandService {
 
     @Transactional 
     public Playlist createPlaylist(PlaylistCreateDTO dto, UserAuthData authData) {
-        User user = userRepository.getReferenceById(authData.id());
+        UserModel user = userRepository.getReferenceById(authData.id());
 
         Playlist playlist = new Playlist(dto.title(), user);
 

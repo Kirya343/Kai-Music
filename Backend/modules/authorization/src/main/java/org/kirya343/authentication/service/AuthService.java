@@ -4,7 +4,7 @@ import java.util.Arrays;
 
 import org.kirya343.security.internal.jwt.JwtService;
 import org.kirya343.user.internal.services.UserCommandService;
-import org.kirya343.user.internal.datasource.User;
+import org.kirya343.user.internal.datasource.UserModel;
 import org.kirya343.user.internal.datasource.UserRepository;
 import org.kirya343.authentication.dto.AuthResponse;
 import org.kirya343.authentication.dto.LoginRequest;
@@ -34,7 +34,7 @@ public class AuthService {
 
         long start = System.nanoTime();
 
-        User user = userRepository.findByEmail(request.email()).orElse(null);
+        UserModel user = userRepository.findByEmail(request.email()).orElse(null);
 
         long afterQuery = System.nanoTime();
 
@@ -77,7 +77,7 @@ public class AuthService {
             return new AuthResponse(false, "This email is already registered");
         }
 
-        User user = userCommandService.registerLocal(
+        UserModel user = userCommandService.registerLocal(
             regRequest.email(), 
             regRequest.name(), 
             regRequest.password(), 
@@ -114,7 +114,7 @@ public class AuthService {
 
         if (userId == null) throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "UserId is undefined");
 
-        User user = userRepository.findById(userId).orElse(null);
+        UserModel user = userRepository.findById(userId).orElse(null);
 
         log.debug("Пользователь найден");
 

@@ -1,4 +1,4 @@
-package org.kirya343.user.dto;
+package org.kirya343.user.internal.dto;
 
 import java.util.List;
 

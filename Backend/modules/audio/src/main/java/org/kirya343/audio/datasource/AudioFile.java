@@ -1,6 +1,6 @@
 package org.kirya343.audio.datasource;
 
-import org.kirya343.user.internal.datasource.User;
+import org.kirya343.user.internal.datasource.UserModel;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -41,13 +41,13 @@ public class AudioFile {
     private Integer chunks;
 
     @ManyToOne
-    private User owner;
+    private UserModel owner;
 
     public AudioFile(
             String name, 
             String path, 
             String format, 
-            User owner,
+            UserModel owner,
             String title, 
             String artist, 
             String album, 

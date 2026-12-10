@@ -3,8 +3,8 @@ package org.kirya343.playlist.datasource.model;
 import java.time.Instant;
 
 import org.hibernate.annotations.CreationTimestamp;
-import org.kirya343.user.internal.datasource.User;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -30,8 +30,8 @@ public class SavedPlaylist {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    private User user;
+    @Column(name = "user_id", nullable = false)
+    private Long userId;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     private Playlist playlist;
@@ -39,8 +39,8 @@ public class SavedPlaylist {
     @CreationTimestamp
     private Instant savedAt;
 
-    public SavedPlaylist(User user, Playlist playlist) {
-        this.user = user;
+    public SavedPlaylist(Long userId, Playlist playlist) {
+        this.userId = userId;
         this.playlist = playlist;
     }
 }

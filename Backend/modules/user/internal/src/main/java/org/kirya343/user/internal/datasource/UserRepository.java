@@ -13,25 +13,25 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.Optional;
 
-public interface UserRepository extends JpaRepository<User, Long> {
-    Optional<User> findByName(String name);
-    Optional<User> findByEmail(String email);
-    Optional<User> findBySub(String sub);
-    Optional<User> findByApiKey(String apiKey);
+public interface UserRepository extends JpaRepository<UserModel, Long> {
+    Optional<UserModel> findByName(String name);
+    Optional<UserModel> findByEmail(String email);
+    Optional<UserModel> findBySub(String sub);
+    Optional<UserModel> findByApiKey(String apiKey);
 
-    Page<User> findAllByOrderByCreatedAtDesc(Pageable pageable);
+    Page<UserModel> findAllByOrderByCreatedAtDesc(Pageable pageable);
 
-    List<User> findByRolesContaining(Role role);
-    List<User> findByRoles_Id(String roleId);
-    List<User> findByRoles_IdIn(List<String> roleIds);
+    List<UserModel> findByRolesContaining(Role role);
+    List<UserModel> findByRoles_Id(String roleId);
+    List<UserModel> findByRoles_IdIn(List<String> roleIds);
 
-    List<User> findByStatus(UserStatus status);
+    List<UserModel> findByStatus(UserStatus status);
 
     boolean existsByEmail(String email);
     boolean existsByName(String name);
     boolean existsByIdAndRoles_Id(Long userId, String roleId);
 
-    Page<User> findAllByStatusOrderByCreatedAtDesc(Pageable pageable, UserStatus type);
+    Page<UserModel> findAllByStatusOrderByCreatedAtDesc(Pageable pageable, UserStatus type);
 
     int countByStatus(UserStatus status);
 
@@ -47,7 +47,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
         left join fetch r.permissions
         where u.id = :id
     """)
-    Optional<User> getFullUser(@Param("id") Long id);
+    Optional<UserModel> getFullUser(@Param("id") Long id);
 
     @Modifying
     @Transactional

@@ -3,8 +3,8 @@ package org.kirya343.security.internal.websocket;
 import java.security.Principal;
 import java.util.Map;
 
-import org.kirya343.user.dto.event.UserConnectedEvent;
-import org.kirya343.user.dto.event.UserDisconnectedEvent;
+import org.kirya343.user.api.event.UserConnectedEvent;
+import org.kirya343.user.api.event.UserDisconnectedEvent;
 import org.kirya343.security.api.dto.UserAuthData;
 import org.kirya343.security.internal.jwt.CachedPermissionsJwtTokenConverter;
 import org.kirya343.security.internal.jwt.JwtService;

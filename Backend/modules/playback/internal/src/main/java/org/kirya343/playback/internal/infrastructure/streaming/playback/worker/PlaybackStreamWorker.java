@@ -19,7 +19,7 @@ import org.kirya343.playback.internal.presentation.dto.PlaybackStateDTO;
 import org.kirya343.playlist.datasource.model.QueueItem;
 import org.kirya343.presence.playback.PlaybackPresence;
 import org.kirya343.security.api.dto.UserAuthData;
-import org.kirya343.user.dto.ShortUserDTO;
+import org.kirya343.user.api.dto.ShortUserDTO;
 import org.springframework.context.ApplicationEventPublisher;
 
 import io.github.kirya343.terminal.api.components.DiagnosticLoggable;

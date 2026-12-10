@@ -1,7 +1,7 @@
 package org.kirya343.room.dto;
 
 import org.kirya343.room.datasource.ListeningRoom;
-import org.kirya343.user.dto.ShortUserDTO;
+import org.kirya343.user.api.dto.ShortUserDTO;
 
 import java.util.List;
 

@@ -1,7 +1,7 @@
 package org.kirya343.playback.internal.application.handler;
 
 import org.kirya343.playback.internal.infrastructure.streaming.user.worker.UserStreamWorkerManager;
-import org.kirya343.user.dto.event.UserDisconnectedEvent;
+import org.kirya343.user.api.event.UserDisconnectedEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
 

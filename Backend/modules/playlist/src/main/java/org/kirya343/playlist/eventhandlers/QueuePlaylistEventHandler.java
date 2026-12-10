@@ -5,6 +5,8 @@ import org.kirya343.playlist.datasource.model.Playlist;
 import org.kirya343.playlist.datasource.repository.PlaylistRepository;
 import org.kirya343.playlist.dto.PlaylistDTO;
 import org.kirya343.playlist.service.PlaylistWebSocketService;
+import org.kirya343.user.api.UserApi;
+import org.kirya343.user.api.model.User;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionPhase;
 import org.springframework.transaction.event.TransactionalEventListener;
@@ -19,6 +21,7 @@ public class QueuePlaylistEventHandler {
 
     private final PlaylistRepository playlistRepository;
     private final PlaylistWebSocketService playlistWebSocketService;
+    private final UserApi userApi;
     
     @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
     public void handleQueueChanged(QueueChangedEvent event) {
@@ -27,8 +30,11 @@ public class QueuePlaylistEventHandler {
 
         Playlist playlist = playlistRepository.findByIdWithAudio(event.playlistId()).orElseThrow();
 
-        if (playlist.getOwner() != null) {
-            playlistWebSocketService.broadcastPlaylist(playlist.getOwner().getSub(), PlaylistDTO.ofPlaylist(playlist));
+        if (playlist.getOwnerId() != null) {
+
+            User owner = userApi.findById(playlist.getOwnerId()).orElseThrow();
+
+            playlistWebSocketService.broadcastPlaylist(owner.getSub(), PlaylistDTO.ofPlaylist(playlist));
         }
     }
 }

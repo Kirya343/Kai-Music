@@ -1,5 +1,5 @@
 dependencies {
-    implementation(project(":modules:playback:core"))
+    implementation(project(":modules:playback:internal"))
     implementation(project(":modules:presence"))
 
     implementation("org.springframework:spring-context")

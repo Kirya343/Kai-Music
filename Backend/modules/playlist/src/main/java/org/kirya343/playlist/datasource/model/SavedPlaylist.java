@@ -3,7 +3,7 @@ package org.kirya343.playlist.datasource.model;
 import java.time.Instant;
 
 import org.hibernate.annotations.CreationTimestamp;
-import org.kirya343.user.datasource.User;
+import org.kirya343.user.internal.datasource.User;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;

@@ -12,7 +12,7 @@ import org.kirya343.playlist.dto.PlaylistsRequest;
 import org.kirya343.playlist.dto.queue.PlaylistQueueItemDTO;
 import org.kirya343.playlist.dto.queue.QueueItemDTO;
 import org.kirya343.playlist.enums.PlaylistType;
-import org.kirya343.user.datasource.UserRepository;
+import org.kirya343.user.internal.datasource.UserRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;

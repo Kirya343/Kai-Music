@@ -1,7 +1,7 @@
 dependencies {
-    api(project(":modules:user"))
+    api(project(":modules:user:internal"))
     api(project(":infrastructure:security:api"))
-    api(project(":infrastructure:security:core"))
+    api(project(":infrastructure:security:internal"))
     api(project(":modules:storage"))
 
     implementation(libs.acrcloud)

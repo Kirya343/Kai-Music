@@ -1,6 +1,6 @@
 package org.kirya343.audio.datasource;
 
-import org.kirya343.user.datasource.User;
+import org.kirya343.user.internal.datasource.User;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

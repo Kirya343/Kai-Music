@@ -4,7 +4,7 @@ import java.time.Instant;
 
 import org.hibernate.annotations.CreationTimestamp;
 import org.kirya343.common.config.datasource.Constants;
-import org.kirya343.user.datasource.User;
+import org.kirya343.user.internal.datasource.User;
 
 import com.aventrix.jnanoid.jnanoid.NanoIdUtils;
 

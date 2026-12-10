@@ -4,9 +4,9 @@ import java.time.Duration;
 import java.util.Objects;
 
 import org.kirya343.security.api.dto.UserAuthData;
-import org.kirya343.security.core.jwt.JwtIssuer;
-import org.kirya343.security.core.services.UserAuthDataService;
-import org.kirya343.user.datasource.User;
+import org.kirya343.security.internal.jwt.JwtIssuer;
+import org.kirya343.security.internal.services.UserAuthDataService;
+import org.kirya343.user.internal.datasource.User;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;

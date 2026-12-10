@@ -6,15 +6,16 @@ include(
     "modules:authorization",
     "modules:permission",
     "modules:playback:api",
-    "modules:playback:core",
+    "modules:playback:internal",
     "modules:playlist",
     "modules:presence",
     "modules:room",
     "modules:storage",
-    "modules:user",
+    "modules:user:api",
+    "modules:user:internal",
     "modules:library",
 
     "infrastructure:diagnostics",
     "infrastructure:security:api",
-    "infrastructure:security:core"
+    "infrastructure:security:internal"
 )

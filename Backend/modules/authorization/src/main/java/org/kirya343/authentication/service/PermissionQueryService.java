@@ -1,15 +1,15 @@
-package org.kirya343.permission.services;
+package org.kirya343.authentication.service;
 
 import java.util.List;
 import java.util.Set;
 
-import org.kirya343.permission.services.PermissionQueryService;
-import org.kirya343.permission.datasource.model.Permission;
-import org.kirya343.permission.datasource.model.Role;
-import org.kirya343.permission.datasource.repository.PermissionRepository;
-import org.kirya343.permission.datasource.repository.RoleRepository;
-import org.kirya343.permission.dto.PermissionDTO;
-import org.kirya343.permission.dto.RoleDTO;
+import org.kirya343.authentication.datasource.model.Permission;
+import org.kirya343.authentication.datasource.model.Role;
+import org.kirya343.authentication.datasource.repository.PermissionRepository;
+import org.kirya343.authentication.datasource.repository.RoleRepository;
+import org.kirya343.authentication.dto.PermissionDTO;
+import org.kirya343.authentication.dto.RoleDTO;
+import org.kirya343.authentication.service.PermissionQueryService;
 import org.springframework.stereotype.Service;
 
 import lombok.RequiredArgsConstructor;

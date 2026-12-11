@@ -1,8 +1,6 @@
-package org.kirya343.permission.datasource.repository;
+package org.kirya343.authentication.datasource.repository;
 
-import java.util.List;
-
-import org.kirya343.permission.datasource.model.Permission;
+import org.kirya343.authentication.datasource.model.Permission;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -10,8 +8,6 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.transaction.annotation.Transactional;
 
 public interface PermissionRepository extends JpaRepository<Permission, String> {
-
-    List<Permission> findAllByIdIn(List<Long> ids);
 
     @Modifying
     @Transactional

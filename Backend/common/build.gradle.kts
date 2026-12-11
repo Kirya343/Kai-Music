@@ -9,8 +9,8 @@ dependencies {
     api("org.springframework.data:spring-data-commons")
 
     // Libraries
-    api(libs.jnanoid)
-    api(libs.jackson)
+    implementation(libs.jnanoid)
+    implementation(libs.jackson)
 
     // Lombok
     compileOnly(libs.lombok)

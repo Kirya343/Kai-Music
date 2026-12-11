@@ -1,9 +1,9 @@
-package org.kirya343.permission.dto;
+package org.kirya343.authentication.dto;
 
 import java.util.Collection;
 import java.util.List;
 
-import org.kirya343.permission.datasource.model.Permission;
+import org.kirya343.authentication.datasource.model.Permission;
 
 public record PermissionDTO(
     String id,

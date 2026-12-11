@@ -1,5 +1,5 @@
 dependencies {
-    api(project(":infrastructure:security:api"))
+    implementation(project(":infrastructure:security:api"))
     implementation("org.springframework:spring-context")
 
     api("software.amazon.awssdk:s3") {

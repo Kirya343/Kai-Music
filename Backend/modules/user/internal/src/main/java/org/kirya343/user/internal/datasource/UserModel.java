@@ -9,7 +9,6 @@ import org.kirya343.common.config.datasource.Constants;
 import org.kirya343.security.api.enums.AuthProvider;
 import org.kirya343.security.api.enums.UserStatus;
 import org.kirya343.user.api.model.User;
-import org.kirya343.permission.datasource.model.Role;
 
 import com.aventrix.jnanoid.jnanoid.NanoIdUtils;
 
@@ -24,7 +23,6 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.Transient;
 import lombok.EqualsAndHashCode;
@@ -38,11 +36,10 @@ import lombok.Setter;
 @Getter
 public class UserModel implements User {
 
-    public UserModel(String email, String name, String passwordHash, Set<Role> roles) {
+    public UserModel(String email, String name, String passwordHash) {
         this.email = email;
         this.name = name;
         this.passwordHash = passwordHash;
-        this.roles = roles;
     }
 
     @Id
@@ -64,10 +61,6 @@ public class UserModel implements User {
     @Setter
     @Column(unique = true)
     private String email;
-
-    @Setter
-    @ManyToMany(fetch = FetchType.EAGER)
-    private Set<Role> roles;
     
     @Setter
     private String avatarUrl;
@@ -90,7 +83,7 @@ public class UserModel implements User {
     @CreationTimestamp
     private Instant createdAt;
 
-    @ElementCollection(fetch = FetchType.EAGER)
+    @ElementCollection(fetch = FetchType.LAZY)
     @CollectionTable(
         name = "user_auth_providers",
         joinColumns = @JoinColumn(name = "user_id")

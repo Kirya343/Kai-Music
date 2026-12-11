@@ -10,9 +10,12 @@ import org.kirya343.playback.internal.presentation.dto.PlaybackData;
 import org.kirya343.playback.internal.presentation.dto.PlaybackStateDTO;
 import org.kirya343.playlist.datasource.model.Playlist;
 import org.kirya343.playlist.dto.PlaylistDTO;
+import org.kirya343.room.datasource.ListeningRoom;
 import org.kirya343.room.datasource.ListeningRoomRepository;
 import org.kirya343.room.dto.RoomDTO;
+import org.kirya343.user.api.UserApi;
 import org.kirya343.user.api.dto.ShortUserDTO;
+import org.kirya343.user.api.model.User;
 import org.kirya343.playback.api.enums.PlaybackTargetType;
 import org.kirya343.playback.internal.domain.dto.PlaybackTarget;
 import org.kirya343.playback.internal.domain.enums.PlaybackMode;
@@ -29,6 +32,7 @@ public class PlaybackWebsocketService {
 
     private final SimpMessagingTemplate messagingTemplate;
     private final ListeningRoomRepository listeningRoomRepository;
+    private final UserApi userApi;
 
     public void sendPlaybackState(String userSub, PlaybackStateDTO state, UUID streamId) {
 
@@ -101,8 +105,11 @@ public class PlaybackWebsocketService {
         PlaybackData playbackData;
 
         if (target.type().equals(PlaybackTargetType.ROOM)) {
+            ListeningRoom room = listeningRoomRepository.findById(target.id()).orElse(null);
+            User owner = userApi.findById(room.getOwnerId()).orElseThrow();
+
             playbackData = new PlaybackData(
-                RoomDTO.ofRoom(listeningRoomRepository.findById(target.id()).orElse(null)), 
+                RoomDTO.ofRoom(room, owner.getSub()), 
                 listeners
             );
         } else if (target.type().equals(PlaybackTargetType.USER)) {

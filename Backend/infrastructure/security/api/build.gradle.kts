@@ -1,7 +1,7 @@
 group = "${rootProject.group}.infrastructure.security"
 
 dependencies {
-    api(project(":common"))
+    implementation(project(":common"))
 
     api("org.springframework.boot:spring-boot-starter")
     api("org.springframework.boot:spring-boot-starter-oauth2-client")

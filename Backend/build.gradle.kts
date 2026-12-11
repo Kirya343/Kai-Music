@@ -22,13 +22,12 @@ allprojects {
 
 subprojects {
     apply(plugin = "java-library")
-    apply(plugin = "eclipse")
 
-    layout.buildDirectory.set(
-        rootProject.layout.buildDirectory.dir(
-            path.removePrefix(":").replace(":", "/")
-        )
-    )
+    // layout.buildDirectory.set(
+    //     rootProject.layout.buildDirectory.dir(
+    //         path.removePrefix(":").replace(":", "/")
+    //     )
+    // )
 
     extensions.configure<JavaPluginExtension> {
         toolchain {
@@ -39,7 +38,6 @@ subprojects {
     tasks.withType<JavaCompile>().configureEach {
         options.encoding = "UTF-8"
         options.release = 21
-        options.compilerArgs.add("-parameters")
     }
 
     tasks.withType<Test>().configureEach {

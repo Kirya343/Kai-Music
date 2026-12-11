@@ -1,7 +1,6 @@
 package org.kirya343.user.internal.datasource;
 
 import org.kirya343.security.api.enums.UserStatus;
-import org.kirya343.permission.datasource.model.Role;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -21,7 +20,6 @@ public interface UserRepository extends JpaRepository<UserModel, Long> {
 
     Page<UserModel> findAllByOrderByCreatedAtDesc(Pageable pageable);
 
-    List<UserModel> findByRolesContaining(Role role);
     List<UserModel> findByRoles_Id(String roleId);
     List<UserModel> findByRoles_IdIn(List<String> roleIds);
 
@@ -42,7 +40,7 @@ public interface UserRepository extends JpaRepository<UserModel, Long> {
     
     @Query("""
         select distinct u
-        from User u
+        from UserModel u
         left join fetch u.roles r
         left join fetch r.permissions
         where u.id = :id

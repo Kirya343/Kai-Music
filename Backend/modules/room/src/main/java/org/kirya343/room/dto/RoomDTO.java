@@ -5,30 +5,17 @@ import org.kirya343.user.api.dto.ShortUserDTO;
 
 import java.util.List;
 
-import org.kirya343.audio.datasource.AudioFile;
-
-
 public record RoomDTO(
     Long id,
     String title,
     String ownerSub,
     String code
 ) {
-    public static RoomDTO ofRoom(ListeningRoom room, AudioFile audio) {
+    public static RoomDTO ofRoom(ListeningRoom room, String ownerSub) {
         return new RoomDTO(
             room.getId(),
-            room.getTitle() != null ? room.getTitle() : room.getOwner().getName() + "\'s room",
-            room.getOwner().getSub(),
-            room.getCode()
-        );
-    }
-
-    public static RoomDTO ofRoom(ListeningRoom room) {
-
-        return new RoomDTO(
-            room.getId(),
-            room.getTitle() != null ? room.getTitle() : room.getOwner().getName() + "\'s room",
-            room.getOwner().getSub(),
+            room.getTitle(),
+            ownerSub,
             room.getCode()
         );
     }

@@ -4,7 +4,6 @@ include(
 
     "modules:audio",
     "modules:authorization",
-    "modules:permission",
     "modules:playback:api",
     "modules:playback:internal",
     "modules:playlist",

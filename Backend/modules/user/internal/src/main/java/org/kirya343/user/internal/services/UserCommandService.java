@@ -6,11 +6,11 @@ import java.util.Set;
 
 import org.kirya343.user.internal.services.UserCommandService;
 import org.kirya343.user.internal.datasource.UserModel;
-import org.kirya343.permission.datasource.model.Role;
 import org.kirya343.user.internal.datasource.UserRepository;
+import org.kirya343.authentication.datasource.model.Role;
+import org.kirya343.authentication.datasource.repository.RoleRepository;
 import org.kirya343.security.api.enums.AuthProvider;
 import org.kirya343.security.api.enums.UserStatus;
-import org.kirya343.permission.datasource.repository.RoleRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 

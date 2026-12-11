@@ -1,10 +1,10 @@
-package org.kirya343.permission.services;
+package org.kirya343.authentication.service;
 
-import org.kirya343.permission.services.PermissionCommandSevice;
-import org.kirya343.permission.datasource.model.Permission;
-import org.kirya343.permission.datasource.model.Role;
-import org.kirya343.permission.datasource.repository.PermissionRepository;
-import org.kirya343.permission.datasource.repository.RoleRepository;
+import org.kirya343.authentication.datasource.model.Permission;
+import org.kirya343.authentication.datasource.model.Role;
+import org.kirya343.authentication.datasource.repository.PermissionRepository;
+import org.kirya343.authentication.datasource.repository.RoleRepository;
+import org.kirya343.authentication.service.PermissionCommandSevice;
 import org.springframework.stereotype.Service;
 
 import jakarta.transaction.Transactional;

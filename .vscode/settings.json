@@ -1,31 +1,16 @@
 {
-    "java.debug.settings.onBuildFailureProceed": true,
-    "java.compile.nullAnalysis.mode": "disabled",
-    "java.configuration.updateBuildConfiguration": "automatic",
-    "java.import.gradle.enabled": true,
-    "java.import.gradle.wrapper.enabled": true,
-    "displayTodos.enable": true,
-    "displayTodos.exclude": [
-        "**/node_modules/**",
-        "**/.git/**",
-        "**/dist/**",
-        "**/build/**",
-        "**/out/**",
-        "**/.next/**",
-        "**/.yarn/**",
-        "**/vendor/**",
-        "**/bin/**",
-        "**/obj/**",
-        "**/target/**",
-        "**/coverage/**",
-        "**/android/**",
-        "**/*.java"
+    "java.settings.url": "/home/kirya343/.config/Code/java-settings/settings.prefs",
+    
+    "gradle.nestedProjects": [
+        "Backend",
+        "TelegramBot"
     ],
-    "[java]": {
-        "displayTodos.enable": false
-    },
-    "java.project.outputPath": "build",
+    "java.compile.nullAnalysis.mode": "disabled",
+    "java.import.gradle.enabled": true,
     "java.autobuild.enabled": true,
-
-    "java.settings.url": "/home/kirya343/.config/Code/java-settings/settings.prefs"
+    "java.errors.incompleteClasspath.severity": "warning",
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.trace.server": "verbose",
+    "java.import.gradle.java.home": "/usr/lib/jvm/java-21-openjdk-amd64",
+    "java.jdt.ls.java.home": "/home/kirya343/.vscode/extensions/redhat.java-1.59.0-linux-x64/jre/25.0.5.1-linux-x86_64",
 }

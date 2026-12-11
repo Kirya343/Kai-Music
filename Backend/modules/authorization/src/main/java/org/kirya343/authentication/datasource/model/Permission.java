@@ -1,4 +1,4 @@
-package org.kirya343.permission.datasource.model;
+package org.kirya343.authentication.datasource.model;
 
 import jakarta.persistence.*;
 import lombok.Getter;

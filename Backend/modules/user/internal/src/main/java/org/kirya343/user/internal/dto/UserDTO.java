@@ -5,7 +5,7 @@ import java.time.ZoneId;
 import java.util.Collection;
 import java.util.List;
 
-import org.kirya343.permission.dto.RoleDTO;
+import org.kirya343.authentication.dto.RoleDTO;
 import org.kirya343.user.internal.datasource.UserModel;
 
 public record UserDTO(

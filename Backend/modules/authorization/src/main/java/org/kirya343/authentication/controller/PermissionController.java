@@ -1,14 +1,14 @@
-package org.kirya343.permission.controller;
+package org.kirya343.authentication.controller;
 
 import java.util.List;
 
-import org.kirya343.permission.services.PermissionCommandSevice;
-import org.kirya343.permission.services.PermissionQueryService;
 import org.kirya343.security.api.annotations.controllers.RequiredPermission;
-import org.kirya343.permission.datasource.repository.PermissionRepository;
-import org.kirya343.permission.datasource.repository.RoleRepository;
-import org.kirya343.permission.dto.PermissionDTO;
-import org.kirya343.permission.dto.RoleDTO;
+import org.kirya343.authentication.datasource.repository.PermissionRepository;
+import org.kirya343.authentication.datasource.repository.RoleRepository;
+import org.kirya343.authentication.dto.PermissionDTO;
+import org.kirya343.authentication.dto.RoleDTO;
+import org.kirya343.authentication.service.PermissionCommandSevice;
+import org.kirya343.authentication.service.PermissionQueryService;
 import org.springframework.lang.NonNull;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;

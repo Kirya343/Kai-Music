@@ -1,8 +1,7 @@
 package org.kirya343.authorization.internal.service;
 
+import org.kirya343.authorization.api.AuthorizationApi;
 import org.kirya343.authorization.api.dto.UserAuthData;
-import org.kirya343.authorization.internal.service.UserAuthDataService;
-import org.kirya343.security.api.SecurityApi;
 import org.springframework.stereotype.Service;
 
 import lombok.RequiredArgsConstructor;

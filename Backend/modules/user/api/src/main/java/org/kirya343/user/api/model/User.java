@@ -4,7 +4,7 @@ import java.time.Instant;
 import java.util.Set;
 
 import org.kirya343.authorization.api.enums.AuthProvider;
-import org.kirya343.security.api.enums.UserStatus;
+import org.kirya343.user.api.enums.UserStatus;
 
 public interface User {
 

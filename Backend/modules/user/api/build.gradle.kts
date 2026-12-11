@@ -1,5 +1,5 @@
 group = "${rootProject.group}.modules.user"
 
 dependencies {
-    api(project(":infrastructure:authorization:api"))
+    api(project(":modules:authorization:api"))
 }

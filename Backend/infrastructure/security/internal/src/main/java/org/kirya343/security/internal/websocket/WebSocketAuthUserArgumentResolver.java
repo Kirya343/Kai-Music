@@ -8,10 +8,9 @@ import org.springframework.messaging.handler.invocation.HandlerMethodArgumentRes
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
-
+import org.kirya343.authorization.api.dto.UserAuthData;
 import org.kirya343.security.api.annotations.parameters.AuthUser;
 import org.kirya343.security.api.annotations.parameters.OptionalAuthUser;
-import org.kirya343.security.api.dto.UserAuthData;
 import org.kirya343.security.internal.jwt.UserJwtAuthenticationToken;
 
 @Component

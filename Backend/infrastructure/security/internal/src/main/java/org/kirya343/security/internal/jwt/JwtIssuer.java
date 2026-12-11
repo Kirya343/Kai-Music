@@ -5,7 +5,7 @@ import java.time.Instant;
 import java.util.Date;
 import java.util.UUID;
 
-import org.kirya343.security.api.dto.UserAuthData;
+import org.kirya343.authorization.api.dto.UserAuthData;
 import org.springframework.stereotype.Service;
 
 import com.nimbusds.jose.JOSEException;

@@ -4,9 +4,9 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
 
-import org.kirya343.authentication.datasource.model.Permission;
-import org.kirya343.authentication.datasource.model.Role;
-import org.kirya343.authentication.datasource.repository.RoleRepository;
+import org.kirya343.authorization.internal.datasource.model.Permission;
+import org.kirya343.authorization.internal.datasource.model.Role;
+import org.kirya343.authorization.internal.datasource.repository.RoleRepository;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.lang.NonNull;
 import org.springframework.security.core.GrantedAuthority;

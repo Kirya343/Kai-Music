@@ -10,9 +10,9 @@ import org.springframework.web.bind.support.WebDataBinderFactory;
 import org.springframework.web.context.request.NativeWebRequest;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.method.support.ModelAndViewContainer;
+import org.kirya343.authorization.api.dto.UserAuthData;
 import org.kirya343.security.api.annotations.parameters.AuthUser;
 import org.kirya343.security.api.annotations.parameters.OptionalAuthUser;
-import org.kirya343.security.api.dto.UserAuthData;
 import org.kirya343.security.internal.jwt.UserJwtAuthenticationToken;
 
 @Component

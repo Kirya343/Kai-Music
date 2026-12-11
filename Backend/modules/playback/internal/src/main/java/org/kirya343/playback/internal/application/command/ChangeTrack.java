@@ -1,7 +1,7 @@
 package org.kirya343.playback.internal.application.command;
 
+import org.kirya343.authorization.api.dto.UserAuthData;
 import org.kirya343.playback.internal.domain.dto.PlaybackTarget;
-import org.kirya343.security.api.dto.UserAuthData;
 
 public record ChangeTrack(
     String changing,

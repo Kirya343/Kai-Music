@@ -2,10 +2,8 @@ package org.kirya343.user.internal.dto;
 
 import java.time.LocalDateTime;
 import java.time.ZoneId;
-import java.util.List;
 
 import org.kirya343.user.internal.datasource.UserModel;
-import org.kirya343.authentication.dto.RoleDTO;
 import org.kirya343.security.api.enums.UserStatus;
 
 public record FullUserDTO(
@@ -14,7 +12,6 @@ public record FullUserDTO(
     String avatarUrl,
     UserStatus status,
 
-    List<RoleDTO> roles,
     LocalDateTime createdAt
 ) {
     public static FullUserDTO ofUser(UserModel user) {
@@ -26,7 +23,6 @@ public record FullUserDTO(
             user.getName(),
             user.getAvatarUrl(),
             user.getStatus(),
-            RoleDTO.ofList(user.getRoles()),
             LocalDateTime.ofInstant(user.getCreatedAt(), ZoneId.systemDefault())
         );
     }

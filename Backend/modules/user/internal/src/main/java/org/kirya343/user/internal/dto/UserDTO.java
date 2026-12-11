@@ -5,7 +5,6 @@ import java.time.ZoneId;
 import java.util.Collection;
 import java.util.List;
 
-import org.kirya343.authentication.dto.RoleDTO;
 import org.kirya343.user.internal.datasource.UserModel;
 
 public record UserDTO(
@@ -13,7 +12,6 @@ public record UserDTO(
     String sub,
     String name,
     String avatarUrl,
-    List<RoleDTO> roles,
     String email,
     String status,
     LocalDateTime createdAt
@@ -28,7 +26,6 @@ public record UserDTO(
             user.getSub(), 
             user.getName(), 
             user.getAvatarUrl(),
-            RoleDTO.ofList(user.getRoles()),
             user.getEmail(),
             user.getStatus().toString(),
             LocalDateTime.ofInstant(user.getCreatedAt(), ZoneId.systemDefault())

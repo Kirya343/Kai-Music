@@ -3,10 +3,10 @@ package org.kirya343.user.internal.services;
 import java.util.List;
 
 import org.kirya343.user.internal.services.UserQueryService;
-import org.kirya343.security.api.dto.UserAuthData;
 import org.kirya343.user.internal.datasource.UserModel;
 import org.kirya343.user.internal.datasource.UserRepository;
 import org.kirya343.user.internal.dto.UserDTO;
+import org.kirya343.authorization.api.dto.UserAuthData;
 import org.kirya343.security.api.enums.UserStatus;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -25,7 +25,7 @@ public class UserQueryService {
     }
 
     public UserDTO getCurrentUser(UserAuthData authData) {
-        UserModel user = userRepository.getFullUser(authData.id()).orElseThrow();
+        UserModel user = userRepository.findById(authData.id()).orElseThrow();
         return UserDTO.ofModel(user);
     }
 

@@ -5,7 +5,7 @@ import java.util.Map;
 
 import org.kirya343.user.api.event.UserConnectedEvent;
 import org.kirya343.user.api.event.UserDisconnectedEvent;
-import org.kirya343.security.api.dto.UserAuthData;
+import org.kirya343.authorization.api.dto.UserAuthData;
 import org.kirya343.security.internal.jwt.CachedPermissionsJwtTokenConverter;
 import org.kirya343.security.internal.jwt.JwtService;
 import org.springframework.context.ApplicationEventPublisher;

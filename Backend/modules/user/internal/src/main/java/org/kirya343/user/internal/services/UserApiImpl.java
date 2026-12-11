@@ -31,6 +31,10 @@ public class UserApiImpl implements UserApi {
         return userRepository.findByEmail(email).map(User.class::cast);
     }
 
+    public Optional<User> findByApiKey(String apiKey) {
+        return userRepository.findByApiKey(apiKey).map(User.class::cast);
+    }
+
     public boolean existsByEmail(String email) {
         return userRepository.existsByEmail(email);
     }

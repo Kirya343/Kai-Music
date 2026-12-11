@@ -1,0 +1,7 @@
+package org.kirya343.authorization.api;
+
+import org.kirya343.authorization.api.dto.UserAuthData;
+
+public interface AuthorizationApi {
+    UserAuthData loadAuthDataByApiKey(String apiKey);
+}

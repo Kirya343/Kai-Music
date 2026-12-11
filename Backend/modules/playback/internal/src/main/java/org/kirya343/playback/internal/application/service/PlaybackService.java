@@ -2,6 +2,7 @@ package org.kirya343.playback.internal.application.service;
 
 import java.util.List;
 
+import org.kirya343.authorization.api.dto.UserAuthData;
 import org.kirya343.playback.api.enums.PlaybackTargetType;
 import org.kirya343.playback.internal.domain.dto.PlaybackTarget;
 import org.kirya343.playback.internal.domain.enums.PlaybackMode;
@@ -17,7 +18,6 @@ import org.kirya343.playlist.dto.queue.QueueItemCreateDTO;
 import org.kirya343.playlist.service.PlaylistQueueService;
 import org.kirya343.room.datasource.ListeningRoom;
 import org.kirya343.room.services.RoomCommandService;
-import org.kirya343.security.api.dto.UserAuthData;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

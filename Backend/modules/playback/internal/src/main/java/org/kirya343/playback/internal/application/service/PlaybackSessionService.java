@@ -5,6 +5,7 @@ import org.kirya343.playback.internal.infrastructure.persistence.entity.UserPlay
 
 import java.util.NoSuchElementException;
 
+import org.kirya343.authorization.api.dto.UserAuthData;
 import org.kirya343.playback.internal.domain.dto.PlaybackTarget;
 import org.kirya343.playback.internal.infrastructure.persistence.repository.PlaybackStateRepository;
 import org.kirya343.playback.internal.infrastructure.persistence.repository.UserPlaybackRepository;
@@ -12,7 +13,6 @@ import org.kirya343.playback.internal.infrastructure.streaming.playback.worker.P
 import org.kirya343.playback.internal.infrastructure.streaming.playback.worker.PlaybackStreamWorkerManager;
 import org.kirya343.playback.internal.infrastructure.streaming.user.worker.UserStreamWorker;
 import org.kirya343.playback.internal.infrastructure.streaming.user.worker.UserStreamWorkerManager;
-import org.kirya343.security.api.dto.UserAuthData;
 import org.kirya343.user.api.UserApi;
 import org.kirya343.user.api.dto.ShortUserDTO;
 import org.kirya343.user.api.model.User;

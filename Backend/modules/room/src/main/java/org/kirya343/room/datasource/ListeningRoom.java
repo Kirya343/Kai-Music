@@ -3,8 +3,8 @@ package org.kirya343.room.datasource;
 import java.time.Instant;
 
 import org.hibernate.annotations.CreationTimestamp;
+import org.kirya343.authorization.api.dto.UserAuthData;
 import org.kirya343.common.config.datasource.Constants;
-import org.kirya343.security.api.dto.UserAuthData;
 
 import com.aventrix.jnanoid.jnanoid.NanoIdUtils;
 

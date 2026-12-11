@@ -2,6 +2,7 @@ package org.kirya343.playlist.controller;
 
 import java.util.List;
 
+import org.kirya343.authorization.api.dto.UserAuthData;
 import org.kirya343.playlist.datasource.model.Playlist;
 import org.kirya343.playlist.datasource.repository.PlaylistRepository;
 import org.kirya343.playlist.dto.PlaylistCreateDTO;
@@ -11,7 +12,6 @@ import org.kirya343.playlist.service.PlaylistCommandService;
 import org.kirya343.playlist.service.PlaylistQueueService;
 import org.kirya343.security.api.annotations.controllers.Authenticated;
 import org.kirya343.security.api.annotations.parameters.AuthUser;
-import org.kirya343.security.api.dto.UserAuthData;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;

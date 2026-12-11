@@ -1,15 +1,11 @@
 package org.kirya343.user.internal.services;
 
-import java.util.HashSet;
 import java.util.Map;
-import java.util.Set;
 
 import org.kirya343.user.internal.services.UserCommandService;
 import org.kirya343.user.internal.datasource.UserModel;
 import org.kirya343.user.internal.datasource.UserRepository;
-import org.kirya343.authentication.datasource.model.Role;
-import org.kirya343.authentication.datasource.repository.RoleRepository;
-import org.kirya343.security.api.enums.AuthProvider;
+import org.kirya343.authorization.api.enums.AuthProvider;
 import org.kirya343.security.api.enums.UserStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -22,7 +18,6 @@ import lombok.RequiredArgsConstructor;
 public class UserCommandService {
 
     private final UserRepository userRepository;
-    private final RoleRepository roleRepository;
     private final PasswordEncoder passwordEncoder;
 
     public void modifyUserParam(UserModel user, Map<String, Object> updates) {
@@ -51,15 +46,10 @@ public class UserCommandService {
 
     public UserModel registerLocal(String email, String name, String password, HttpServletRequest request) {
         
-        String hashed = passwordEncoder.encode(password);
-        Role role = roleRepository.getReferenceById("USER");
-        Set<Role> roles = new HashSet<>();
-        roles.add(role);
         UserModel user = new UserModel(
             email,
             name, 
-            hashed, 
-            roles
+            passwordEncoder.encode(password)
         );
 
         return userRepository.save(user);

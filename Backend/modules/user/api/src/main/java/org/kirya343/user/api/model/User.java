@@ -3,7 +3,7 @@ package org.kirya343.user.api.model;
 import java.time.Instant;
 import java.util.Set;
 
-import org.kirya343.security.api.enums.AuthProvider;
+import org.kirya343.authorization.api.enums.AuthProvider;
 import org.kirya343.security.api.enums.UserStatus;
 
 public interface User {

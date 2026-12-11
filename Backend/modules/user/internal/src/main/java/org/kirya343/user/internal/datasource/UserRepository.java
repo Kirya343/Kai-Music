@@ -20,14 +20,10 @@ public interface UserRepository extends JpaRepository<UserModel, Long> {
 
     Page<UserModel> findAllByOrderByCreatedAtDesc(Pageable pageable);
 
-    List<UserModel> findByRoles_Id(String roleId);
-    List<UserModel> findByRoles_IdIn(List<String> roleIds);
-
     List<UserModel> findByStatus(UserStatus status);
 
     boolean existsByEmail(String email);
     boolean existsByName(String name);
-    boolean existsByIdAndRoles_Id(Long userId, String roleId);
 
     Page<UserModel> findAllByStatusOrderByCreatedAtDesc(Pageable pageable, UserStatus type);
 
@@ -37,15 +33,6 @@ public interface UserRepository extends JpaRepository<UserModel, Long> {
     @Transactional
     @Query("update User u set u.name = :name where u.id = :id")
     void updateName(@Param("id") Long id, @Param("name") String name);
-    
-    @Query("""
-        select distinct u
-        from UserModel u
-        left join fetch u.roles r
-        left join fetch r.permissions
-        where u.id = :id
-    """)
-    Optional<UserModel> getFullUser(@Param("id") Long id);
 
     @Modifying
     @Transactional

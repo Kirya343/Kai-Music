@@ -2,7 +2,7 @@ package org.kirya343.security.internal.jwt;
 
 import java.util.Collection;
 
-import org.kirya343.security.api.dto.UserAuthData;
+import org.kirya343.authorization.api.dto.UserAuthData;
 import org.springframework.security.authentication.AbstractAuthenticationToken;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.oauth2.jwt.Jwt;

@@ -6,6 +6,7 @@ import java.util.function.Supplier;
 import org.kirya343.audio.datasource.AudioFile;
 import org.kirya343.audio.services.AudioQueryService;
 import org.kirya343.audio.services.storage.AudioStorageService;
+import org.kirya343.authorization.api.dto.UserAuthData;
 import org.kirya343.playback.internal.application.command.ChangeTrack;
 import org.kirya343.playback.internal.application.event.UpdatePlaybackEvent;
 import org.kirya343.playback.internal.application.service.QueueService;
@@ -18,7 +19,6 @@ import org.kirya343.playback.internal.infrastructure.streaming.user.worker.UserS
 import org.kirya343.playback.internal.presentation.dto.PlaybackStateDTO;
 import org.kirya343.playlist.datasource.model.QueueItem;
 import org.kirya343.presence.playback.PlaybackPresence;
-import org.kirya343.security.api.dto.UserAuthData;
 import org.kirya343.user.api.dto.ShortUserDTO;
 import org.springframework.context.ApplicationEventPublisher;
 

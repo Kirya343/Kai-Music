@@ -15,6 +15,8 @@ public interface UserApi {
     
     Optional<User> findByEmail(String email);
 
+    Optional<User> findByApiKey(String apiKey);
+
     boolean existsByEmail(String email);
 
     boolean authenticate(User user, String rawPassword);

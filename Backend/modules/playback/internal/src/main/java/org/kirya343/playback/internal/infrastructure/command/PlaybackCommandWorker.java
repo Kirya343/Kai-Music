@@ -1,5 +1,6 @@
 package org.kirya343.playback.internal.infrastructure.command;
 
+import org.kirya343.authorization.api.dto.UserAuthData;
 import org.kirya343.playback.internal.application.command.ChangeTrack;
 import org.kirya343.playback.internal.application.command.PlaybackCommand;
 import org.kirya343.playback.internal.application.command.UpdatePlayback;
@@ -10,7 +11,6 @@ import org.kirya343.playback.internal.infrastructure.streaming.playback.worker.P
 import org.kirya343.playback.internal.infrastructure.streaming.user.worker.UserStreamWorkerManager;
 import org.kirya343.playlist.datasource.model.QueueItem;
 import org.kirya343.playlist.datasource.repository.QueueItemRepository;
-import org.kirya343.security.api.dto.UserAuthData;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 

@@ -3,7 +3,8 @@ include(
     "common",
 
     "modules:audio",
-    "modules:authorization",
+    "modules:authorization:api",
+    "modules:authorization:internal",
     "modules:playback:api",
     "modules:playback:internal",
     "modules:playlist",

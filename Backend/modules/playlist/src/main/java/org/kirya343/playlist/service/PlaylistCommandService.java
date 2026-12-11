@@ -1,9 +1,9 @@
 package org.kirya343.playlist.service;
 
+import org.kirya343.authorization.api.dto.UserAuthData;
 import org.kirya343.playlist.datasource.model.Playlist;
 import org.kirya343.playlist.datasource.repository.PlaylistRepository;
 import org.kirya343.playlist.dto.PlaylistCreateDTO;
-import org.kirya343.security.api.dto.UserAuthData;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

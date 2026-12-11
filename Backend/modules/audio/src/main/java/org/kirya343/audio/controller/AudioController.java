@@ -1,12 +1,12 @@
 package org.kirya343.audio.controller;
 
+import org.kirya343.security.api.SecurityApi;
 import org.kirya343.security.api.annotations.controllers.Authenticated;
 import org.kirya343.security.api.annotations.parameters.AuthUser;
-import org.kirya343.security.api.dto.UserAuthData;
-import org.kirya343.security.internal.services.UserAuthDataService;
 import org.kirya343.audio.dto.AudioUpdateDTO;
 import org.kirya343.audio.services.AudioCommandService;
 import org.kirya343.audio.services.storage.AudioFileManager;
+import org.kirya343.authorization.api.dto.UserAuthData;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -27,7 +27,7 @@ import lombok.RequiredArgsConstructor;
 public class AudioController {
 
     private final AudioFileManager audioFileManager;
-    private final UserAuthDataService userAuthDataService;
+    private final SecurityApi securityApi;
     private final AudioCommandService audioCommandService;
 
     @PostMapping("/recognize/{audioId}")
@@ -51,7 +51,7 @@ public class AudioController {
         @AuthUser UserAuthData authData
     ) {
         if (apiKey != null) {
-            authData = userAuthDataService.load(apiKey);
+            authData = securityApi.loadAuthDataByApiKey(apiKey);
         }
 
         audioFileManager.uploadAudio(file, authData);

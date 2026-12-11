@@ -2,7 +2,7 @@ package org.kirya343.security.internal.websocket;
 
 import java.security.Principal;
 
-import org.kirya343.security.api.dto.UserAuthData;
+import org.kirya343.authorization.api.dto.UserAuthData;
 
 import lombok.RequiredArgsConstructor;
 

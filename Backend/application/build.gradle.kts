@@ -8,7 +8,6 @@ dependencies {
 
     implementation(project(":modules:audio"))
     implementation(project(":modules:authorization"))
-    implementation(project(":modules:permission"))
     implementation(project(":modules:playback:internal"))
     implementation(project(":modules:playlist"))
     implementation(project(":modules:presence"))

@@ -3,7 +3,7 @@ package org.kirya343.security.internal.jwt;
 import java.util.Collection;
 
 import org.kirya343.security.internal.services.PermissionsService;
-import org.kirya343.security.api.dto.UserAuthData;
+import org.kirya343.authorization.api.dto.UserAuthData;
 import org.kirya343.security.api.enums.UserStatus;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.lang.NonNull;

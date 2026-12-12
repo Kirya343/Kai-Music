@@ -14,7 +14,7 @@ import org.kirya343.room.datasource.ListeningRoom;
 import org.kirya343.room.datasource.ListeningRoomRepository;
 import org.kirya343.room.dto.RoomDTO;
 import org.kirya343.user.api.UserApi;
-import org.kirya343.user.api.dto.ShortUserDTO;
+import org.kirya343.user.api.dto.PublicUserDTO;
 import org.kirya343.user.api.model.User;
 import org.kirya343.playback.api.enums.PlaybackTargetType;
 import org.kirya343.playback.internal.domain.dto.PlaybackTarget;
@@ -100,7 +100,7 @@ public class PlaybackWebsocketService {
         );
     }
 
-    public void sendPlaybackData(String userSub, PlaybackTarget target, List<ShortUserDTO> listeners) {
+    public void sendPlaybackData(String userSub, PlaybackTarget target, List<PublicUserDTO> listeners) {
 
         PlaybackData playbackData;
 

@@ -19,7 +19,7 @@ import org.kirya343.playback.internal.infrastructure.streaming.user.worker.UserS
 import org.kirya343.playback.internal.presentation.dto.PlaybackStateDTO;
 import org.kirya343.playlist.datasource.model.QueueItem;
 import org.kirya343.presence.playback.PlaybackPresence;
-import org.kirya343.user.api.dto.ShortUserDTO;
+import org.kirya343.user.api.dto.PublicUserDTO;
 import org.springframework.context.ApplicationEventPublisher;
 
 import io.github.kirya343.terminal.api.components.DiagnosticLoggable;
@@ -83,7 +83,7 @@ public class PlaybackStreamWorker extends DiagnosticLoggable {
         subscriberManager.broadcast(action);
     }
 
-    public void subscribe(UserStreamWorker worker, ShortUserDTO userDto) {
+    public void subscribe(UserStreamWorker worker, PublicUserDTO userDto) {
         subscriberManager.subscribe(worker, userDto);
     }
 
@@ -186,7 +186,7 @@ public class PlaybackStreamWorker extends DiagnosticLoggable {
             .addRow("Listeners: " + subscriberManager.getPresence()
                     .getOnlineUsers()
                     .stream()
-                    .map(ShortUserDTO::name)
+                    .map(PublicUserDTO::name)
                     .toList()
             );
 

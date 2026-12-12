@@ -4,7 +4,7 @@ import java.util.Collection;
 
 import org.kirya343.security.internal.services.PermissionsService;
 import org.kirya343.authorization.api.dto.UserAuthData;
-import org.kirya343.security.api.enums.UserStatus;
+import org.kirya343.user.api.enums.UserStatus;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.lang.NonNull;
 import org.springframework.security.authentication.AbstractAuthenticationToken;
@@ -25,11 +25,11 @@ public class CachedPermissionsJwtTokenConverter implements Converter<Jwt, Abstra
 
         Long userId = jwt.getClaim("userId");
 
-        Collection<GrantedAuthority> authorities =
-            permissionsService.getUserPermissions(userId);
+        Collection<GrantedAuthority> authorities = 
+            permissionsService.getAuthorities(userId);
 
         UserAuthData authData = new UserAuthData(
-            jwt.getClaim("userId"),
+            userId,
             jwt.getSubject(),
             jwt.getClaim("name"),
             UserStatus.valueOf(jwt.getClaim("status"))

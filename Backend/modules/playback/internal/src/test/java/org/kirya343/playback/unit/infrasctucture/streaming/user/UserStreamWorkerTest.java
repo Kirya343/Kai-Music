@@ -7,7 +7,7 @@ import org.kirya343.playback.internal.infrastructure.streaming.playback.worker.P
 import org.kirya343.playback.internal.infrastructure.streaming.user.AudioStreamService;
 import org.kirya343.playback.internal.infrastructure.streaming.user.worker.UserStreamWorker;
 import org.kirya343.playback.internal.presentation.websocket.PlaybackWebsocketService;
-import org.kirya343.user.api.dto.ShortUserDTO;
+import org.kirya343.user.api.dto.PublicUserDTO;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -54,7 +54,7 @@ class UserStreamWorkerTest {
     void shouldSubscribeToWorker() {
 
         // Создаём тестового пользователя с идентификатором, именем и аватаром.
-        ShortUserDTO user = new ShortUserDTO("btbtewbbud2q388238", "Kirya", "");
+        PublicUserDTO user = new PublicUserDTO("btbtewbbud2q388238", "Kirya", "");
 
         // Вызываем тестируемый метод — подписываем пользователя на worker.
         worker.subscribe(playbackWorker, user);
@@ -73,7 +73,7 @@ class UserStreamWorkerTest {
     void shouldNotSubscribeTwiceToSameWorker() {
 
         // Создаём тестового пользователя.
-        ShortUserDTO user = new ShortUserDTO("btbtewbbud2q388238", "Kirya", "");
+        PublicUserDTO user = new PublicUserDTO("btbtewbbud2q388238", "Kirya", "");
 
         // Выполняем первую подписку.
         worker.subscribe(playbackWorker, user);

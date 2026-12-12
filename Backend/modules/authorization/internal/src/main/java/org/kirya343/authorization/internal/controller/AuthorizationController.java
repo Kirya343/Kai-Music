@@ -5,7 +5,7 @@ import java.io.IOException;
 import org.kirya343.security.api.annotations.controllers.Authenticated;
 import org.kirya343.security.api.annotations.controllers.PublicEndpoint;
 import org.kirya343.authorization.internal.service.AuthCookiesService;
-import org.kirya343.authorization.internal.service.AuthService;
+import org.kirya343.authorization.internal.service.AuthorizationService;
 import org.kirya343.authorization.internal.dto.AuthResponse;
 import org.kirya343.authorization.internal.dto.LoginRequest;
 import org.kirya343.authorization.internal.dto.RegisterRequest;
@@ -23,10 +23,10 @@ import lombok.RequiredArgsConstructor;
 @RestController
 @RequestMapping("/auth")
 @RequiredArgsConstructor
-public class AuthController {
+public class AuthorizationController {
 
     private final AuthCookiesService cookiesService;
-    private final AuthService authService;
+    private final AuthorizationService authService;
 
     @PostMapping("/login")
     @PublicEndpoint 

@@ -1,4 +1,4 @@
-package org.kirya343.authorization.api.enums;
+package org.kirya343.user.api.enums;
 
 public enum AuthProvider {
     LOCAL,

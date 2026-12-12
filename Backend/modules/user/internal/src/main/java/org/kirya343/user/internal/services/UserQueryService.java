@@ -7,7 +7,7 @@ import org.kirya343.user.internal.datasource.UserModel;
 import org.kirya343.user.internal.datasource.UserRepository;
 import org.kirya343.user.internal.dto.UserDTO;
 import org.kirya343.authorization.api.dto.UserAuthData;
-import org.kirya343.security.api.enums.UserStatus;
+import org.kirya343.user.api.enums.UserStatus;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;

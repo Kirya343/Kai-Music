@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 
 import org.kirya343.user.internal.datasource.UserModel;
-import org.kirya343.security.api.enums.UserStatus;
+import org.kirya343.user.api.enums.UserStatus;
 
 public record FullUserDTO(
     String sub,

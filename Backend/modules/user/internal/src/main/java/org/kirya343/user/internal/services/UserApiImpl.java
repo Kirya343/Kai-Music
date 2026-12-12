@@ -7,7 +7,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.kirya343.user.api.UserApi;
-import org.kirya343.user.api.dto.ShortUserDTO;
+import org.kirya343.user.api.dto.PublicUserDTO;
 import org.kirya343.user.api.model.User;
 import org.kirya343.user.internal.datasource.UserModel;
 import org.kirya343.user.internal.datasource.UserRepository;
@@ -48,13 +48,13 @@ public class UserApiImpl implements UserApi {
         return userCommandService.registerLocal(email, name, password, request);
     }
 
-    public Map<Long, ShortUserDTO> getShortUsers(Collection<Long> userIds) {
+    public Map<Long, PublicUserDTO> getShortUsers(Collection<Long> userIds) {
         List<UserModel> users = userRepository.findAllById(userIds);
 
-        Map<Long, ShortUserDTO> usersMap = users.stream()
+        Map<Long, PublicUserDTO> usersMap = users.stream()
             .collect(Collectors.toMap(
                 User::getId,
-                ShortUserDTO::ofModel
+                PublicUserDTO::ofModel
             ));
 
         return usersMap;

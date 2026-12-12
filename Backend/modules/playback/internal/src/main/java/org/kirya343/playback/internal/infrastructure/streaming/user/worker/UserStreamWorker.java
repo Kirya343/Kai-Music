@@ -19,7 +19,7 @@ import org.kirya343.playback.internal.presentation.dto.PlaybackEvent;
 import org.kirya343.playback.internal.presentation.dto.PlaybackStateDTO;
 import org.kirya343.playback.internal.presentation.websocket.PlaybackWebsocketService;
 import org.kirya343.playlist.datasource.model.Playlist;
-import org.kirya343.user.api.dto.ShortUserDTO;
+import org.kirya343.user.api.dto.PublicUserDTO;
 
 import io.github.kirya343.terminal.api.components.DiagnosticLoggable;
 import io.github.kirya343.terminal.formatting.DiagnosticTextBuilder;
@@ -56,7 +56,7 @@ public class UserStreamWorker
         log.debug("Created UserAudioStreamWorker for {}", userSub);
     }
 
-    public void subscribe(PlaybackStreamWorker worker, ShortUserDTO userDTO) {
+    public void subscribe(PlaybackStreamWorker worker, PublicUserDTO userDTO) {
         if (subscribedWorker == worker) return;
         
         unsubscribe();
@@ -166,7 +166,7 @@ public class UserStreamWorker
         playbackWebsocketService.sendPlaybackPlaylist(userSub, playlist);
     }
 
-    public void sendPlaybackData(PlaybackTarget target, List<ShortUserDTO> listeners) {
+    public void sendPlaybackData(PlaybackTarget target, List<PublicUserDTO> listeners) {
         playbackWebsocketService.sendPlaybackData(userSub, target, listeners);
     }
 

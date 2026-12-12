@@ -4,7 +4,7 @@ import java.util.Collection;
 import java.util.Map;
 import java.util.Optional;
 
-import org.kirya343.user.api.dto.ShortUserDTO;
+import org.kirya343.user.api.dto.PublicUserDTO;
 import org.kirya343.user.api.model.User;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -23,5 +23,5 @@ public interface UserApi {
 
     User registerLocal(String email, String name, String password, HttpServletRequest request);
 
-    Map<Long, ShortUserDTO> getShortUsers(Collection<Long> userIds);
+    Map<Long, PublicUserDTO> getShortUsers(Collection<Long> userIds);
 }

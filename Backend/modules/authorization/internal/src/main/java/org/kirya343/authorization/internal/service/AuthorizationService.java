@@ -2,10 +2,10 @@ package org.kirya343.authorization.internal.service;
 
 import java.util.Arrays;
 
-import org.kirya343.security.internal.jwt.JwtService;
+import org.kirya343.security.api.JwtSecurityApi;
 import org.kirya343.user.api.UserApi;
 import org.kirya343.user.api.model.User;
-import org.kirya343.authorization.api.enums.AuthProvider;
+import org.kirya343.user.api.enums.AuthProvider;
 import org.kirya343.authorization.internal.dto.AuthResponse;
 import org.kirya343.authorization.internal.dto.LoginRequest;
 import org.kirya343.authorization.internal.dto.RegisterRequest;
@@ -22,10 +22,10 @@ import lombok.extern.slf4j.Slf4j;
 @Service
 @RequiredArgsConstructor
 @Slf4j 
-public class AuthService {
+public class AuthorizationService {
 
     private final UserApi userApi;
-    private final JwtService jwtService;
+    private final JwtSecurityApi jwtSecurityApi;
     private final AuthCookiesService cookiesService;
     
     public AuthResponse login(LoginRequest request, HttpServletResponse response) {
@@ -96,7 +96,7 @@ public class AuthService {
 
         if (refreshToken == null) throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Nothing to refresh");
 
-        Boolean isTokenOld = jwtService.isTokenOld(refreshToken);
+        Boolean isTokenOld = jwtSecurityApi.isTokenOld(refreshToken);
 
         if (isTokenOld) {
             cookiesService.deleteAuthCookies(response);
@@ -106,7 +106,7 @@ public class AuthService {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "UserId is undefined");
         }
 
-        Long userId = jwtService.validateAndGetUserId(refreshToken);
+        Long userId = jwtSecurityApi.validateAndGetUserId(refreshToken);
 
         log.debug("userId: {}", userId);
 

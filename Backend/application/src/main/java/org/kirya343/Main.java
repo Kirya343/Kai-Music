@@ -5,8 +5,6 @@ import java.nio.file.Path;
 import io.github.kirya343.terminal.runtime.TerminalConfig;
 import io.github.kirya343.terminal.runtime.TerminalRuntime;
 
-// TODO f
-
 public class Main {
 
 	public static void main(String[] args) {

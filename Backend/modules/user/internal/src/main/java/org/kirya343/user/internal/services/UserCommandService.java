@@ -5,8 +5,8 @@ import java.util.Map;
 import org.kirya343.user.internal.services.UserCommandService;
 import org.kirya343.user.internal.datasource.UserModel;
 import org.kirya343.user.internal.datasource.UserRepository;
-import org.kirya343.authorization.api.enums.AuthProvider;
-import org.kirya343.security.api.enums.UserStatus;
+import org.kirya343.user.api.enums.AuthProvider;
+import org.kirya343.user.api.enums.UserStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 

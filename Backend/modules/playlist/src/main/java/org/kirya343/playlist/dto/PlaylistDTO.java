@@ -5,11 +5,11 @@ import java.util.List;
 import org.kirya343.playlist.datasource.model.Playlist;
 import org.kirya343.playlist.dto.queue.QueueItemDTO;
 import org.kirya343.playlist.enums.PlaylistType;
-import org.kirya343.user.api.dto.ShortUserDTO;
+import org.kirya343.user.api.dto.PublicUserDTO;
 
 public record PlaylistDTO(
     Long id,
-    ShortUserDTO owner,
+    PublicUserDTO owner,
     Long sourcePlaylistId,
     int saved,
     Long position,
@@ -19,7 +19,7 @@ public record PlaylistDTO(
     List<QueueItemDTO> queue
 ) {
 
-    public static PlaylistDTO ofPlaylist(Playlist playlist, ShortUserDTO owner, List<QueueItemDTO> queue) {
+    public static PlaylistDTO ofPlaylist(Playlist playlist, PublicUserDTO owner, List<QueueItemDTO> queue) {
 
         return new PlaylistDTO(
             playlist.getId(),
@@ -34,7 +34,7 @@ public record PlaylistDTO(
         );
     }
     
-    public static PlaylistDTO ofPlaylist(Playlist playlist, ShortUserDTO owner) {
+    public static PlaylistDTO ofPlaylist(Playlist playlist, PublicUserDTO owner) {
         return PlaylistDTO.ofPlaylist(playlist, owner, QueueItemDTO.ofList(playlist.getQueue()));
     }
 

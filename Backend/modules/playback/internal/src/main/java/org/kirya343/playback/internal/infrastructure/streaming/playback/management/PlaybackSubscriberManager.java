@@ -9,7 +9,7 @@ import org.kirya343.playback.internal.domain.dto.PlaybackTarget;
 import org.kirya343.playback.internal.infrastructure.streaming.user.worker.UserStreamWorker;
 import org.kirya343.playback.internal.presentation.dto.PlaybackStateDTO;
 import org.kirya343.presence.playback.PlaybackPresence;
-import org.kirya343.user.api.dto.ShortUserDTO;
+import org.kirya343.user.api.dto.PublicUserDTO;
 
 import io.github.kirya343.terminal.formatting.DiagnosticTextBuilder;
 import lombok.Getter;
@@ -44,7 +44,7 @@ public class PlaybackSubscriberManager {
         return presence.countAll() != 0;
     }
 
-    public void subscribe(UserStreamWorker worker, ShortUserDTO userDto) {
+    public void subscribe(UserStreamWorker worker, PublicUserDTO userDto) {
         log.debug("Subscribing user {} to {}", userDto.name(), target.toString());
 
         userStreamWorkers.put(userDto.sub(), worker);

@@ -3,6 +3,7 @@ package org.kirya343.security.internal.websocket;
 import java.security.Principal;
 import java.util.Map;
 
+import org.kirya343.user.api.dto.UserIdentity;
 import org.kirya343.user.api.event.UserConnectedEvent;
 import org.kirya343.user.api.event.UserDisconnectedEvent;
 import org.kirya343.authorization.api.dto.UserAuthData;
@@ -73,7 +74,9 @@ public class AuthChannelInterceptor implements ChannelInterceptor {
 
                 UserAuthData authData = (UserAuthData) auth.getPrincipal();
 
-                eventPublisher.publishEvent(new UserConnectedEvent(authData));
+                eventPublisher.publishEvent(new UserConnectedEvent(
+                    new UserIdentity(authData.id(), authData.sub(), authData.name(), authData.status())
+                ));
 
                 log.debug("Пользователь подключался от WS: {}", authData.name());
 
@@ -100,7 +103,9 @@ public class AuthChannelInterceptor implements ChannelInterceptor {
         if (auth != null && auth.getPrincipal() instanceof UserAuthData) {
             UserAuthData authData = (UserAuthData) auth.getPrincipal();
 
-            eventPublisher.publishEvent(new UserDisconnectedEvent(authData));
+            eventPublisher.publishEvent(new UserDisconnectedEvent(
+                new UserIdentity(authData.id(), authData.sub(), authData.name(), authData.status())
+            ));
 
             log.debug("Пользователь отключился от WS: {}", authData.name());
         }

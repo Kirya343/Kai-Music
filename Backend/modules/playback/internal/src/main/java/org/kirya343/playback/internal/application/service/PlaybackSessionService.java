@@ -14,7 +14,7 @@ import org.kirya343.playback.internal.infrastructure.streaming.playback.worker.P
 import org.kirya343.playback.internal.infrastructure.streaming.user.worker.UserStreamWorker;
 import org.kirya343.playback.internal.infrastructure.streaming.user.worker.UserStreamWorkerManager;
 import org.kirya343.user.api.UserApi;
-import org.kirya343.user.api.dto.ShortUserDTO;
+import org.kirya343.user.api.dto.PublicUserDTO;
 import org.kirya343.user.api.model.User;
 import org.springframework.stereotype.Service;
 
@@ -43,7 +43,7 @@ public class PlaybackSessionService {
 
         User user = userApi.findById(authData.id()).orElseThrow();
 
-        userWorker.subscribe(playbackWorker, ShortUserDTO.ofModel(user));
+        userWorker.subscribe(playbackWorker, PublicUserDTO.ofModel(user));
 
         userPlaybackRepository.save(new UserPlayback(authData.id(), target.id(), target.type()));
 

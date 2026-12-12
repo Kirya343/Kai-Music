@@ -4,8 +4,7 @@ import java.time.Duration;
 import java.util.Objects;
 
 import org.kirya343.authorization.api.dto.UserAuthData;
-import org.kirya343.security.internal.jwt.JwtIssuer;
-import org.kirya343.security.internal.services.UserAuthDataService;
+import org.kirya343.security.api.JwtSecurityApi;
 import org.kirya343.user.api.model.User;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -26,7 +25,7 @@ public class AuthCookiesService {
 
     private static final Logger logger = LoggerFactory.getLogger(AuthCookiesService.class);
 
-    private final JwtIssuer jwtIssuer;
+    private final JwtSecurityApi jwtSecurityApi;
     private final UserAuthDataService authDataService;
 
     @Value("${app.cookie.secure}")
@@ -49,8 +48,8 @@ public class AuthCookiesService {
 
         try {
             logger.debug("Генерируем токены для: {}", user.getName());
-            accessToken = jwtIssuer.issueAccessToken(authData);
-            refreshToken = jwtIssuer.issueRefreshToken(authData);
+            accessToken = jwtSecurityApi.issueAccessToken(authData);
+            refreshToken = jwtSecurityApi.issueRefreshToken(authData);
         } catch (JOSEException e) {
             throw new IllegalStateException("Ошибка генерации JWT", e);
         }

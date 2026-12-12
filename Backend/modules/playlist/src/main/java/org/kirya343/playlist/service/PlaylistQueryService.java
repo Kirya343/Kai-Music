@@ -16,7 +16,7 @@ import org.kirya343.playlist.dto.queue.PlaylistQueueItemDTO;
 import org.kirya343.playlist.dto.queue.QueueItemDTO;
 import org.kirya343.playlist.enums.PlaylistType;
 import org.kirya343.user.api.UserApi;
-import org.kirya343.user.api.dto.ShortUserDTO;
+import org.kirya343.user.api.dto.PublicUserDTO;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -67,7 +67,7 @@ public class PlaylistQueryService {
             .map(Playlist::getOwnerId)
             .collect(Collectors.toSet());
 
-        Map<Long, ShortUserDTO> owners = userApi.getShortUsers(ownerIds);
+        Map<Long, PublicUserDTO> owners = userApi.getShortUsers(ownerIds);
 
         return result.map(p -> PlaylistDTO.ofPlaylist(
             p, 

@@ -1,6 +1,6 @@
 package org.kirya343.user.internal.datasource;
 
-import org.kirya343.security.api.enums.UserStatus;
+import org.kirya343.user.api.enums.UserStatus;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;

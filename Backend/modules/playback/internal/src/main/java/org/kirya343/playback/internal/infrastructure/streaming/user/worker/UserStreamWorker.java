@@ -18,7 +18,7 @@ import org.kirya343.playback.internal.presentation.dto.ChunkDelivery;
 import org.kirya343.playback.internal.presentation.dto.PlaybackEvent;
 import org.kirya343.playback.internal.presentation.dto.PlaybackStateDTO;
 import org.kirya343.playback.internal.presentation.websocket.PlaybackWebsocketService;
-import org.kirya343.playlist.datasource.model.Playlist;
+import org.kirya343.playlist.internal.datasource.model.Playlist;
 import org.kirya343.user.api.dto.PublicUserDTO;
 
 import io.github.kirya343.terminal.api.components.DiagnosticLoggable;

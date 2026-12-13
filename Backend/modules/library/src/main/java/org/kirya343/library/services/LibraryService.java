@@ -6,8 +6,8 @@ import org.kirya343.audio.dto.AudioDTO;
 import org.kirya343.audio.services.AudioQueryService;
 import org.kirya343.library.dto.LibraryQueryDTO;
 import org.kirya343.library.dto.LibraryResponseDTO;
-import org.kirya343.playlist.dto.PlaylistDTO;
-import org.kirya343.playlist.service.PlaylistQueryService;
+import org.kirya343.playlist.api.dto.PlaylistDTO;
+import org.kirya343.playlist.internal.service.PlaylistQueryService;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 

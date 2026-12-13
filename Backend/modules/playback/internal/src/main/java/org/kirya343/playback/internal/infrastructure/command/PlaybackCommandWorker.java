@@ -9,8 +9,8 @@ import org.kirya343.playback.internal.domain.dto.PlaybackTarget;
 import org.kirya343.playback.internal.infrastructure.streaming.playback.worker.PlaybackStreamWorker;
 import org.kirya343.playback.internal.infrastructure.streaming.playback.worker.PlaybackStreamWorkerManager;
 import org.kirya343.playback.internal.infrastructure.streaming.user.worker.UserStreamWorkerManager;
-import org.kirya343.playlist.datasource.model.QueueItem;
-import org.kirya343.playlist.datasource.repository.QueueItemRepository;
+import org.kirya343.playlist.internal.datasource.model.QueueItem;
+import org.kirya343.playlist.internal.datasource.repository.QueueItemRepository;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 

@@ -3,10 +3,10 @@ package org.kirya343.playback.internal.application.service;
 import org.kirya343.playback.internal.infrastructure.persistence.entity.PlaybackState;
 import org.kirya343.playback.internal.domain.dto.PlaybackTarget;
 import org.kirya343.playback.internal.infrastructure.persistence.repository.PlaybackStateRepository;
-import org.kirya343.playlist.datasource.model.Playlist;
-import org.kirya343.playlist.datasource.model.QueueItem;
-import org.kirya343.playlist.datasource.repository.PlaylistRepository;
-import org.kirya343.playlist.datasource.repository.QueueItemRepository;
+import org.kirya343.playlist.internal.datasource.model.Playlist;
+import org.kirya343.playlist.internal.datasource.model.QueueItem;
+import org.kirya343.playlist.internal.datasource.repository.PlaylistRepository;
+import org.kirya343.playlist.internal.datasource.repository.QueueItemRepository;
 import org.springframework.stereotype.Service;
 
 import jakarta.persistence.EntityNotFoundException;

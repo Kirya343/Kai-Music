@@ -4,7 +4,7 @@ val mockitoAgent by configurations.creating
 
 dependencies {
     implementation(project(":modules:room"))
-    implementation(project(":modules:playlist"))
+    implementation(project(":modules:playlist:api"))
     implementation(project(":modules:playback:api"))
     implementation(project(":modules:presence"))
     implementation(project(":modules:audio"))

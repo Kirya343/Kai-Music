@@ -11,11 +11,11 @@ import org.kirya343.playback.internal.infrastructure.persistence.entity.UserPlay
 import org.kirya343.playback.internal.infrastructure.persistence.repository.PlaybackStateRepository;
 import org.kirya343.playback.internal.infrastructure.persistence.repository.UserPlaybackRepository;
 import org.kirya343.playback.internal.infrastructure.streaming.playback.worker.PlaybackStreamWorkerManager;
-import org.kirya343.playlist.datasource.model.QueueItem;
-import org.kirya343.playlist.datasource.repository.PlaylistRepository;
-import org.kirya343.playlist.datasource.repository.QueueItemRepository;
-import org.kirya343.playlist.dto.queue.QueueItemCreateDTO;
-import org.kirya343.playlist.service.PlaylistQueueService;
+import org.kirya343.playlist.internal.datasource.model.QueueItem;
+import org.kirya343.playlist.internal.datasource.repository.PlaylistRepository;
+import org.kirya343.playlist.internal.datasource.repository.QueueItemRepository;
+import org.kirya343.playlist.internal.dto.queue.QueueItemCreateDTO;
+import org.kirya343.playlist.internal.service.PlaylistQueueService;
 import org.kirya343.room.datasource.ListeningRoom;
 import org.kirya343.room.services.RoomCommandService;
 import org.springframework.stereotype.Service;

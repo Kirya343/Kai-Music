@@ -8,7 +8,7 @@ import org.kirya343.playback.internal.application.service.QueueService;
 import org.kirya343.playback.internal.domain.dto.PlaybackContext;
 import org.kirya343.playback.internal.domain.dto.PlaybackTarget;
 import org.kirya343.playback.internal.presentation.dto.PlaybackStateDTO;
-import org.kirya343.playlist.datasource.model.QueueItem;
+import org.kirya343.playlist.internal.datasource.model.QueueItem;
 
 import jakarta.persistence.EntityNotFoundException;
 import lombok.Getter;

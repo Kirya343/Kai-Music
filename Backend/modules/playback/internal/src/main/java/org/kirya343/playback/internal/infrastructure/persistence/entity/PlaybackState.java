@@ -8,8 +8,8 @@ import org.kirya343.playback.api.enums.PlaybackTargetType;
 import org.kirya343.playback.internal.domain.dto.PlaybackTarget;
 import org.kirya343.playback.internal.domain.enums.PlaybackMode;
 import org.kirya343.playback.internal.presentation.dto.PlaybackStateDTO;
-import org.kirya343.playlist.datasource.model.Playlist;
-import org.kirya343.playlist.enums.PlaylistType;
+import org.kirya343.playlist.internal.datasource.model.Playlist;
+import org.kirya343.playlist.internal.enums.PlaylistType;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;

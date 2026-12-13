@@ -1,0 +1,1 @@
+group = "${rootProject.group}.modules.audio"

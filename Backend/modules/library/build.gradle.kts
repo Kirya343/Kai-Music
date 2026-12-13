@@ -1,6 +1,6 @@
 dependencies {
     implementation(project(":modules:audio"))
-    implementation(project(":modules:playlist"))
+    implementation(project(":modules:playlist:api"))
     implementation(project(":infrastructure:security:api"))
 
     compileOnly(libs.lombok)

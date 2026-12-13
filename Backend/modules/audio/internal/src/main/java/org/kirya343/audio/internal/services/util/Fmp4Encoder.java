@@ -1,4 +1,4 @@
-package org.kirya343.audio.services.util;
+package org.kirya343.audio.internal.services.util;
 
 import java.io.IOException;
 import java.io.InputStream;

@@ -1,16 +1,16 @@
-package org.kirya343.audio.services.storage;
+package org.kirya343.audio.internal.services.storage;
 
 import java.io.File;
 import java.util.List;
 
-import org.kirya343.audio.services.util.AudioConverter;
-import org.kirya343.audio.services.util.Fmp4Parser;
+import org.kirya343.audio.internal.services.util.AudioConverter;
+import org.kirya343.audio.internal.services.util.Fmp4Parser;
 import org.kirya343.authorization.api.dto.UserAuthData;
-import org.kirya343.audio.datasource.AudioFile;
-import org.kirya343.audio.datasource.AudioFileRepository;
-import org.kirya343.audio.dto.AudioChunk;
-import org.kirya343.audio.dto.AudioMetadataDTO;
-import org.kirya343.audio.event.AudioUploadedEvent;
+import org.kirya343.audio.api.dto.AudioChunk;
+import org.kirya343.audio.api.event.AudioUploadedEvent;
+import org.kirya343.audio.internal.datasource.AudioFileModel;
+import org.kirya343.audio.internal.datasource.AudioFileRepository;
+import org.kirya343.audio.internal.dto.AudioMetadataDTO;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -76,7 +76,7 @@ public class AudioFileManager {
             String title = metadata.title().startsWith("upload") ? originalName : metadata.title();
 
             // 5. Сохраняем в БД
-            AudioFile audio = new AudioFile(
+            AudioFileModel audio = new AudioFileModel(
                 title,
                 audioDirectory,
                 "mp3",

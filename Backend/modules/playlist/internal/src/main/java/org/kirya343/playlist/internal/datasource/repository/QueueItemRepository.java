@@ -5,6 +5,8 @@ import java.util.Optional;
 
 import org.kirya343.playlist.internal.datasource.model.QueueItemModel;
 import org.kirya343.playlist.internal.dto.queue.PlaylistQueueItemDTO;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Slice;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -44,7 +46,7 @@ public interface QueueItemRepository extends JpaRepository<QueueItemModel, Long>
     )
         @Query("""
         DELETE FROM QueueItemModel q
-        WHERE q.audio.id IN :audioIds
+        WHERE q.audioId IN :audioIds
         AND q.playlist.id = :playlistId
         """)
     int deleteAllByAudioIdsAndPlaylistId(
@@ -52,18 +54,10 @@ public interface QueueItemRepository extends JpaRepository<QueueItemModel, Long>
         @Param("playlistId") Long playlistId
     );
 
-    @Query("""
-        SELECT q FROM QueueItemModel q
-        JOIN FETCH q.audio
-        WHERE q.id = :entryId
-        """)
-    Optional<QueueItemModel> findByIdWithAudio(@Param("entryId") Long entryId);
-
     List<QueueItemModel> findByAudioId(Long audioId);
 
     @Query("""
         SELECT q FROM QueueItemModel q
-        JOIN FETCH q.audio
         WHERE q.playlist.id = :playlistId
         AND q.id = :entryId
         """)
@@ -75,7 +69,7 @@ public interface QueueItemRepository extends JpaRepository<QueueItemModel, Long>
     @Query("""
         SELECT q FROM QueueItemModel q
         WHERE q.playlist.id = :playlistId
-        AND q.audio.id = :audioId
+        AND q.audioId = :audioId
         """)
     Optional<QueueItemModel> findByPlaylistIdAndAudioId(
         @Param("playlistId") Long playlistId, 
@@ -127,8 +121,7 @@ public interface QueueItemRepository extends JpaRepository<QueueItemModel, Long>
 
     @Query("""
         SELECT q
-        FROM QueueItem q
-        JOIN FETCH q.audio
+        FROM QueueItemModel q
         WHERE q.playlist.id = :playlistId
         ORDER BY q.position ASC
         LIMIT 1
@@ -140,7 +133,6 @@ public interface QueueItemRepository extends JpaRepository<QueueItemModel, Long>
     @Query("""
         SELECT q
         FROM QueueItemModel q
-        JOIN FETCH q.audio
         WHERE q.playlist.id = :playlistId
         ORDER BY q.position DESC
         LIMIT 1
@@ -316,4 +308,20 @@ public interface QueueItemRepository extends JpaRepository<QueueItemModel, Long>
         WHERE q.playlist.id IN :playlistIds
     """)
     List<PlaylistQueueItemDTO> findAllByPlaylistsIds(@Param("playlistIds") List<Long> playlistIds);
+
+    @Query("""
+        SELECT qi.audioId
+        FROM QueueItemModel qi
+        WHERE NOT EXISTS (
+            SELECT 1
+            FROM QueueItemModel existing
+            WHERE existing.audioId = qi.audioId
+            AND existing.playlist.id = :playlistId
+        )
+        ORDER BY FUNCTION('RAND')
+        """)
+    Slice<Long> findRandomIds(
+        @Param("playlistId") Long playlistId,
+        Pageable pageable
+    );
 }

@@ -1,11 +1,11 @@
-package org.kirya343.audio.services.storage;
+package org.kirya343.audio.internal.services.storage;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.util.List;
 import java.util.UUID;
 
-import org.kirya343.audio.dto.AudioChunk;
+import org.kirya343.audio.api.dto.AudioChunk;
 import org.kirya343.storage.S3StorageService;
 import org.springframework.stereotype.Service;
 

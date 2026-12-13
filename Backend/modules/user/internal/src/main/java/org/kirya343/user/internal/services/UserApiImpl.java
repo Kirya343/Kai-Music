@@ -23,16 +23,16 @@ public class UserApiImpl implements UserApi {
     private final UserRepository userRepository;
     private final UserCommandService userCommandService;
 
-    public Optional<User> findById(Long userId) {
-        return userRepository.findById(userId).map(User.class::cast);
+    public Optional<UserModel> findById(Long userId) {
+        return userRepository.findById(userId);
     }
 
-    public Optional<User> findByEmail(String email) {
-        return userRepository.findByEmail(email).map(User.class::cast);
+    public Optional<UserModel> findByEmail(String email) {
+        return userRepository.findByEmail(email);
     }
 
-    public Optional<User> findByApiKey(String apiKey) {
-        return userRepository.findByApiKey(apiKey).map(User.class::cast);
+    public Optional<UserModel> findByApiKey(String apiKey) {
+        return userRepository.findByApiKey(apiKey);
     }
 
     public boolean existsByEmail(String email) {

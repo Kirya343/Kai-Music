@@ -1,4 +1,4 @@
-package org.kirya343.audio.services.util;
+package org.kirya343.audio.internal.services.util;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -10,9 +10,9 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-import org.kirya343.audio.datasource.AudioFile;
-import org.kirya343.audio.dto.AudioChunk;
-import org.kirya343.audio.services.storage.AudioStorageService;
+import org.kirya343.audio.api.dto.AudioChunk;
+import org.kirya343.audio.api.model.AudioFile;
+import org.kirya343.audio.internal.services.storage.AudioStorageService;
 import org.springframework.stereotype.Component;
 
 import lombok.RequiredArgsConstructor;

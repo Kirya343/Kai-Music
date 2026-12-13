@@ -5,8 +5,8 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.kirya343.audio.dto.AudioChunk;
-import org.kirya343.audio.services.util.Fmp4Chunker;
+import org.kirya343.audio.internal.dto.AudioChunk;
+import org.kirya343.audio.internal.services.util.Fmp4Chunker;
 import org.kirya343.playback.internal.domain.dto.StreamContext;
 import org.kirya343.playback.internal.domain.enums.ChunkDeliveryStatus;
 import org.kirya343.playback.internal.presentation.dto.ChunkDelivery;

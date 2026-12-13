@@ -2,7 +2,8 @@ include(
     "application",
     "common",
 
-    "modules:audio",
+    "modules:audio:api",
+    "modules:audio:internal",
     "modules:authorization:api",
     "modules:authorization:internal",
     "modules:playback:api",

@@ -1,17 +1,18 @@
-package org.kirya343.audio.services.util;
+package org.kirya343.audio.internal.services.util;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-import org.kirya343.audio.dto.AudioChunk;
-import org.kirya343.audio.services.storage.AudioStorageService;
+import org.kirya343.audio.api.dto.AudioChunk;
+import org.kirya343.audio.api.util.Fmp4Chunker;
+import org.kirya343.audio.internal.services.storage.AudioStorageService;
 
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-public class Fmp4Chunker {
+public class Fmp4ChunkerImpl implements Fmp4Chunker {
 
     private static final int CHUNK_DURATION_SECONDS = 5;
 
@@ -23,7 +24,7 @@ public class Fmp4Chunker {
 
     private volatile AudioChunk initializationChunk;
 
-    public Fmp4Chunker(
+    public Fmp4ChunkerImpl(
         AudioStorageService audioStorageService,
         String audioDirectory,
         int chunkCount

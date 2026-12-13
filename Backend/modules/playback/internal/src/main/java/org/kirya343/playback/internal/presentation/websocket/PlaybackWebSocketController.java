@@ -1,6 +1,6 @@
 package org.kirya343.playback.internal.presentation.websocket;
 
-import org.kirya343.audio.dto.AudioChunkFeedback;
+import org.kirya343.audio.internal.dto.AudioChunkFeedback;
 import org.kirya343.authorization.api.dto.UserAuthData;
 import org.kirya343.playback.internal.application.service.PlaybackSessionService;
 import org.kirya343.playback.internal.domain.dto.PlaybackTarget;

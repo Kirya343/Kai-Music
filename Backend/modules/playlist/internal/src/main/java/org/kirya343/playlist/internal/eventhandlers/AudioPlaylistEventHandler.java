@@ -4,9 +4,9 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import org.kirya343.audio.event.AudioDeletedEvent;
-import org.kirya343.audio.event.AudioUpdatedEvent;
-import org.kirya343.audio.event.AudioUploadedEvent;
+import org.kirya343.audio.api.event.AudioDeletedEvent;
+import org.kirya343.audio.api.event.AudioUpdatedEvent;
+import org.kirya343.audio.api.event.AudioUploadedEvent;
 import org.kirya343.playback.api.QueueChangedEvent;
 import org.kirya343.playlist.api.enums.PlaylistType;
 import org.kirya343.playlist.internal.datasource.model.PlaylistModel;

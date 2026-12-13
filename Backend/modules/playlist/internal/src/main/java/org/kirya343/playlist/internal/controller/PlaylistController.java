@@ -4,7 +4,8 @@ import java.util.List;
 
 import org.kirya343.authorization.api.dto.UserAuthData;
 import org.kirya343.playlist.api.dto.PlaylistDTO;
-import org.kirya343.playlist.api.datasource.model.Playlist;
+import org.kirya343.playlist.api.model.Playlist;
+import org.kirya343.playlist.internal.datasource.model.PlaylistModel;
 import org.kirya343.playlist.internal.datasource.repository.PlaylistRepository;
 import org.kirya343.playlist.internal.dto.PlaylistCreateDTO;
 import org.kirya343.playlist.internal.dto.queue.QueueItemCreateDTO;
@@ -51,7 +52,7 @@ public class PlaylistController {
     public List<PlaylistDTO> getMyPlaylist(
         @AuthUser UserAuthData authData
     ) {
-        List<Playlist> playlists = playlistRepository.findUserPlaylists(authData.id());
+        List<PlaylistModel> playlists = playlistRepository.findUserPlaylists(authData.id());
 
         return PlaylistDTO.ofList(playlists);
     }

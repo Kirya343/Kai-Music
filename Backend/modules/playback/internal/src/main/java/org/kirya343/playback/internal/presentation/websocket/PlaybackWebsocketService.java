@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-import org.kirya343.audio.dto.AudioChunk;
+import org.kirya343.audio.internal.dto.AudioChunk;
 import org.kirya343.playback.internal.presentation.dto.PlaybackData;
 import org.kirya343.playback.internal.presentation.dto.PlaybackStateDTO;
 import org.kirya343.playlist.internal.datasource.model.Playlist;

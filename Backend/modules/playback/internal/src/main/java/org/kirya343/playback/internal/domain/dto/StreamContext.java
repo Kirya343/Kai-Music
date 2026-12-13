@@ -3,7 +3,7 @@ package org.kirya343.playback.internal.domain.dto;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-import org.kirya343.audio.dto.AudioChunkFeedback;
+import org.kirya343.audio.api.dto.AudioChunkFeedback;
 import org.kirya343.playback.internal.domain.enums.ChunkDeliveryStatus;
 import org.kirya343.playback.internal.presentation.dto.ChunkDelivery;
 

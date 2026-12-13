@@ -4,6 +4,7 @@ import java.time.Instant;
 
 import org.hibernate.annotations.CreationTimestamp;
 import org.kirya343.playlist.api.model.Playlist;
+import org.kirya343.playlist.api.model.SavedPlaylist;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -19,7 +20,7 @@ import lombok.NoArgsConstructor;
 
 @Entity
 @Getter
-@NoArgsConstructor 
+@NoArgsConstructor
 @Table(
     name = "saved_playlist",
     uniqueConstraints = @UniqueConstraint(

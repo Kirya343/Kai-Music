@@ -18,7 +18,7 @@ public interface Playlist {
     String getTitle();
     void setTitle(String title);
 
-    List<QueueItem> getQueue();
+    List<? extends QueueItem> getQueue();
 
     PlaylistType getType();
 
@@ -26,7 +26,7 @@ public interface Playlist {
 
     Instant getCreatedAt();
 
-    Set<SavedPlaylist> getSavedBy();
+    Set<? extends SavedPlaylist> getSavedBy();
 
     boolean isPublic();
     void setPublic(boolean isPublic);

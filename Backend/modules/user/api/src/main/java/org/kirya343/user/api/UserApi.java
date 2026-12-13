@@ -11,11 +11,11 @@ import jakarta.servlet.http.HttpServletRequest;
 
 public interface UserApi {
     
-    Optional<User> findById(Long userId);
+    Optional<? extends User> findById(Long userId);
     
-    Optional<User> findByEmail(String email);
+    Optional<? extends User> findByEmail(String email);
 
-    Optional<User> findByApiKey(String apiKey);
+    Optional<? extends User> findByApiKey(String apiKey);
 
     boolean existsByEmail(String email);
 

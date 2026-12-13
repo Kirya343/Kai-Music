@@ -7,7 +7,6 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import org.kirya343.playlist.internal.datasource.PlaylistSpecification;
-import org.kirya343.playlist.internal.datasource.model.Playlist;
 import org.kirya343.playlist.internal.datasource.model.PlaylistModel;
 import org.kirya343.playlist.internal.datasource.repository.PlaylistRepository;
 import org.kirya343.playlist.internal.datasource.repository.QueueItemRepository;
@@ -38,7 +37,7 @@ public class PlaylistQueryService {
 
         if (playlist.isEmpty()) {
             return playlistRepository.save(
-                new Playlist(
+                new PlaylistModel(
                     "Liked songs", 
                     ownerId, 
                     PlaylistType.LIKED
@@ -77,7 +76,7 @@ public class PlaylistQueryService {
         ));
     }
 
-    public Playlist getOrCreatePlaylist(Long ownerId, PlaylistType type) {
+    public PlaylistModel getOrCreatePlaylist(Long ownerId, PlaylistType type) {
         return getOrCreatePlaylistByType(ownerId, type, type.getTitle());
     }
 }

@@ -46,6 +46,7 @@ public class QueuePlaybackEventHandler {
 
             playbackStreamWorkerManager.get(PlaybackTarget.ofPlaybackState(existing))
                 .broadcast(userWorker -> userWorker.sendPlaylist(existing.getPlaylist()));
+                
         } else {
             log.debug("Playback state of playlist {} not found", event.playlistId());
         }

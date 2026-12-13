@@ -3,7 +3,7 @@ package org.kirya343.playlist.internal.datasource.model;
 import java.time.Instant;
 
 import org.hibernate.annotations.CreationTimestamp;
-import org.kirya343.audio.datasource.AudioFile;
+import org.kirya343.playlist.api.model.Playlist;
 import org.kirya343.playlist.api.model.QueueItem;
 
 import jakarta.persistence.Column;
@@ -36,9 +36,9 @@ import lombok.Setter;
 @NoArgsConstructor
 public class QueueItemModel implements QueueItem {
 
-    public QueueItemModel(Playlist playlist, AudioFile audio, Long position, Long addedBy) {
+    public QueueItemModel(Playlist playlist, Long audioId, Long position, Long addedBy) {
         this.playlist = playlist;
-        this.audio = audio;
+        this.audioId = audioId;
         this.position = position;
         this.addedBy = addedBy;
     }
@@ -50,8 +50,8 @@ public class QueueItemModel implements QueueItem {
     @ManyToOne(optional = false)
     private Playlist playlist;
 
-    @ManyToOne(optional = false)
-    private AudioFile audio;
+    @Column(name = "audio_id", nullable = false)
+    private Long audioId;
 
     @Setter
     @Column(nullable = false)

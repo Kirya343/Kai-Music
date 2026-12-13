@@ -1,4 +1,4 @@
-package org.kirya343.audio.dto;
+package org.kirya343.audio.internal.dto;
 
 public record AudioUpdateDTO(
     String title,

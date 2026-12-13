@@ -1,4 +1,4 @@
-package org.kirya343.audio.services.recognition;
+package org.kirya343.audio.internal.services.recognition;
 
 import com.acrcloud.utils.ACRCloudRecognizer;
 import org.springframework.stereotype.Service;

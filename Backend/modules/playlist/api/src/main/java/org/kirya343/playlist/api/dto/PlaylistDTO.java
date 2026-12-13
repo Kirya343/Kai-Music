@@ -47,11 +47,11 @@ public record PlaylistDTO(
         return PlaylistDTO.ofPlaylist(playlist, null, null);
     }
 
-    public static List<PlaylistDTO> ofListShort(List<Playlist> playlists) {
+    public static List<PlaylistDTO> ofListShort(List<? extends Playlist> playlists) {
         return playlists.stream().map(p -> PlaylistDTO.ofPlaylistShort(p)).toList();
     }
 
-    public static List<PlaylistDTO> ofList(List<Playlist> playlists) {
+    public static List<PlaylistDTO> ofList(List<? extends Playlist> playlists) {
         return playlists.stream().map(p -> PlaylistDTO.ofPlaylist(p)).toList();
     }
 }

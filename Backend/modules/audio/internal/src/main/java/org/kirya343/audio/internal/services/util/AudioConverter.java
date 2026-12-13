@@ -1,4 +1,4 @@
-package org.kirya343.audio.services.util;
+package org.kirya343.audio.internal.services.util;
 
 import ws.schild.jave.Encoder;
 import ws.schild.jave.MultimediaObject;
@@ -17,7 +17,7 @@ import org.jaudiotagger.audio.AudioFileIO;
 import org.jaudiotagger.tag.FieldKey;
 import org.jaudiotagger.tag.Tag;
 import org.jaudiotagger.tag.datatype.Artwork;
-import org.kirya343.audio.dto.AudioMetadataDTO;
+import org.kirya343.audio.internal.dto.AudioMetadataDTO;
 import org.springframework.web.multipart.MultipartFile;
 
 public class AudioConverter {

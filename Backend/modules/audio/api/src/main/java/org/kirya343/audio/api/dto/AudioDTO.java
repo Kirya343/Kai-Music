@@ -1,9 +1,9 @@
-package org.kirya343.audio.dto;
+package org.kirya343.audio.api.dto;
 
 import java.util.Collection;
 import java.util.List;
 
-import org.kirya343.audio.datasource.AudioFile;
+import org.kirya343.audio.api.model.AudioFile;
 
 public record AudioDTO(
     Long id,
@@ -31,7 +31,7 @@ public record AudioDTO(
         );
     }
 
-    public static List<AudioDTO> ofList(Collection<AudioFile> audios) {
+    public static List<AudioDTO> ofList(Collection<? extends AudioFile> audios) {
         return audios.stream().map(a -> AudioDTO.ofAudioFile(a)).toList();
     }
 }

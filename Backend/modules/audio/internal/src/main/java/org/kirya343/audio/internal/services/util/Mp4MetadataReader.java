@@ -1,9 +1,9 @@
-package org.kirya343.audio.services.util;
+package org.kirya343.audio.internal.services.util;
 
 import java.io.IOException;
 import java.util.Arrays;
 
-import org.kirya343.audio.services.util.Mp4BoxReader.Mp4Box;
+import org.kirya343.audio.internal.services.util.Mp4BoxReader.Mp4Box;
 
 import lombok.extern.slf4j.Slf4j;
 

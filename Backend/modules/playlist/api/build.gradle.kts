@@ -1,7 +1,8 @@
 group = "${rootProject.group}.modules.playlist"
 
 dependencies {
-    implementation(project(":modules:user:api"))
+    api(project(":modules:user:api"))
+    api(project(":modules:audio:api"))
 
     compileOnly("org.springframework.data:spring-data-commons")
 

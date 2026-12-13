@@ -1,16 +1,16 @@
-package org.kirya343.audio.services;
+package org.kirya343.audio.internal.services;
 
 import java.io.IOException;
 
-import org.kirya343.audio.datasource.AudioFile;
-import org.kirya343.audio.datasource.AudioFileRepository;
-import org.kirya343.audio.dto.AudioUpdateDTO;
-import org.kirya343.audio.event.AudioDeletedEvent;
-import org.kirya343.audio.event.AudioUpdatedEvent;
-import org.kirya343.audio.services.recognition.AcrCloudRecognitionService;
-import org.kirya343.audio.services.recognition.AcrCloudResponse;
-import org.kirya343.audio.services.storage.AudioStorageService;
-import org.kirya343.audio.services.util.M4aBuilder;
+import org.kirya343.audio.api.event.AudioDeletedEvent;
+import org.kirya343.audio.api.event.AudioUpdatedEvent;
+import org.kirya343.audio.internal.datasource.AudioFileModel;
+import org.kirya343.audio.internal.datasource.AudioFileRepository;
+import org.kirya343.audio.internal.dto.AudioUpdateDTO;
+import org.kirya343.audio.internal.services.recognition.AcrCloudRecognitionService;
+import org.kirya343.audio.internal.services.recognition.AcrCloudResponse;
+import org.kirya343.audio.internal.services.storage.AudioStorageService;
+import org.kirya343.audio.internal.services.util.M4aBuilder;
 import org.kirya343.authorization.api.dto.UserAuthData;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
@@ -41,7 +41,7 @@ public class AudioCommandService {
 
         log.debug("Starting audio recognition: audioId={}", audioId);
 
-        AudioFile audioFile = audioFileRepository
+        AudioFileModel audioFile = audioFileRepository
                 .findById(audioId)
                 .orElseThrow(() -> new IllegalArgumentException(
                         "Audio file not found: " + audioId
@@ -104,7 +104,7 @@ public class AudioCommandService {
         UserAuthData authData
     ) {
         
-        AudioFile audio = audioFileRepository.findById(audioId).orElseThrow(
+        AudioFileModel audio = audioFileRepository.findById(audioId).orElseThrow(
             () -> new EntityNotFoundException("Трека не существует"));
 
         if (dto.album() != null && dto.album().length() > 0) audio.setAlbum(dto.album());
@@ -119,7 +119,7 @@ public class AudioCommandService {
 
     @Transactional 
     public void deleteAudio(Long audioId) {
-        AudioFile audio = audioFileRepository.findById(audioId).orElseThrow(
+        AudioFileModel audio = audioFileRepository.findById(audioId).orElseThrow(
             () -> new EntityNotFoundException("Трека не существует"));
 
         try {

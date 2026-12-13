@@ -1,10 +1,10 @@
-package org.kirya343.audio.controller;
+package org.kirya343.audio.internal.controller;
 
 import org.kirya343.security.api.annotations.controllers.Authenticated;
 import org.kirya343.security.api.annotations.parameters.AuthUser;
-import org.kirya343.audio.dto.AudioUpdateDTO;
-import org.kirya343.audio.services.AudioCommandService;
-import org.kirya343.audio.services.storage.AudioFileManager;
+import org.kirya343.audio.internal.dto.AudioUpdateDTO;
+import org.kirya343.audio.internal.services.AudioCommandService;
+import org.kirya343.audio.internal.services.storage.AudioFileManager;
 import org.kirya343.authorization.api.AuthorizationApi;
 import org.kirya343.authorization.api.dto.UserAuthData;
 import org.springframework.http.HttpStatus;

@@ -1,9 +1,9 @@
 package org.kirya343.playback.internal.infrastructure.streaming.playback.management;
 
-import org.kirya343.audio.datasource.AudioFile;
-import org.kirya343.audio.services.AudioQueryService;
-import org.kirya343.audio.services.storage.AudioStorageService;
-import org.kirya343.audio.services.util.Fmp4Chunker;
+import org.kirya343.audio.internal.datasource.AudioFile;
+import org.kirya343.audio.internal.services.AudioQueryService;
+import org.kirya343.audio.internal.services.storage.AudioStorageService;
+import org.kirya343.audio.internal.services.util.Fmp4Chunker;
 import org.kirya343.playback.internal.application.service.QueueService;
 import org.kirya343.playback.internal.domain.dto.PlaybackContext;
 import org.kirya343.playback.internal.domain.dto.PlaybackTarget;

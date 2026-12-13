@@ -3,9 +3,9 @@ package org.kirya343.playback.internal.infrastructure.streaming.playback.worker;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-import org.kirya343.audio.datasource.AudioFile;
-import org.kirya343.audio.services.AudioQueryService;
-import org.kirya343.audio.services.storage.AudioStorageService;
+import org.kirya343.audio.internal.datasource.AudioFile;
+import org.kirya343.audio.internal.services.AudioQueryService;
+import org.kirya343.audio.internal.services.storage.AudioStorageService;
 import org.kirya343.authorization.api.dto.UserAuthData;
 import org.kirya343.playback.internal.application.command.ChangeTrack;
 import org.kirya343.playback.internal.application.event.UpdatePlaybackEvent;

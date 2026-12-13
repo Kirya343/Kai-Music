@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.locks.ReentrantLock;
 
-import org.kirya343.audio.dto.AudioChunkFeedback;
+import org.kirya343.audio.internal.dto.AudioChunkFeedback;
 import org.kirya343.playback.internal.domain.dto.PlaybackContext;
 import org.kirya343.playback.internal.domain.dto.PlaybackTarget;
 import org.kirya343.playback.internal.domain.dto.StreamContext;

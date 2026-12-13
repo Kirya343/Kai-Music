@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Optional;
 
 import org.kirya343.playlist.api.enums.PlaylistType;
-import org.kirya343.playlist.api.model.Playlist;
 import org.kirya343.playlist.internal.datasource.model.PlaylistModel;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -26,8 +25,8 @@ public interface PlaylistRepository extends
     Optional<PlaylistModel> findByPlaybackStateId(@Param("stateId") Long stateId);
 
     @Query("SELECT p FROM PlaylistModel p WHERE p.id = :playlistId")
-    @EntityGraph(attributePaths = { "queue", "queue.audio" })
-    Optional<PlaylistModel> findByIdWithAudio(
+    @EntityGraph(attributePaths = { "queue" })
+    Optional<PlaylistModel> findById(
         @Param("playlistId") Long playlistId
     );
 
@@ -42,7 +41,7 @@ public interface PlaylistRepository extends
 
     @Query("""
         SELECT p
-        FROM Playlist p
+        FROM PlaylistModel p
         WHERE p.ownerId = :userId 
         AND p.type = :type
         """)
@@ -60,7 +59,7 @@ public interface PlaylistRepository extends
                 SELECT sp
                 FROM SavedPlaylistModel sp
                 WHERE sp.playlist = p
-                AND sp.user.id = :userId
+                AND sp.userId = :userId
             )
         )
         AND NOT EXISTS (
@@ -69,7 +68,7 @@ public interface PlaylistRepository extends
             WHERE ps.playlist = p
         )
     """)
-    @EntityGraph(attributePaths = { "queue", "queue.audio" })
+    @EntityGraph(attributePaths = { "queue" })
     List<PlaylistModel> findUserPlaylists(@Param("userId") Long userId);
 
     @Modifying

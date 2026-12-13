@@ -16,7 +16,7 @@ public record PublicUserDTO(
         return new PublicUserDTO(user.getSub(), user.getName(), user.getAvatarUrl());
     }
 
-    public static List<PublicUserDTO> ofList(Collection<User> users) {
+    public static List<PublicUserDTO> ofList(Collection<? extends User> users) {
         return users.stream().map(PublicUserDTO::ofModel).toList();
     }
 }

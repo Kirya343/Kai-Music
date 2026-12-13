@@ -1,10 +1,10 @@
-package org.kirya343.audio.datasource;
+package org.kirya343.audio.internal.datasource;
 
 import org.springframework.data.jpa.domain.Specification;
 
 public class AudioFileSpecification {
 
-    public static Specification<AudioFile> search(String query) {
+    public static Specification<AudioFileModel> search(String query) {
         return (root, criteriaQuery, cb) -> {
             if (query == null || query.isBlank()) {
                 return cb.conjunction();

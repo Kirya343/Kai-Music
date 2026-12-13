@@ -7,11 +7,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import org.kirya343.audio.datasource.AudioFileRepository;
 import org.kirya343.authorization.api.dto.UserAuthData;
 import org.kirya343.playback.api.QueueChangedEvent;
 import org.kirya343.playlist.api.enums.PlaylistType;
-import org.kirya343.playlist.internal.datasource.model.Playlist;
+import org.kirya343.playlist.api.model.Playlist;
 import org.kirya343.playlist.internal.datasource.repository.PlaylistRepository;
 import org.kirya343.playlist.internal.datasource.repository.QueueItemRepository;
 import org.kirya343.playlist.internal.dto.queue.QueueItemCreateDTO;
@@ -35,7 +34,6 @@ public class PlaylistQueueService {
     private final QueueItemRepository queueItemRepository;
     private final ApplicationEventPublisher eventPublisher;
     private final PlaylistRepository playlistRepository;
-    private final AudioFileRepository audioFileRepository;
     private final ObjectMapper objectMapper;
     private final PlaylistQueryService playlistQueryService;
     
@@ -80,7 +78,7 @@ public class PlaylistQueueService {
         Pageable pageable = PageRequest.of(0, amount);
 
         try {
-            Slice<Long> audioIds = audioFileRepository.findRandomIds(playlistId, pageable);
+            Slice<Long> audioIds = queueItemRepository.findRandomIds(playlistId, pageable);
 
             log.debug("selected {} tracks from user {}", audioIds, authData.name());
 

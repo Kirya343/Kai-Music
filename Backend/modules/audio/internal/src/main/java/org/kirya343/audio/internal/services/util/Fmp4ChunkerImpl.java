@@ -6,7 +6,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 import org.kirya343.audio.api.dto.AudioChunk;
-import org.kirya343.audio.api.util.Fmp4Chunker;
+import org.kirya343.audio.api.service.Fmp4Chunker;
 import org.kirya343.audio.internal.services.storage.AudioStorageService;
 
 import lombok.extern.slf4j.Slf4j;

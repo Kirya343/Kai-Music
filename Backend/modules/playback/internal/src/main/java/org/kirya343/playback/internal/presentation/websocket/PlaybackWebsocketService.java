@@ -5,11 +5,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-import org.kirya343.audio.internal.dto.AudioChunk;
+import org.kirya343.audio.api.dto.AudioChunk;
 import org.kirya343.playback.internal.presentation.dto.PlaybackData;
 import org.kirya343.playback.internal.presentation.dto.PlaybackStateDTO;
-import org.kirya343.playlist.internal.datasource.model.Playlist;
-import org.kirya343.playlist.internal.dto.PlaylistDTO;
+import org.kirya343.playlist.api.dto.PlaylistDTO;
 import org.kirya343.room.datasource.ListeningRoom;
 import org.kirya343.room.datasource.ListeningRoomRepository;
 import org.kirya343.room.dto.RoomDTO;
@@ -89,14 +88,14 @@ public class PlaybackWebsocketService {
         );
     }
 
-    public void sendPlaybackPlaylist(String userSub, Playlist playlist) {
+    public void sendPlaybackPlaylist(String userSub, PlaylistDTO playlistDTO) {
 
-        if (playlist == null) return;
+        if (playlistDTO == null) return;
 
         messagingTemplate.convertAndSendToUser(
             userSub,
             "/queue/playback.playlist",
-            PlaylistDTO.ofPlaylist(playlist)
+            playlistDTO
         );
     }
 

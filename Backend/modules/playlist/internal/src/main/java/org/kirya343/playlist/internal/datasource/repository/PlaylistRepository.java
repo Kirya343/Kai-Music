@@ -17,17 +17,16 @@ public interface PlaylistRepository extends
         JpaRepository<PlaylistModel, Long>,
         JpaSpecificationExecutor<PlaylistModel> {
 
-    @Query("""
-        SELECT ps.playlist
-        FROM PlaybackState ps
-        WHERE ps.id = :stateId
-    """)
-    Optional<PlaylistModel> findByPlaybackStateId(@Param("stateId") Long stateId);
-
     @Query("SELECT p FROM PlaylistModel p WHERE p.id = :playlistId")
     @EntityGraph(attributePaths = { "queue" })
     Optional<PlaylistModel> findById(
         @Param("playlistId") Long playlistId
+    );
+
+    @Query("SELECT p FROM PlaylistModel p WHERE p.id IN :playlistIds")
+    @EntityGraph(attributePaths = { "queue" })
+    List<PlaylistModel> findAllByIdWithId(
+        @Param("playlistIds") List<Long> playlistIds
     );
 
     @Modifying(flushAutomatically = true, clearAutomatically = true)
@@ -51,7 +50,7 @@ public interface PlaylistRepository extends
     );
 
     @Query("""
-        SELECT p
+        SELECT p.id
         FROM PlaylistModel p
         WHERE (
             p.ownerId = :userId
@@ -62,14 +61,13 @@ public interface PlaylistRepository extends
                 AND sp.userId = :userId
             )
         )
-        AND NOT EXISTS (
-            SELECT ps
-            FROM PlaybackState ps
-            WHERE ps.playlist = p
-        )
+        AND p.type IN :types
     """)
     @EntityGraph(attributePaths = { "queue" })
-    List<PlaylistModel> findUserPlaylists(@Param("userId") Long userId);
+    List<Long> findUserPlaylistsByTypes(
+        @Param("userId") Long userId, 
+        @Param("types") List<PlaylistType> types
+    );
 
     @Modifying
     @Transactional 

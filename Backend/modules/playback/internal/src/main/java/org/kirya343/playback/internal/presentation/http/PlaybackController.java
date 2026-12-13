@@ -12,7 +12,7 @@ import org.kirya343.playback.internal.presentation.dto.PlaybackStateDTO;
 import org.kirya343.playback.internal.presentation.dto.RoomPlaybackDTO;
 import org.kirya343.room.datasource.ListeningRoomRepository;
 import org.kirya343.room.dto.RoomDTO;
-import org.kirya343.audio.internal.dto.AudioDTO;
+import org.kirya343.audio.api.dto.AudioDTO;
 import org.kirya343.authorization.api.dto.UserAuthData;
 import org.kirya343.playback.api.enums.PlaybackTargetType;
 import org.kirya343.playback.internal.application.command.ChangeTrack;

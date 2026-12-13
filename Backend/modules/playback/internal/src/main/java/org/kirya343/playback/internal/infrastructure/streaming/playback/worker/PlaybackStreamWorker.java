@@ -3,13 +3,12 @@ package org.kirya343.playback.internal.infrastructure.streaming.playback.worker;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-import org.kirya343.audio.internal.datasource.AudioFile;
-import org.kirya343.audio.internal.services.AudioQueryService;
-import org.kirya343.audio.internal.services.storage.AudioStorageService;
+import org.kirya343.audio.api.AudioApi;
+import org.kirya343.audio.api.model.AudioFile;
 import org.kirya343.authorization.api.dto.UserAuthData;
 import org.kirya343.playback.internal.application.command.ChangeTrack;
 import org.kirya343.playback.internal.application.event.UpdatePlaybackEvent;
-import org.kirya343.playback.internal.application.service.QueueService;
+import org.kirya343.playback.internal.application.service.PlaybackQueueService;
 import org.kirya343.playback.internal.domain.dto.PlaybackContext;
 import org.kirya343.playback.internal.domain.dto.PlaybackTarget;
 import org.kirya343.playback.internal.infrastructure.streaming.playback.management.PlaybackSubscriberManager;
@@ -17,7 +16,6 @@ import org.kirya343.playback.internal.infrastructure.streaming.playback.manageme
 import org.kirya343.playback.internal.infrastructure.streaming.playback.management.PlaybackTrackManager;
 import org.kirya343.playback.internal.infrastructure.streaming.user.worker.UserStreamWorker;
 import org.kirya343.playback.internal.presentation.dto.PlaybackStateDTO;
-import org.kirya343.playlist.internal.datasource.model.QueueItem;
 import org.kirya343.presence.playback.PlaybackPresence;
 import org.kirya343.user.api.dto.PublicUserDTO;
 import org.springframework.context.ApplicationEventPublisher;
@@ -49,7 +47,7 @@ public class PlaybackStreamWorker extends DiagnosticLoggable {
         ));
     }
 
-    public void changeTrack(QueueItem entry, String initiator) {
+    public void changeTrack(org.kirya343.playlist.api.model.QueueItem entry, String initiator) {
         execute(() -> updatePlayback(
             () -> trackManager.changeTrack(entry, initiator)
         ));
@@ -134,9 +132,8 @@ public class PlaybackStreamWorker extends DiagnosticLoggable {
         PlaybackTarget target,
         ApplicationEventPublisher eventPublisher,
         PlaybackStateDTO currentState,
-        QueueService queueService,
-        AudioStorageService audioStorageService,
-        AudioQueryService audioQueryService, 
+        PlaybackQueueService queueService,
+        AudioApi audioApi,
         Runnable onEmpty
     ) {
 
@@ -146,9 +143,8 @@ public class PlaybackStreamWorker extends DiagnosticLoggable {
 
         this.trackManager = new PlaybackTrackManager(
             target, 
-            queueService, 
-            audioStorageService, 
-            audioQueryService
+            queueService,
+            audioApi
         );
 
         this.subscriberManager = new PlaybackSubscriberManager(

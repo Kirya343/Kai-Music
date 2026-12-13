@@ -1,7 +1,5 @@
 package org.kirya343.playback.internal.application.service;
 
-import java.util.List;
-
 import org.kirya343.authorization.api.dto.UserAuthData;
 import org.kirya343.playback.api.enums.PlaybackTargetType;
 import org.kirya343.playback.internal.domain.dto.PlaybackTarget;
@@ -11,11 +9,8 @@ import org.kirya343.playback.internal.infrastructure.persistence.entity.UserPlay
 import org.kirya343.playback.internal.infrastructure.persistence.repository.PlaybackStateRepository;
 import org.kirya343.playback.internal.infrastructure.persistence.repository.UserPlaybackRepository;
 import org.kirya343.playback.internal.infrastructure.streaming.playback.worker.PlaybackStreamWorkerManager;
-import org.kirya343.playlist.internal.datasource.model.QueueItem;
-import org.kirya343.playlist.internal.datasource.repository.PlaylistRepository;
-import org.kirya343.playlist.internal.datasource.repository.QueueItemRepository;
-import org.kirya343.playlist.internal.dto.queue.QueueItemCreateDTO;
-import org.kirya343.playlist.internal.service.PlaylistQueueService;
+import org.kirya343.playlist.api.PlaylistApi;
+import org.kirya343.playlist.api.model.QueueItem;
 import org.kirya343.room.datasource.ListeningRoom;
 import org.kirya343.room.services.RoomCommandService;
 import org.springframework.stereotype.Service;
@@ -33,10 +28,9 @@ public class PlaybackService {
     private final PlaybackStreamWorkerManager playbackStreamWorkerManager;
     private final PlaybackSessionService playbackSessionService;
     private final RoomCommandService roomCommandService;
-    private final QueueItemRepository queueItemRepository;
-    private final PlaylistRepository playlistRepository;
     private final UserPlaybackRepository userPlaybackRepository;
-    private final PlaylistQueueService playlistQueueService;
+    private final PlaybackQueryService playbackQueryService;
+    private final PlaylistApi playlistApi;
     
     public void updatePlaybackMode(PlaybackMode mode, UserAuthData authData) {
         UserPlayback userPlayback = userPlaybackRepository.findById(authData.id()).orElseThrow();
@@ -59,29 +53,15 @@ public class PlaybackService {
 
         PlaybackTarget target = new PlaybackTarget(targetType, targetId);
 
-        PlaybackState playbackState = playbackStateRepository
-            .findByTargetIdAndTargetType(targetId, targetType)
-            .orElseGet(() -> playbackStateRepository.save(
-                new PlaybackState(target, null)
-            ));
+        PlaybackState playbackState = playbackQueryService.findOrCreatePlaybackState(target);
 
         playbackSessionService.subscribe(authData, target);
 
-        Long queuePlaylistId = playbackState.getPlaylist().getId();
+        Long queuePlaylistId = playbackState.getPlaylistId();
 
-        playlistRepository.deleteAllByPlaylistId(queuePlaylistId);
+        playlistApi.clearPlaylistQueueAndPutAudio(queuePlaylistId, audioId, authData, playlistId);
 
-        playlistQueueService.addToQueue(queuePlaylistId, authData.id(), List.of(new QueueItemCreateDTO(audioId, null)));
-
-        if (playlistId == null) {
-            playlistQueueService.addRundomTracks(30, queuePlaylistId, authData);
-        } else {
-
-            // TODO добавить установку sourcePlaylistId для того чтобы привязать очередь к плейлисту
-            playlistQueueService.importPlaylist(queuePlaylistId, playlistId, authData);
-        }
-
-        QueueItem qi = queueItemRepository.findByPlaylistIdAndAudioId(queuePlaylistId, audioId).orElse(null);
+        QueueItem qi = playlistApi.findByPlaylistIdAndAudioId(queuePlaylistId, audioId);
 
         playbackStreamWorkerManager.get(target).changeTrack(qi, authData.name());
     }

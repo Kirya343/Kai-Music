@@ -7,12 +7,13 @@ import java.util.NoSuchElementException;
 
 import org.kirya343.authorization.api.dto.UserAuthData;
 import org.kirya343.playback.internal.domain.dto.PlaybackTarget;
-import org.kirya343.playback.internal.infrastructure.persistence.repository.PlaybackStateRepository;
 import org.kirya343.playback.internal.infrastructure.persistence.repository.UserPlaybackRepository;
 import org.kirya343.playback.internal.infrastructure.streaming.playback.worker.PlaybackStreamWorker;
 import org.kirya343.playback.internal.infrastructure.streaming.playback.worker.PlaybackStreamWorkerManager;
 import org.kirya343.playback.internal.infrastructure.streaming.user.worker.UserStreamWorker;
 import org.kirya343.playback.internal.infrastructure.streaming.user.worker.UserStreamWorkerManager;
+import org.kirya343.playlist.api.PlaylistApi;
+import org.kirya343.playlist.api.dto.PlaylistDTO;
 import org.kirya343.user.api.UserApi;
 import org.kirya343.user.api.dto.PublicUserDTO;
 import org.kirya343.user.api.model.User;
@@ -30,7 +31,8 @@ public class PlaybackSessionService {
     private final PlaybackStreamWorkerManager playbackStreamWorkerManager;
     private final UserPlaybackRepository userPlaybackRepository;
     private final UserApi userApi;
-    private final PlaybackStateRepository playbackStateRepository;
+    private final PlaybackQueryService playbackQueryService;
+    private final PlaylistApi playlistApi;
 
     public void subscribe(UserAuthData authData, PlaybackTarget uncheckedTarget) {
 
@@ -49,16 +51,17 @@ public class PlaybackSessionService {
 
         // broadcasting
 
-        PlaybackState state = playbackStateRepository
-            .findWithPlaylistByTargetIdAndTargetType(target.id(), target.type())
-            .orElseGet(() -> playbackStateRepository.save(new PlaybackState(target, null)));
+        PlaybackState state = playbackQueryService.findOrCreatePlaybackState(target);
+
+        PlaylistDTO playlist = playlistApi.getFullPlaylistDTO(state.getPlaylistId());
         
         log.debug(
             "Отправляем плейлист пользователю {}: {} треков", 
-            state.getPlaylist().getId(), 
-            state.getPlaylist().getQueue().size());
+            state.getPlaylistId(), 
+            playlist.queue().size());
 
-        userWorker.sendPlaylist(state.getPlaylist());
+        userWorker.sendPlaylist(playlist);
+
         userWorker.sendPlaybackMode(state.getPlaybackMode());
     }
 

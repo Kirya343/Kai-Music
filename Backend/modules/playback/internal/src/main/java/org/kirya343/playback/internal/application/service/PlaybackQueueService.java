@@ -3,10 +3,9 @@ package org.kirya343.playback.internal.application.service;
 import org.kirya343.playback.internal.infrastructure.persistence.entity.PlaybackState;
 import org.kirya343.playback.internal.domain.dto.PlaybackTarget;
 import org.kirya343.playback.internal.infrastructure.persistence.repository.PlaybackStateRepository;
-import org.kirya343.playlist.internal.datasource.model.Playlist;
-import org.kirya343.playlist.internal.datasource.model.QueueItem;
-import org.kirya343.playlist.internal.datasource.repository.PlaylistRepository;
-import org.kirya343.playlist.internal.datasource.repository.QueueItemRepository;
+import org.kirya343.playlist.api.PlaylistApi;
+import org.kirya343.playlist.api.model.Playlist;
+import org.kirya343.playlist.api.model.QueueItem;
 import org.springframework.stereotype.Service;
 
 import jakarta.persistence.EntityNotFoundException;
@@ -16,11 +15,10 @@ import lombok.extern.slf4j.Slf4j;
 @Service
 @RequiredArgsConstructor
 @Slf4j 
-public class QueueService {
+public class PlaybackQueueService {
 
-    private final QueueItemRepository queueItemRepository;
     private final PlaybackStateRepository playbackStateRepository;
-    private final PlaylistRepository playlistRepository;
+    private final PlaylistApi playlistApi;
 
     public QueueItem nextTrack(PlaybackTarget target) {
 
@@ -29,7 +27,7 @@ public class QueueService {
             .orElseThrow();
 
         QueueItem queueItem = null;
-        Playlist playlist = playlistRepository.findByPlaybackStateId(playbackState.getId()).orElseThrow(
+        Playlist playlist = playlistApi.findPlaylistById(playbackState.getId()).orElseThrow(
             () -> new EntityNotFoundException("Playlist by playbackState (%s) not found".formatted(playbackState.getId())));
 
         if (playbackState.getEntryId() != null) {
@@ -41,17 +39,16 @@ public class QueueService {
             queueItem = switch (playbackState.getPlaybackMode()) {
 
                 case NORMAL ->
-                    queueItemRepository
-                        .findNextTrack(playlist.getId(), prevEntryId)
+                    playlistApi.findNextTrack(playlist.getId(), prevEntryId)
                         .orElse(null);
 
                 case REPEAT_ALL -> {
-                    QueueItem next = queueItemRepository
+                    QueueItem next = playlistApi
                         .findNextTrack(playlist.getId(), prevEntryId)
                         .orElse(null);
 
                     if (next == null) {
-                        next = queueItemRepository
+                        next = playlistApi
                             .findFirstInPlaylist(playlist.getId())
                             .orElse(null);
                     }
@@ -60,12 +57,12 @@ public class QueueService {
                 }
 
                 case REPEAT_ONE ->
-                    queueItemRepository
+                    playlistApi
                         .findByPlaylistIdAndId(playlist.getId(), prevEntryId)
                         .orElse(null);
 
                 case SHUFFLE ->
-                    queueItemRepository
+                    playlistApi
                         .findRandomTrack(playlist.getId())
                         .orElse(null);
                 
@@ -73,7 +70,7 @@ public class QueueService {
 
             log.debug("Режим проигрывания: {}", playbackState.getPlaybackMode());
         } else {
-            queueItem = queueItemRepository
+            queueItem = playlistApi
                 .findFirstInPlaylist(playlist.getId())
                 .orElse(null);
         }
@@ -94,16 +91,16 @@ public class QueueService {
             .orElseThrow();
 
         QueueItem queueItem = null;
-        Playlist playlist = playlistRepository.findByPlaybackStateId(playbackState.getId()).orElseThrow(
+        Playlist playlist = playlistApi.findPlaylistById(playbackState.getPlaylistId()).orElseThrow(
             () -> new EntityNotFoundException("Playlist by playbackState (%s) not found".formatted(playbackState.getId())));
 
         if (playbackState.getEntryId() != null) {
 
-            queueItem = queueItemRepository.findPrevTrack(playlist.getId(), playbackState.getEntryId()).orElse(null);
+            queueItem = playlistApi.findPrevTrack(playlist.getId(), playbackState.getEntryId()).orElse(null);
         }
 
         if (queueItem == null) {
-            queueItem = queueItemRepository.findLastInPlaylist(playlist.getId()).orElse(null);
+            queueItem = playlistApi.findLastInPlaylist(playlist.getId()).orElse(null);
         }
 
         if (queueItem == null) {

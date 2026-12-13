@@ -12,38 +12,13 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.transaction.annotation.Transactional;
 
 public interface PlaybackStateRepository extends JpaRepository<PlaybackState, Long> {
+    
     Optional<PlaybackState> findByTargetIdAndTargetType(
         Long targetId,
         PlaybackTargetType targetType
     );
 
-    @Query("""
-        SELECT DISTINCT ps
-        FROM PlaybackState ps
-        LEFT JOIN FETCH ps.playlist p
-        LEFT JOIN FETCH p.queue q
-        LEFT JOIN FETCH q.audio
-        LEFT JOIN FETCH p.savedBy
-        WHERE ps.targetId = :targetId
-        AND ps.targetType = :targetType
-        """)
-    Optional<PlaybackState> findWithPlaylistByTargetIdAndTargetType(
-        @Param("targetId") Long targetId,
-        @Param("targetType") PlaybackTargetType targetType
-    );
-
-    @Query("""
-        SELECT DISTINCT ps
-        FROM PlaybackState ps
-        LEFT JOIN FETCH ps.playlist p
-        LEFT JOIN FETCH p.queue q
-        LEFT JOIN FETCH q.audio
-        LEFT JOIN FETCH p.savedBy
-        WHERE p.id = :playlistId
-        """)
-    Optional<PlaybackState> findByPlaylistId(
-        @Param("playlistId") Long playlistId
-    );
+    Optional<PlaybackState> findByPlaylistId(Long playlistId);
 
     @Transactional 
     @Modifying 

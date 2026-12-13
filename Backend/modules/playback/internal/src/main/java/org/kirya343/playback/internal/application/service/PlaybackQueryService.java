@@ -1,4 +1,4 @@
-package org.kirya343.playback.internal.infrastructure.persistence;
+package org.kirya343.playback.internal.application.service;
 
 import org.kirya343.playback.internal.domain.dto.PlaybackTarget;
 import org.kirya343.playback.internal.infrastructure.persistence.entity.PlaybackState;
@@ -12,10 +12,19 @@ import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
-public class PlaybackDataService {
+public class PlaybackQueryService {
 
     private final PlaylistApi playlistApi;
     private final PlaybackStateRepository playbackStateRepository;
+
+    public PlaybackState findOrCreatePlaybackState(PlaybackTarget target) {
+        
+        PlaybackState state = playbackStateRepository
+            .findByTargetIdAndTargetType(target.id(), target.type())
+            .orElseGet(() -> createPlaybackState(target, null));
+
+        return playbackStateRepository.save(state);
+    }
     
     public PlaybackState createPlaybackState(PlaybackTarget target, PlaybackStateDTO state) {
         

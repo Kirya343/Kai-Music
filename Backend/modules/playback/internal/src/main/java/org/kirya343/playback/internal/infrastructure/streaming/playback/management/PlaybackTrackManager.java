@@ -1,14 +1,13 @@
 package org.kirya343.playback.internal.infrastructure.streaming.playback.management;
 
-import org.kirya343.audio.internal.datasource.AudioFile;
-import org.kirya343.audio.internal.services.AudioQueryService;
-import org.kirya343.audio.internal.services.storage.AudioStorageService;
-import org.kirya343.audio.internal.services.util.Fmp4Chunker;
-import org.kirya343.playback.internal.application.service.QueueService;
+import org.kirya343.audio.api.AudioApi;
+import org.kirya343.audio.api.model.AudioFile;
+import org.kirya343.audio.api.service.Fmp4Chunker;
+import org.kirya343.playback.internal.application.service.PlaybackQueueService;
 import org.kirya343.playback.internal.domain.dto.PlaybackContext;
 import org.kirya343.playback.internal.domain.dto.PlaybackTarget;
 import org.kirya343.playback.internal.presentation.dto.PlaybackStateDTO;
-import org.kirya343.playlist.internal.datasource.model.QueueItem;
+import org.kirya343.playlist.api.model.QueueItem;
 
 import jakarta.persistence.EntityNotFoundException;
 import lombok.Getter;
@@ -21,9 +20,8 @@ public class PlaybackTrackManager {
 
     private final PlaybackTarget target;
 
-    private final QueueService queueService;
-    private final AudioStorageService audioStorageService;
-    private final AudioQueryService audioQueryService;
+    private final PlaybackQueueService queueService;
+    private final AudioApi audioApi;
 
     @Getter 
     private volatile PlaybackContext currentPlayback;
@@ -42,7 +40,8 @@ public class PlaybackTrackManager {
                 state.entryId()
             );
 
-            AudioFile audio = audioQueryService.getAudioByQueueItem(state.entryId());
+            AudioFile audio = audioApi.getAudioByQueueItem(state.entryId());
+
             currentPlayback = createPlaybackContext(audio);
         } 
 
@@ -84,7 +83,9 @@ public class PlaybackTrackManager {
     public PlaybackContext changeTrack(QueueItem entry, String initiator) {
         log.debug("Changing track, new entry: {}", entry.getId());
 
-        currentPlayback = createPlaybackContext(entry.getAudio());
+        AudioFile audio = audioApi.getAudioByQueueItem(entry.getId());
+
+        currentPlayback = createPlaybackContext(audio);
 
         PlaybackStateDTO newState = new PlaybackStateDTO(
             initiator,
@@ -111,10 +112,6 @@ public class PlaybackTrackManager {
             throw new IllegalStateException("Audiofile for chunker not found");
         }
 
-        return new Fmp4Chunker(
-            audioStorageService,
-            audioFile.getPath(),
-            audioFile.getChunks()
-        ); 
+        return audioApi.createChunker(audioFile);
     }
 }

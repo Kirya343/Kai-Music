@@ -7,6 +7,8 @@ import org.kirya343.playback.internal.domain.dto.PlaybackTarget;
 import org.kirya343.playback.internal.infrastructure.persistence.entity.PlaybackState;
 import org.kirya343.playback.internal.infrastructure.persistence.repository.PlaybackStateRepository;
 import org.kirya343.playback.internal.infrastructure.streaming.playback.worker.PlaybackStreamWorkerManager;
+import org.kirya343.playlist.api.PlaylistApi;
+import org.kirya343.playlist.api.dto.PlaylistDTO;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,6 +25,7 @@ public class QueuePlaybackEventHandler {
 
     private final PlaybackStateRepository playbackStateRepository;
     private final PlaybackStreamWorkerManager playbackStreamWorkerManager;
+    private final PlaylistApi playlistApi;
     
     @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
     @Transactional (propagation = Propagation.REQUIRES_NEW)
@@ -38,14 +41,16 @@ public class QueuePlaybackEventHandler {
 
             PlaybackTarget target = PlaybackTarget.ofPlaybackState(existing);
 
+            PlaylistDTO playlist = playlistApi.getFullPlaylistDTO(event.playlistId());
+
             log.debug(
                 "Broadcating {} playlist {}: {} audios", 
                 target, 
                 event.playlistId(), 
-                existing.getPlaylist().getQueue().size());
+                playlist.queue().size());
 
-            playbackStreamWorkerManager.get(PlaybackTarget.ofPlaybackState(existing))
-                .broadcast(userWorker -> userWorker.sendPlaylist(existing.getPlaylist()));
+            playbackStreamWorkerManager.get(target)
+                .broadcast(userWorker -> userWorker.sendPlaylist(playlist));
                 
         } else {
             log.debug("Playback state of playlist {} not found", event.playlistId());

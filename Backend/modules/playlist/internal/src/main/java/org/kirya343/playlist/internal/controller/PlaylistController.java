@@ -5,11 +5,10 @@ import java.util.List;
 import org.kirya343.authorization.api.dto.UserAuthData;
 import org.kirya343.playlist.api.dto.PlaylistDTO;
 import org.kirya343.playlist.api.model.Playlist;
-import org.kirya343.playlist.internal.datasource.model.PlaylistModel;
-import org.kirya343.playlist.internal.datasource.repository.PlaylistRepository;
 import org.kirya343.playlist.internal.dto.PlaylistCreateDTO;
 import org.kirya343.playlist.internal.dto.queue.QueueItemCreateDTO;
 import org.kirya343.playlist.internal.service.PlaylistCommandService;
+import org.kirya343.playlist.internal.service.PlaylistQueryService;
 import org.kirya343.playlist.internal.service.PlaylistQueueService;
 import org.kirya343.security.api.annotations.controllers.Authenticated;
 import org.kirya343.security.api.annotations.parameters.AuthUser;
@@ -32,9 +31,9 @@ import lombok.extern.slf4j.Slf4j;
 @RequestMapping("/playlist")
 public class PlaylistController {
 
-    private final PlaylistRepository playlistRepository;
-    private final PlaylistCommandService playlistCommandService;
-    private final PlaylistQueueService playlistQueueService;
+    private final PlaylistQueryService queryService;
+    private final PlaylistCommandService commandService;
+    private final PlaylistQueueService queueService;
 
     @GetMapping("/{playlistId}")
     @Authenticated
@@ -42,9 +41,7 @@ public class PlaylistController {
         @PathVariable Long playlistId,
         @AuthUser UserAuthData authData
     ) {
-        Playlist playlist = playlistRepository.findById(playlistId).orElse(null);
-
-        return PlaylistDTO.ofPlaylist(playlist);
+        return queryService.getFullPlaylistDTO(playlistId);
     }
 
     @GetMapping("/my")
@@ -52,9 +49,7 @@ public class PlaylistController {
     public List<PlaylistDTO> getMyPlaylist(
         @AuthUser UserAuthData authData
     ) {
-        List<PlaylistModel> playlists = playlistRepository.findUserPlaylists(authData.id());
-
-        return PlaylistDTO.ofList(playlists);
+        return queryService.getUserPlaylists(authData.id());
     }
 
     @PostMapping
@@ -65,7 +60,7 @@ public class PlaylistController {
         @AuthUser UserAuthData authData
     ) {
 
-        Playlist playlist = playlistCommandService.createPlaylist(dto, authData);
+        Playlist playlist = commandService.createPlaylist(dto, authData);
 
         return PlaylistDTO.ofPlaylistShort(playlist);
     }
@@ -77,7 +72,7 @@ public class PlaylistController {
         @RequestParam Long playlistId,
         @AuthUser UserAuthData authData
     ) {
-        playlistQueueService.importPlaylist(targetPlaylistId, playlistId, authData);
+        queueService.importPlaylist(targetPlaylistId, playlistId, authData);
     }
 
     @DeleteMapping("/{playlistId}")
@@ -86,7 +81,7 @@ public class PlaylistController {
         @PathVariable Long playlistId,
         @AuthUser UserAuthData authData
     ) {
-        playlistCommandService.deletePlaylist(playlistId, authData);
+        commandService.deletePlaylist(playlistId, authData);
     }
 
     @PostMapping("/{playlistId}/queue")
@@ -96,7 +91,7 @@ public class PlaylistController {
         @RequestBody List<QueueItemCreateDTO> list,
         @AuthUser UserAuthData authData
     ) {
-        playlistQueueService.addQueueList(list, playlistId, authData);
+        queueService.addQueueList(list, playlistId, authData);
     }
 
     @PostMapping("/liked")
@@ -105,7 +100,7 @@ public class PlaylistController {
         @RequestBody List<QueueItemCreateDTO> list,
         @AuthUser UserAuthData authData
     ) {
-        playlistQueueService.setAudiosLiked(list, authData);
+        queueService.setAudiosLiked(list, authData);
     }
 
     @PostMapping("/{playlistId}/queue/rundom")
@@ -115,7 +110,7 @@ public class PlaylistController {
         @RequestParam Integer amount,
         @AuthUser UserAuthData authData
     ) {
-        playlistQueueService.addRundomTracks(amount, playlistId, authData);
+        queueService.addRundomTracks(amount, playlistId, authData);
     }
 
     @DeleteMapping("/{playlistId}/queue")
@@ -125,7 +120,7 @@ public class PlaylistController {
         @RequestBody List<Long> list,
         @AuthUser UserAuthData authData
     ) {
-        playlistQueueService.removeQueueList(list, playlistId, authData);
+        queueService.removeQueueList(list, playlistId, authData);
     }
 
     @DeleteMapping("/liked")
@@ -134,6 +129,6 @@ public class PlaylistController {
         @RequestBody List<Long> list,
         @AuthUser UserAuthData authData
     ) {
-        playlistQueueService.unsetAudiosLiked(list, authData);
+        queueService.unsetAudiosLiked(list, authData);
     }
 }

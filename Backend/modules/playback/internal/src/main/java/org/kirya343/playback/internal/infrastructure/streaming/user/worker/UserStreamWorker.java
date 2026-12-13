@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.locks.ReentrantLock;
 
-import org.kirya343.audio.internal.dto.AudioChunkFeedback;
+import org.kirya343.audio.api.dto.AudioChunkFeedback;
 import org.kirya343.playback.internal.domain.dto.PlaybackContext;
 import org.kirya343.playback.internal.domain.dto.PlaybackTarget;
 import org.kirya343.playback.internal.domain.dto.StreamContext;
@@ -18,7 +18,7 @@ import org.kirya343.playback.internal.presentation.dto.ChunkDelivery;
 import org.kirya343.playback.internal.presentation.dto.PlaybackEvent;
 import org.kirya343.playback.internal.presentation.dto.PlaybackStateDTO;
 import org.kirya343.playback.internal.presentation.websocket.PlaybackWebsocketService;
-import org.kirya343.playlist.internal.datasource.model.Playlist;
+import org.kirya343.playlist.api.dto.PlaylistDTO;
 import org.kirya343.user.api.dto.PublicUserDTO;
 
 import io.github.kirya343.terminal.api.components.DiagnosticLoggable;
@@ -162,8 +162,8 @@ public class UserStreamWorker
         playbackWebsocketService.sendPlaybackMode(userSub, mode);
     }
 
-    public void sendPlaylist(Playlist playlist) {
-        playbackWebsocketService.sendPlaybackPlaylist(userSub, playlist);
+    public void sendPlaylist(PlaylistDTO playlistDTO) {
+        playbackWebsocketService.sendPlaybackPlaylist(userSub, playlistDTO);
     }
 
     public void sendPlaybackData(PlaybackTarget target, List<PublicUserDTO> listeners) {

@@ -31,7 +31,7 @@ public interface QueueItemRepository extends JpaRepository<QueueItemModel, Long>
                         FROM PlaybackState ps
                         WHERE ps.targetId = up.targetId
                             AND ps.targetType = up.targetType
-                            AND ps.playlist.id = q.playlist.id
+                            AND ps.playlistId = q.playlist.id
                     )
             )
         """)

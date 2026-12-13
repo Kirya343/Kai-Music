@@ -1,4 +1,4 @@
-package org.kirya343.audio.api.util;
+package org.kirya343.audio.api.service;
 
 import java.io.IOException;
 

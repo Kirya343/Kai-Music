@@ -33,25 +33,12 @@ public record PlaylistDTO(
             queue
         );
     }
-    
-    public static PlaylistDTO ofPlaylist(Playlist playlist, PublicUserDTO owner) {
-        return PlaylistDTO.ofPlaylist(playlist, owner, QueueItemDTO.ofList(playlist.getQueue()));
-    }
-
-    public static PlaylistDTO ofPlaylist(Playlist playlist) {
-        // TODO: Resolve problem about fetching user
-        return PlaylistDTO.ofPlaylist(playlist, null, QueueItemDTO.ofList(playlist.getQueue()));
-    }
 
     public static PlaylistDTO ofPlaylistShort(Playlist playlist) {
         return PlaylistDTO.ofPlaylist(playlist, null, null);
     }
 
     public static List<PlaylistDTO> ofListShort(List<? extends Playlist> playlists) {
-        return playlists.stream().map(p -> PlaylistDTO.ofPlaylistShort(p)).toList();
-    }
-
-    public static List<PlaylistDTO> ofList(List<? extends Playlist> playlists) {
-        return playlists.stream().map(p -> PlaylistDTO.ofPlaylist(p)).toList();
+        return playlists.stream().map(PlaylistDTO::ofPlaylistShort).toList();
     }
 }

@@ -9,10 +9,9 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.kirya343.playback.internal.infrastructure.persistence.entity.PlaybackState;
 import org.kirya343.playback.internal.infrastructure.persistence.repository.PlaybackStateRepository;
 import org.kirya343.playback.internal.presentation.dto.PlaybackStateDTO;
-import org.kirya343.audio.internal.services.AudioQueryService;
-import org.kirya343.audio.internal.services.storage.AudioStorageService;
+import org.kirya343.audio.api.AudioApi;
 import org.kirya343.playback.api.enums.PlaybackTargetType;
-import org.kirya343.playback.internal.application.service.QueueService;
+import org.kirya343.playback.internal.application.service.PlaybackQueueService;
 import org.kirya343.playback.internal.domain.dto.PlaybackTarget;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Component;
@@ -27,9 +26,8 @@ public class PlaybackStreamWorkerManager {
 
     private final ApplicationEventPublisher eventPublisher;
     private final PlaybackStateRepository playbackStateRepository;
-    private final QueueService queueService;
-    private final AudioQueryService audioQueryService;
-    private final AudioStorageService audioStorageService;
+    private final PlaybackQueueService queueService;
+    private final AudioApi audioApi;
 
     private final Map<PlaybackTargetType, Map<Long, PlaybackStreamWorker>> workers =
             new ConcurrentHashMap<>();
@@ -97,8 +95,7 @@ public class PlaybackStreamWorkerManager {
                 eventPublisher, 
                 PlaybackStateDTO.ofState(state),
                 queueService,
-                audioStorageService,
-                audioQueryService,
+                audioApi,
                 () -> removeWorker(target)
             );
 

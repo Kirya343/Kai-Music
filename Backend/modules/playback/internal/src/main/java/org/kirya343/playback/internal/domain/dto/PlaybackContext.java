@@ -1,7 +1,7 @@
 package org.kirya343.playback.internal.domain.dto;
 
 import org.kirya343.audio.api.model.AudioFile;
-import org.kirya343.audio.internal.services.util.Fmp4Chunker;
+import org.kirya343.audio.api.service.Fmp4Chunker;
 import org.kirya343.playback.internal.presentation.dto.PlaybackStateDTO;
 
 import lombok.Getter;

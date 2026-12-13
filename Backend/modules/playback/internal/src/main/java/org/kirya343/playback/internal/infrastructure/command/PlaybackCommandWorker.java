@@ -4,13 +4,13 @@ import org.kirya343.authorization.api.dto.UserAuthData;
 import org.kirya343.playback.internal.application.command.ChangeTrack;
 import org.kirya343.playback.internal.application.command.PlaybackCommand;
 import org.kirya343.playback.internal.application.command.UpdatePlayback;
-import org.kirya343.playback.internal.application.service.QueueService;
+import org.kirya343.playback.internal.application.service.PlaybackQueueService;
 import org.kirya343.playback.internal.domain.dto.PlaybackTarget;
 import org.kirya343.playback.internal.infrastructure.streaming.playback.worker.PlaybackStreamWorker;
 import org.kirya343.playback.internal.infrastructure.streaming.playback.worker.PlaybackStreamWorkerManager;
 import org.kirya343.playback.internal.infrastructure.streaming.user.worker.UserStreamWorkerManager;
-import org.kirya343.playlist.internal.datasource.model.QueueItem;
-import org.kirya343.playlist.internal.datasource.repository.QueueItemRepository;
+import org.kirya343.playlist.api.PlaylistApi;
+import org.kirya343.playlist.api.model.QueueItem;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 
@@ -23,10 +23,10 @@ import lombok.extern.slf4j.Slf4j;
 @RequiredArgsConstructor
 public class PlaybackCommandWorker {
 
-    private final QueueService queueService;
-    private final QueueItemRepository queueItemRepository;
+    private final PlaybackQueueService queueService;
     private final PlaybackStreamWorkerManager playbackStreamWorkerManager;
     private final UserStreamWorkerManager audioStreamWorkerManager;
+    private final PlaylistApi playlistApi;
 
     @EventListener 
     public void handle(PlaybackCommand cmd) {
@@ -101,7 +101,7 @@ public class PlaybackCommandWorker {
 
                     Long entryId = Long.parseLong(cmd.changing());
 
-                    entry = queueItemRepository.findByIdWithAudio(entryId).orElseThrow();
+                    entry = playlistApi.findQueueItemById(entryId).orElseThrow();
 
                 } catch (NumberFormatException e) {
                     throw e;

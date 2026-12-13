@@ -208,4 +208,25 @@ public class PlaylistQueueService {
             new QueueChangedEvent(playlistId)
         );
     }
+
+    @Transactional
+    public void clearPlaylistQueueAndPutAudio(
+        Long targetPlaylistId, 
+        Long audioId, 
+        UserAuthData authData, 
+        Long sourcePlaylistId
+    ) {
+        
+        playlistRepository.deleteAllByPlaylistId(targetPlaylistId);
+
+        addToQueue(targetPlaylistId, authData.id(), List.of(new QueueItemCreateDTO(audioId, null)));
+
+        if (sourcePlaylistId == null) {
+            addRundomTracks(30, targetPlaylistId, authData);
+        } else {
+
+            // TODO добавить установку sourcePlaylistId для того чтобы привязать очередь к плейлисту
+            importPlaylist(targetPlaylistId, sourcePlaylistId, authData);
+        }
+    }
 }

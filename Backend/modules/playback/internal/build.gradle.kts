@@ -26,6 +26,7 @@ dependencies {
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     testRuntimeOnly("org.springframework:spring-messaging")
+    testRuntimeOnly("org.springframework.data:spring-data-jpa")
     testImplementation("org.mockito:mockito-core:5.14.2")
     testImplementation(libs.javaControlTerminal)
 

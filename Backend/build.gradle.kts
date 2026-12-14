@@ -29,6 +29,14 @@ subprojects {
     //     )
     // )
 
+    if (subprojects.isNotEmpty()) {
+        plugins.withId("java") {
+            tasks.named<Jar>("jar") {
+                enabled = false
+            }
+        }
+    }
+
     group = "${rootProject.group}.${path
         .removePrefix(":")
         .replace(":", ".")}"

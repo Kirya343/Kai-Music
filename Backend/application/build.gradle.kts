@@ -6,10 +6,10 @@ dependencies {
     // Internal modules
     implementation(project(":common"))
 
-    implementation(project(":modules:audio"))
-    implementation(project(":modules:authorization"))
+    implementation(project(":modules:audio:internal"))
+    implementation(project(":modules:authorization:internal"))
     implementation(project(":modules:playback:internal"))
-    implementation(project(":modules:playlist"))
+    implementation(project(":modules:playlist:internal"))
     implementation(project(":modules:presence"))
     implementation(project(":modules:room"))
     implementation(project(":modules:storage"))
@@ -18,7 +18,6 @@ dependencies {
 
     implementation(project(":infrastructure:diagnostics"))
     implementation(project(":infrastructure:security:internal"))
-    implementation(project(":infrastructure:security:api"))
 
     implementation(libs.javaControlTerminal)
 

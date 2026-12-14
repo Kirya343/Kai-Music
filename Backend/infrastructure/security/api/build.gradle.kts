@@ -1,5 +1,3 @@
-group = "${rootProject.group}.infrastructure.security"
-
 dependencies {
     implementation(project(":modules:authorization:api"))
 

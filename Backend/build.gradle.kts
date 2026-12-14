@@ -29,6 +29,10 @@ subprojects {
     //     )
     // )
 
+    group = "${rootProject.group}.${path
+        .removePrefix(":")
+        .replace(":", ".")}"
+
     extensions.configure<JavaPluginExtension> {
         toolchain {
             languageVersion = JavaLanguageVersion.of(21)

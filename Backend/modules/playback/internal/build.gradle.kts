@@ -1,11 +1,10 @@
-group = "${rootProject.group}.modules.playback"
-
 val mockitoAgent by configurations.creating
 
 dependencies {
+    api(project(":modules:playback:api"))
+
     implementation(project(":modules:room"))
     implementation(project(":modules:playlist:api"))
-    implementation(project(":modules:playback:api"))
     implementation(project(":modules:presence"))
     implementation(project(":modules:audio:api"))
     implementation(project(":infrastructure:security:api"))

@@ -1,5 +1,3 @@
-group = "${rootProject.group}.modules.playlist"
-
 dependencies {
     api(project(":modules:user:api"))
     api(project(":modules:authorization:api"))

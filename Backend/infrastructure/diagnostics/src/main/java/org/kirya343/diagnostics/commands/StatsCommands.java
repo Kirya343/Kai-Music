@@ -3,8 +3,7 @@ package org.kirya343.diagnostics.commands;
 
 import java.lang.management.ManagementFactory;
 
-import org.kirya343.playback.internal.infrastructure.streaming.playback.worker.PlaybackStreamWorkerManager;
-import org.kirya343.playback.internal.infrastructure.streaming.user.worker.UserStreamWorkerManager;
+import org.kirya343.playback.api.PlaybackApi;
 import org.kirya343.presence.global.services.PresenceService;
 import org.springframework.stereotype.Component;
 
@@ -21,8 +20,7 @@ import lombok.RequiredArgsConstructor;
 public class StatsCommands {
 
     private final PresenceService presenceService;
-    private final PlaybackStreamWorkerManager playbackworkers;
-    private final UserStreamWorkerManager audioWorkers;
+    private final PlaybackApi playbackApi;
 
     @Command(description = "Shows application live stats")
     public StreamingResult liveStats() {
@@ -41,8 +39,8 @@ public class StatsCommands {
 
                 DiagnosticTextBuilder streaming = new DiagnosticTextBuilder("Streaming");
 
-                streaming.addRow("Online playback workers: " + playbackworkers.countAll());
-                streaming.addRow("Online user workers: " + audioWorkers.countAll());
+                streaming.addRow("Online playback workers: " + playbackApi.countAllPlaybackWorkers());
+                streaming.addRow("Online user workers: " + playbackApi.countAllUserWorkers());
 
                 builder.addSection(streaming);
 

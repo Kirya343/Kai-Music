@@ -2,13 +2,13 @@ package org.kirya343.playback.internal.application.handler;
 
 import java.util.Optional;
 
-import org.kirya343.playback.api.QueueChangedEvent;
 import org.kirya343.playback.internal.domain.dto.PlaybackTarget;
 import org.kirya343.playback.internal.infrastructure.persistence.entity.PlaybackState;
 import org.kirya343.playback.internal.infrastructure.persistence.repository.PlaybackStateRepository;
 import org.kirya343.playback.internal.infrastructure.streaming.playback.worker.PlaybackStreamWorkerManager;
 import org.kirya343.playlist.api.PlaylistApi;
 import org.kirya343.playlist.api.dto.PlaylistDTO;
+import org.kirya343.playlist.api.event.QueueChangedEvent;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;

@@ -5,6 +5,7 @@ import org.kirya343.room.datasource.ListeningRoomRepository;
 import org.kirya343.authorization.api.dto.UserAuthData;
 import org.kirya343.common.event.room.RoomDeletedEvent;
 import org.kirya343.common.event.room.RoomDisconnectedEvent;
+import org.kirya343.playback.api.PlaybackApi;
 import org.kirya343.room.dto.PlaybackSubscribeEvent;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
@@ -20,6 +21,7 @@ public class RoomCommandService {
 
     private final ListeningRoomRepository listeningRoomRepository;
     private final ApplicationEventPublisher eventPublisher;
+    private final PlaybackApi playbackApi;
 
     @Transactional 
     public ListeningRoom createRoom(UserAuthData authData) {
@@ -50,10 +52,10 @@ public class RoomCommandService {
     }
 
     public void joinRoom(String code, UserAuthData authData) {
-        ListeningRoom prevRoom = listeningRoomRepository.findRoomByUserId(authData.id()).orElse(null);
+        Long prevRoomId = playbackApi.getRoomIdByUserId(authData.id());
 
-        if (prevRoom != null) {
-            eventPublisher.publishEvent(new RoomDisconnectedEvent(authData.sub(), prevRoom.getId()));
+        if (prevRoomId != null) {
+            eventPublisher.publishEvent(new RoomDisconnectedEvent(authData.sub(), prevRoomId));
         }
 
         ListeningRoom newRoom = listeningRoomRepository.findByCode(code).orElseThrow();

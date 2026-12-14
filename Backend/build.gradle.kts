@@ -42,6 +42,7 @@ subprojects {
     tasks.withType<JavaCompile>().configureEach {
         options.encoding = "UTF-8"
         options.release = 21
+        options.compilerArgs.add("-parameters")
     }
 
     tasks.withType<Test>().configureEach {
@@ -58,11 +59,6 @@ subprojects {
         add(
             "implementation",
             platform("org.springframework.boot:spring-boot-dependencies:3.5.6")
-        )
-
-        add(
-            "implementation",
-            platform("software.amazon.awssdk:bom:2.40.8")
         )
     }
 }

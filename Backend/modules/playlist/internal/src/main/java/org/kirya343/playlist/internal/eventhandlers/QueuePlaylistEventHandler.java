@@ -1,7 +1,7 @@
 package org.kirya343.playlist.internal.eventhandlers;
 
-import org.kirya343.playback.api.QueueChangedEvent;
 import org.kirya343.playlist.api.dto.PlaylistDTO;
+import org.kirya343.playlist.api.event.QueueChangedEvent;
 import org.kirya343.playlist.internal.datasource.model.PlaylistModel;
 import org.kirya343.playlist.internal.datasource.repository.PlaylistRepository;
 import org.kirya343.playlist.internal.service.PlaylistQueryService;

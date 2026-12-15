@@ -22,7 +22,7 @@ import lombok.extern.slf4j.Slf4j;
 @RequiredArgsConstructor 
 public class AuthenticationInterceptor implements HandlerInterceptor {
 
-    private final AuthorizationService authorizationService;
+    private final ControllerAuthorizationService authorizationService;
 
     @Override
     public boolean preHandle(

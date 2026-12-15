@@ -6,7 +6,7 @@ import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.reflect.MethodSignature;
-import org.kirya343.security.internal.services.AuthorizationService;
+import org.kirya343.security.internal.services.ControllerAuthorizationService;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
@@ -18,7 +18,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class AuthorizationAspect {
 
-    private final AuthorizationService authorizationService;
+    private final ControllerAuthorizationService authorizationService;
 
     @Around(
         "@annotation(org.kirya343.security.api.annotations.controllers.PublicEndpoint) || " +

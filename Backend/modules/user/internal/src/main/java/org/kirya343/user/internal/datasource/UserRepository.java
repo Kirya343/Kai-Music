@@ -31,11 +31,11 @@ public interface UserRepository extends JpaRepository<UserModel, Long> {
 
     @Modifying
     @Transactional
-    @Query("update User u set u.name = :name where u.id = :id")
+    @Query("update UserModel u set u.name = :name where u.id = :id")
     void updateName(@Param("id") Long id, @Param("name") String name);
 
     @Modifying
     @Transactional
-    @Query("update User u set u.status = :status where u.id = :id")
+    @Query("update UserModel u set u.status = :status where u.id = :id")
     void updateStatus(@Param("id") Long id, @Param("status") UserStatus status);
 }

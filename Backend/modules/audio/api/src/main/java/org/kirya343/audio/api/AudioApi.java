@@ -1,6 +1,7 @@
 package org.kirya343.audio.api;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.kirya343.audio.api.dto.AudioDTO;
 import org.kirya343.audio.api.dto.AudiosRequest;
@@ -14,7 +15,7 @@ public interface AudioApi {
 
     Fmp4Chunker createChunker(AudioFile audioFile);
 
-    AudioFile getAudioByQueueItem(Long entryId);
+    Optional<? extends AudioFile> findById(Long entryId);
 
     List<AudioDTO> getAudiosByIds(List<Long> ids);
 }

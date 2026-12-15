@@ -7,6 +7,7 @@ import org.kirya343.playback.internal.application.service.PlaybackQueueService;
 import org.kirya343.playback.internal.domain.dto.PlaybackContext;
 import org.kirya343.playback.internal.domain.dto.PlaybackTarget;
 import org.kirya343.playback.internal.presentation.dto.PlaybackStateDTO;
+import org.kirya343.playlist.api.PlaylistApi;
 import org.kirya343.playlist.api.model.QueueItem;
 
 import jakarta.persistence.EntityNotFoundException;
@@ -21,6 +22,7 @@ public class PlaybackTrackManager {
     private final PlaybackTarget target;
 
     private final PlaybackQueueService queueService;
+    private final PlaylistApi playlistApi;
     private final AudioApi audioApi;
 
     @Getter 
@@ -40,7 +42,7 @@ public class PlaybackTrackManager {
                 state.entryId()
             );
 
-            AudioFile audio = audioApi.getAudioByQueueItem(state.entryId());
+            AudioFile audio = getAudioByQueueItem(state.entryId());
 
             currentPlayback = createPlaybackContext(audio);
         } 
@@ -83,7 +85,7 @@ public class PlaybackTrackManager {
     public PlaybackContext changeTrack(QueueItem entry, String initiator) {
         log.debug("Changing track, new entry: {}", entry.getId());
 
-        AudioFile audio = audioApi.getAudioByQueueItem(entry.getId());
+        AudioFile audio = getAudioByQueueItem(entry.getId());
 
         currentPlayback = createPlaybackContext(audio);
 
@@ -113,5 +115,14 @@ public class PlaybackTrackManager {
         }
 
         return audioApi.createChunker(audioFile);
+    }
+
+    private AudioFile getAudioByQueueItem(Long entryId) {
+
+        Long audioId = playlistApi.getAudioIdByQueueItem(entryId);
+
+        AudioFile audioFile = audioApi.findById(audioId).orElse(null);
+
+        return audioFile;
     }
 }

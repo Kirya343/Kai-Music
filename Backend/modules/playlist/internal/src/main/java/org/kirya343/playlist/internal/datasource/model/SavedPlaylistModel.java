@@ -3,7 +3,6 @@ package org.kirya343.playlist.internal.datasource.model;
 import java.time.Instant;
 
 import org.hibernate.annotations.CreationTimestamp;
-import org.kirya343.playlist.api.model.Playlist;
 import org.kirya343.playlist.api.model.SavedPlaylist;
 
 import jakarta.persistence.Column;
@@ -37,12 +36,12 @@ public class SavedPlaylistModel implements SavedPlaylist {
     private Long userId;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    private Playlist playlist;
+    private PlaylistModel playlist;
 
     @CreationTimestamp
     private Instant savedAt;
 
-    public SavedPlaylistModel(Long userId, Playlist playlist) {
+    public SavedPlaylistModel(Long userId, PlaylistModel playlist) {
         this.userId = userId;
         this.playlist = playlist;
     }

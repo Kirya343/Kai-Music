@@ -299,7 +299,7 @@ public interface QueueItemRepository extends JpaRepository<QueueItemModel, Long>
     );
 
     @Query("""
-        SELECT new org.kirya343.playlist.dto.queue.PlaylistQueueItemDTO(
+        SELECT new org.kirya343.playlist.internal.dto.queue.PlaylistQueueItemDTO(
             q.id,
             q.position,
             q.playlist.id

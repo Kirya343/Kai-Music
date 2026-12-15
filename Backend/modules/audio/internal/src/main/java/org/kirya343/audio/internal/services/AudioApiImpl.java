@@ -1,6 +1,7 @@
 package org.kirya343.audio.internal.services;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.kirya343.audio.api.AudioApi;
 import org.kirya343.audio.api.dto.AudioDTO;
@@ -36,8 +37,8 @@ public class AudioApiImpl implements AudioApi {
         );
     }
 
-    public AudioFile getAudioByQueueItem(Long entryId) {
-        return audioQueryService.getAudioByQueueItem(entryId);
+    public Optional<? extends AudioFile> findById(Long entryId) {
+        return audioFileRepository.findById(entryId);
     }
 
     public List<AudioDTO> getAudiosByIds(List<Long> ids) {

@@ -16,6 +16,7 @@ import org.kirya343.playback.internal.infrastructure.streaming.playback.manageme
 import org.kirya343.playback.internal.infrastructure.streaming.playback.management.PlaybackTrackManager;
 import org.kirya343.playback.internal.infrastructure.streaming.user.worker.UserStreamWorker;
 import org.kirya343.playback.internal.presentation.dto.PlaybackStateDTO;
+import org.kirya343.playlist.api.PlaylistApi;
 import org.kirya343.presence.playback.PlaybackPresence;
 import org.kirya343.user.api.dto.PublicUserDTO;
 import org.springframework.context.ApplicationEventPublisher;
@@ -134,6 +135,7 @@ public class PlaybackStreamWorker extends DiagnosticLoggable {
         PlaybackStateDTO currentState,
         PlaybackQueueService queueService,
         AudioApi audioApi,
+        PlaylistApi playlistApi,
         Runnable onEmpty
     ) {
 
@@ -144,6 +146,7 @@ public class PlaybackStreamWorker extends DiagnosticLoggable {
         this.trackManager = new PlaybackTrackManager(
             target, 
             queueService,
+            playlistApi,
             audioApi
         );
 

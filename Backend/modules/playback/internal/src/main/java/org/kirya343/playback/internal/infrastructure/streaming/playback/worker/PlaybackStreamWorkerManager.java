@@ -9,6 +9,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.kirya343.playback.internal.infrastructure.persistence.entity.PlaybackState;
 import org.kirya343.playback.internal.infrastructure.persistence.repository.PlaybackStateRepository;
 import org.kirya343.playback.internal.presentation.dto.PlaybackStateDTO;
+import org.kirya343.playlist.api.PlaylistApi;
 import org.kirya343.audio.api.AudioApi;
 import org.kirya343.playback.api.enums.PlaybackTargetType;
 import org.kirya343.playback.internal.application.service.PlaybackQueueService;
@@ -28,6 +29,7 @@ public class PlaybackStreamWorkerManager {
     private final PlaybackStateRepository playbackStateRepository;
     private final PlaybackQueueService queueService;
     private final AudioApi audioApi;
+    private final PlaylistApi playlistApi;
 
     private final Map<PlaybackTargetType, Map<Long, PlaybackStreamWorker>> workers =
             new ConcurrentHashMap<>();
@@ -96,6 +98,7 @@ public class PlaybackStreamWorkerManager {
                 PlaybackStateDTO.ofState(state),
                 queueService,
                 audioApi,
+                playlistApi,
                 () -> removeWorker(target)
             );
 

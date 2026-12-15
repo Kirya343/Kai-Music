@@ -5,7 +5,6 @@ import java.util.List;
 import org.kirya343.audio.internal.datasource.AudioFileModel;
 import org.kirya343.audio.internal.datasource.AudioFileRepository;
 import org.kirya343.audio.internal.datasource.AudioFileSpecification;
-import org.kirya343.playlist.api.PlaylistApi;
 import org.kirya343.audio.api.dto.AudioDTO;
 import org.kirya343.audio.api.dto.AudiosRequest;
 import org.springframework.data.domain.Page;
@@ -20,7 +19,6 @@ import lombok.RequiredArgsConstructor;
 public class AudioQueryService {
 
     private final AudioFileRepository audioFileRepository;
-    private final PlaylistApi playlistApi;
 
     public List<AudioDTO> getUserLibrary(Long userId) {
         List<AudioFileModel> audios = audioFileRepository.findByOwnerId(userId);
@@ -40,14 +38,5 @@ public class AudioQueryService {
         );
 
         return result.map(a -> AudioDTO.ofAudioFile(a));
-    }
-
-    public AudioFileModel getAudioByQueueItem(Long entryId) {
-
-        Long audioId = playlistApi.getAudioIdByQueueItem(entryId);
-
-        AudioFileModel audioFile = audioFileRepository.findById(audioId).orElse(null);
-
-        return audioFile;
     }
 }

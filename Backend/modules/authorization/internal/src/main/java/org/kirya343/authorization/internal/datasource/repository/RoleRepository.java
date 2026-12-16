@@ -13,10 +13,10 @@ public interface RoleRepository extends JpaRepository<Role, String> {
 
     @Query(value = """
         SELECT DISTINCT r.*
-        FROM roles r
-        JOIN users_roles ur ON ur.role_id = r.id
-        LEFT JOIN roles_permissions rp ON rp.role_id = r.id
-        LEFT JOIN permissions p ON p.id = rp.permission_id
+        FROM role r
+        JOIN users_roles ur ON ur.roles_id = r.id
+        LEFT JOIN role_permissions rp ON rp.role_id = r.id
+        LEFT JOIN permission p ON p.id = rp.permissions_id
         WHERE ur.user_id = :userId
         """, nativeQuery = true)
     Set<Role> findRolesWithPermissionsByUserId(@Param("userId") Long userId);

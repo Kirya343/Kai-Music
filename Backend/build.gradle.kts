@@ -12,6 +12,7 @@ allprojects {
     version = rootProject.version
 
     repositories {
+        mavenLocal()
         mavenCentral()
 
         maven {

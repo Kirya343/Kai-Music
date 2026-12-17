@@ -2,8 +2,8 @@ package org.kirya343.library.dto;
 
 import java.util.List;
 
-import org.kirya343.audio.dto.AudiosRequest;
-import org.kirya343.playlist.dto.PlaylistsRequest;
+import org.kirya343.audio.api.dto.AudiosRequest;
+import org.kirya343.playlist.api.dto.PlaylistsRequest;
 
 import lombok.Getter;
 import lombok.Setter;

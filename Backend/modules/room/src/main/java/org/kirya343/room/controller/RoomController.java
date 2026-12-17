@@ -2,6 +2,7 @@ package org.kirya343.room.controller;
 
 import java.util.List;
 
+import org.kirya343.authorization.api.dto.UserAuthData;
 import org.kirya343.presence.global.services.PresenceService;
 import org.kirya343.room.services.RoomCommandService;
 import org.kirya343.room.services.RoomQueryService;
@@ -10,7 +11,6 @@ import org.kirya343.room.datasource.ListeningRoomRepository;
 import org.kirya343.security.api.annotations.controllers.Authenticated;
 import org.kirya343.security.api.annotations.controllers.PublicEndpoint;
 import org.kirya343.security.api.annotations.parameters.AuthUser;
-import org.kirya343.security.api.dto.UserAuthData;
 import org.kirya343.room.dto.MainPageRequest;
 import org.kirya343.room.dto.RoomDTO;
 import org.kirya343.room.dto.RoomUpdateDTO;

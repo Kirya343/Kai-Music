@@ -3,8 +3,8 @@ package org.kirya343.room.datasource;
 import java.time.Instant;
 
 import org.hibernate.annotations.CreationTimestamp;
+import org.kirya343.authorization.api.dto.UserAuthData;
 import org.kirya343.common.config.datasource.Constants;
-import org.kirya343.user.datasource.User;
 
 import com.aventrix.jnanoid.jnanoid.NanoIdUtils;
 
@@ -13,7 +13,6 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.ManyToOne;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -23,9 +22,9 @@ import lombok.Setter;
 @NoArgsConstructor
 public class ListeningRoom {
 
-    public ListeningRoom(User owner) {
-        this.owner = owner;
-        this.title = owner.getName() + "\'s room";
+    public ListeningRoom(UserAuthData owner) {
+        this.ownerId = owner.id();
+        this.title = owner.name() + "\'s room";
     }
     
     @Id
@@ -38,9 +37,9 @@ public class ListeningRoom {
         Constants.ALPHANUMERIC,
         6
     );
- 
-    @ManyToOne
-    private User owner;
+
+    @Column(name = "owner_id", nullable = false)
+    private Long ownerId;
 
     @Setter
     private String title;

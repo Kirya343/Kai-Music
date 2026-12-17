@@ -1,12 +1,9 @@
 package org.kirya343.room.dto;
 
 import org.kirya343.room.datasource.ListeningRoom;
-import org.kirya343.user.dto.ShortUserDTO;
+import org.kirya343.user.api.dto.PublicUserDTO;
 
 import java.util.List;
-
-import org.kirya343.audio.datasource.AudioFile;
-
 
 public record RoomDTO(
     Long id,
@@ -14,26 +11,16 @@ public record RoomDTO(
     String ownerSub,
     String code
 ) {
-    public static RoomDTO ofRoom(ListeningRoom room, AudioFile audio) {
+    public static RoomDTO ofRoom(ListeningRoom room, String ownerSub) {
         return new RoomDTO(
             room.getId(),
-            room.getTitle() != null ? room.getTitle() : room.getOwner().getName() + "\'s room",
-            room.getOwner().getSub(),
+            room.getTitle(),
+            ownerSub,
             room.getCode()
         );
     }
 
-    public static RoomDTO ofRoom(ListeningRoom room) {
-
-        return new RoomDTO(
-            room.getId(),
-            room.getTitle() != null ? room.getTitle() : room.getOwner().getName() + "\'s room",
-            room.getOwner().getSub(),
-            room.getCode()
-        );
-    }
-
-    public static RoomDTO updateMembers(RoomDTO room, List<ShortUserDTO> listeners) {
+    public static RoomDTO updateMembers(RoomDTO room, List<PublicUserDTO> listeners) {
         return new RoomDTO(
             room.id(), 
             room.title(), 

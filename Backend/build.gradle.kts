@@ -12,6 +12,7 @@ allprojects {
     version = rootProject.version
 
     repositories {
+        mavenLocal()
         mavenCentral()
 
         maven {
@@ -22,13 +23,24 @@ allprojects {
 
 subprojects {
     apply(plugin = "java-library")
-    apply(plugin = "eclipse")
 
-    layout.buildDirectory.set(
-        rootProject.layout.buildDirectory.dir(
-            path.removePrefix(":").replace(":", "/")
-        )
-    )
+    // layout.buildDirectory.set(
+    //     rootProject.layout.buildDirectory.dir(
+    //         path.removePrefix(":").replace(":", "/")
+    //     )
+    // )
+
+    if (subprojects.isNotEmpty()) {
+        plugins.withId("java") {
+            tasks.named<Jar>("jar") {
+                enabled = false
+            }
+        }
+    }
+
+    group = "${rootProject.group}.${path
+        .removePrefix(":")
+        .replace(":", ".")}"
 
     extensions.configure<JavaPluginExtension> {
         toolchain {
@@ -56,11 +68,6 @@ subprojects {
         add(
             "implementation",
             platform("org.springframework.boot:spring-boot-dependencies:3.5.6")
-        )
-
-        add(
-            "implementation",
-            platform("software.amazon.awssdk:bom:2.40.8")
         )
     }
 }

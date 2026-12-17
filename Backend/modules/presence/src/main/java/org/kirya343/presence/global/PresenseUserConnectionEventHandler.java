@@ -1,8 +1,8 @@
 package org.kirya343.presence.global;
 
 import org.kirya343.presence.global.services.PresenceService;
-import org.kirya343.user.dto.event.UserConnectedEvent;
-import org.kirya343.user.dto.event.UserDisconnectedEvent;
+import org.kirya343.user.api.event.UserConnectedEvent;
+import org.kirya343.user.api.event.UserDisconnectedEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
 

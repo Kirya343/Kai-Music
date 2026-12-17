@@ -1,16 +1,9 @@
 dependencies {
     // Spring Boot
-    api("org.springframework.boot:spring-boot-starter")
-    api("org.springframework.boot:spring-boot-starter-web")
-    api("org.springframework.boot:spring-boot-starter-data-jpa")
-    api("org.springframework.boot:spring-boot-autoconfigure")
-
-    // Spring Data
-    api("org.springframework.data:spring-data-commons")
-
-    // Libraries
-    api(libs.jnanoid)
-    api(libs.jackson)
+    compileOnly("org.springframework.boot:spring-boot-starter")
+    compileOnly("org.springframework.boot:spring-boot-starter-data-jpa")
+    compileOnly("org.springframework.boot:spring-boot-starter-web")
+    compileOnly("org.springframework.boot:spring-boot-autoconfigure")
 
     // Lombok
     compileOnly(libs.lombok)

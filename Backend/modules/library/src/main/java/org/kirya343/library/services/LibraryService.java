@@ -2,12 +2,12 @@ package org.kirya343.library.services;
 
 import java.util.List;
 
-import org.kirya343.audio.dto.AudioDTO;
-import org.kirya343.audio.services.AudioQueryService;
+import org.kirya343.audio.api.AudioApi;
+import org.kirya343.audio.api.dto.AudioDTO;
 import org.kirya343.library.dto.LibraryQueryDTO;
 import org.kirya343.library.dto.LibraryResponseDTO;
-import org.kirya343.playlist.dto.PlaylistDTO;
-import org.kirya343.playlist.service.PlaylistQueryService;
+import org.kirya343.playlist.api.PlaylistApi;
+import org.kirya343.playlist.api.dto.PlaylistDTO;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 
@@ -17,8 +17,8 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor 
 public class LibraryService {
 
-    private final AudioQueryService audioQueryService;
-    private final PlaylistQueryService playlistQueryService;
+    private final AudioApi audioApi;
+    private final PlaylistApi playlistApi;
     
     /**
      * 
@@ -30,10 +30,10 @@ public class LibraryService {
         LibraryQueryDTO queryDTO = parseQuery(page, size, query);
 
         // запрос в сервис аудио
-        Page<AudioDTO> audios = audioQueryService.getAudiosPage(queryDTO.getAudiosRequest());
+        Page<AudioDTO> audios = audioApi.getAudiosPage(queryDTO.getAudiosRequest());
 
         // запрос в сервис плейлиста
-        Page<PlaylistDTO> playlists = playlistQueryService.getPlaylistsPage(queryDTO.getPlaylistsRequest());
+        Page<PlaylistDTO> playlists = playlistApi.getPlaylistsPage(queryDTO.getPlaylistsRequest());
 
         return new LibraryResponseDTO(playlists, audios);
     }

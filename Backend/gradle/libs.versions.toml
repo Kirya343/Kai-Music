@@ -1,7 +1,7 @@
 [versions]
 jnanoid = "2.0.0"
 lombok = "1.18.38"
-java-control-terminal = "0.0.8"
+java-control-terminal = "0.1.1"
 acrcloud = "1.0.6"
 mp3agic = "0.9.1"
 jave = "3.5.0"

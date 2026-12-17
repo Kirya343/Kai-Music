@@ -7,4 +7,4 @@ logging:
     org.kirya343: DEBUG
     org.kirya343.playback.domain: DEBUG
     org.kirya343.security: INFO
-    org.kirya343.authentication.service.AuthCookiesService: INFO
+    org.kirya343.authorization.service.AuthCookiesService: INFO

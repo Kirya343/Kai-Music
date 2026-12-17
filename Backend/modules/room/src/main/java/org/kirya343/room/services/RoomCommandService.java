@@ -1,17 +1,16 @@
 package org.kirya343.room.services;
 
 import org.kirya343.room.datasource.ListeningRoom;
-import org.kirya343.user.datasource.User;
-import org.kirya343.security.api.dto.UserAuthData;
 import org.kirya343.room.datasource.ListeningRoomRepository;
+import org.kirya343.authorization.api.dto.UserAuthData;
 import org.kirya343.common.event.room.RoomDeletedEvent;
 import org.kirya343.common.event.room.RoomDisconnectedEvent;
+import org.kirya343.playback.api.PlaybackApi;
 import org.kirya343.room.dto.PlaybackSubscribeEvent;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import jakarta.persistence.EntityManager;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -21,8 +20,8 @@ import lombok.extern.slf4j.Slf4j;
 public class RoomCommandService {
 
     private final ListeningRoomRepository listeningRoomRepository;
-    private final EntityManager entityManager;
     private final ApplicationEventPublisher eventPublisher;
+    private final PlaybackApi playbackApi;
 
     @Transactional 
     public ListeningRoom createRoom(UserAuthData authData) {
@@ -32,13 +31,9 @@ public class RoomCommandService {
     @Transactional 
     public ListeningRoom createRoom(UserAuthData authData, String vibe) {
         listeningRoomRepository.findAllByOwnerId(authData.id())
-            .forEach(r -> deleteRoom(r));
+            .forEach(this::deleteRoom);
 
-        ListeningRoom room = new ListeningRoom(
-            entityManager.getReference(User.class, authData.id())
-        );
-
-        ListeningRoom saved = listeningRoomRepository.save(room);
+        ListeningRoom room = listeningRoomRepository.save(new ListeningRoom(authData));
 
         eventPublisher.publishEvent(new PlaybackSubscribeEvent(authData, "ROOM", room.getId()));
 
@@ -46,7 +41,7 @@ public class RoomCommandService {
             // TODO написать логику согздания плейлиста с рандомными аудио
         }
 
-        return saved;
+        return room;
     }
 
     @Transactional
@@ -57,10 +52,10 @@ public class RoomCommandService {
     }
 
     public void joinRoom(String code, UserAuthData authData) {
-        ListeningRoom prevRoom = listeningRoomRepository.findRoomByUserId(authData.id()).orElse(null);
+        Long prevRoomId = playbackApi.getRoomIdByUserId(authData.id());
 
-        if (prevRoom != null) {
-            eventPublisher.publishEvent(new RoomDisconnectedEvent(authData.sub(), prevRoom.getId()));
+        if (prevRoomId != null) {
+            eventPublisher.publishEvent(new RoomDisconnectedEvent(authData.sub(), prevRoomId));
         }
 
         ListeningRoom newRoom = listeningRoomRepository.findByCode(code).orElseThrow();

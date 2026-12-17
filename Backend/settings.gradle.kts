@@ -2,19 +2,22 @@ include(
     "application",
     "common",
 
-    "modules:audio",
-    "modules:authorization",
-    "modules:permission",
+    "modules:audio:api",
+    "modules:audio:internal",
+    "modules:authorization:api",
+    "modules:authorization:internal",
     "modules:playback:api",
-    "modules:playback:core",
-    "modules:playlist",
+    "modules:playback:internal",
+    "modules:playlist:api",
+    "modules:playlist:internal",
     "modules:presence",
     "modules:room",
     "modules:storage",
-    "modules:user",
+    "modules:user:api",
+    "modules:user:internal",
     "modules:library",
 
     "infrastructure:diagnostics",
     "infrastructure:security:api",
-    "infrastructure:security:core"
+    "infrastructure:security:internal"
 )

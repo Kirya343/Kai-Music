@@ -1,13 +1,23 @@
 package org.kirya343;
 
-import io.github.kirya343.terminal.runtime.TerminalManaged;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
-import org.springframework.scheduling.annotation.EnableScheduling;
+import java.nio.file.Path;
 
-@SpringBootApplication
-@EnableScheduling
-@ConfigurationPropertiesScan
-@TerminalManaged
+import io.github.kirya343.terminal.runtime.TerminalConfig;
+import io.github.kirya343.terminal.runtime.TerminalRuntime;
+
 public class KaiApplication {
+
+	public static void main(String[] args) {
+
+		TerminalConfig config = TerminalConfig.defaultConfig().logFile(Path.of("logs/application.log"));
+
+		TerminalRuntime.builder(
+				KaiSpringApplication.class, 
+				args,
+				new SpringAdapter()
+			)
+			.applicationName("kai music")
+			.config(config)
+			.launch();
+	}
 }

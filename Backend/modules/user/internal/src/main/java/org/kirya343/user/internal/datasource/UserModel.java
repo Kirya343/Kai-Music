@@ -1,0 +1,98 @@
+package org.kirya343.user.internal.datasource;
+
+import java.time.Instant;
+import java.util.HashSet;
+import java.util.Set;
+
+import org.hibernate.annotations.CreationTimestamp;
+import org.kirya343.user.api.enums.AuthProvider;
+import org.kirya343.common.config.datasource.Constants;
+import org.kirya343.user.api.enums.UserStatus;
+import org.kirya343.user.api.model.User;
+
+import com.aventrix.jnanoid.jnanoid.NanoIdUtils;
+
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Entity
+@NoArgsConstructor
+@Table(name = "users")
+@Getter
+public class UserModel implements User {
+
+    public UserModel(String email, String name, String passwordHash) {
+        this.email = email;
+        this.name = name;
+        this.passwordHash = passwordHash;
+    }
+
+    @Id
+    @EqualsAndHashCode.Include
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(length = 20, nullable = false, unique = true)
+    private String sub = NanoIdUtils.randomNanoId(
+        NanoIdUtils.DEFAULT_NUMBER_GENERATOR,
+        Constants.ALPHANUMERIC,
+        20
+    );
+ 
+    @Setter
+    @Column(unique = true)
+    private String name;
+
+    @Setter
+    @Column(unique = true)
+    private String email;
+    
+    @Setter
+    private String avatarUrl;
+
+    @Setter
+    private String passwordHash;
+
+    @Column(length = 40, nullable = false, unique = true)
+    private String apiKey = NanoIdUtils.randomNanoId(
+        NanoIdUtils.DEFAULT_NUMBER_GENERATOR,
+        Constants.ALPHANUMERIC,
+        40
+    );
+
+    @Setter
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private UserStatus status = UserStatus.ACTIVE;
+
+    @CreationTimestamp
+    private Instant createdAt;
+
+    @ElementCollection(fetch = FetchType.LAZY)
+    @CollectionTable(
+        name = "user_auth_providers",
+        joinColumns = @JoinColumn(name = "user_id")
+    )
+    @Column(name = "provider") // имя колонки для enum
+    @Enumerated(EnumType.STRING)
+    private Set<AuthProvider> providers = new HashSet<>(Set.of(AuthProvider.LOCAL));
+
+    @Transient
+    @Setter
+    private boolean isNew;
+}

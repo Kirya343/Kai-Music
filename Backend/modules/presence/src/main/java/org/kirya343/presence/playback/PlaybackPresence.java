@@ -6,13 +6,13 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
-import org.kirya343.user.dto.ShortUserDTO;
+import org.kirya343.user.api.dto.PublicUserDTO;
 
 public class PlaybackPresence {
     
     private final Map<String, UserRuntime> presences = new ConcurrentHashMap<>();
 
-    public void userConnected(ShortUserDTO userDto) {
+    public void userConnected(PublicUserDTO userDto) {
         presences.computeIfAbsent(userDto.sub(), user -> new UserRuntime(userDto, Instant.now()));
     }
 
@@ -28,7 +28,7 @@ public class PlaybackPresence {
         return presences.keySet();
     }
 
-    public List<ShortUserDTO> getOnlineUsers() {
+    public List<PublicUserDTO> getOnlineUsers() {
         return presences.values().stream().map(UserRuntime::user).toList();
     }
 

@@ -10,21 +10,9 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 public interface ListeningRoomRepository extends JpaRepository<ListeningRoom, Long> {
-    
-    @Query("""
-        SELECT DISTINCT r
-        FROM ListeningRoom r
-        LEFT JOIN FETCH r.owner
-        JOIN UserPlayback up ON up.targetId = r.id
-        WHERE up.userId = :userId
-            AND up.targetType =
-                org.kirya343.playback.api.enums.PlaybackTargetType.ROOM
-        """)
-    Optional<ListeningRoom> findRoomByUserId(@Param("userId") Long userId);
 
     @Query("""
         SELECT r FROM ListeningRoom r
-        LEFT JOIN FETCH r.owner
         WHERE r.id = :roomId
     """)
     Optional<ListeningRoom> findFullRoomById(@Param("roomId") Long roomId);

@@ -10,8 +10,8 @@ import org.springframework.stereotype.Component;
 import io.github.kirya343.terminal.api.annotations.Command;
 import io.github.kirya343.terminal.api.annotations.CommandGroup;
 import io.github.kirya343.terminal.formatting.DiagnosticTextBuilder;
-import io.github.kirya343.terminal.result.StreamMode;
-import io.github.kirya343.terminal.result.StreamingResult;
+import io.github.kirya343.terminal.command.result.StreamMode;
+import io.github.kirya343.terminal.command.result.StreamingResult;
 import lombok.RequiredArgsConstructor;
 
 @Component

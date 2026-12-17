@@ -13,7 +13,7 @@
             "name": "Kai Terminal",
             "request": "launch",
             "projectName": "application",
-            "mainClass": "org.kirya343.Main",
+            "mainClass": "org.kirya343.KaiApplication",
             "cwd": "${workspaceFolder}/Backend"
         }
     ]

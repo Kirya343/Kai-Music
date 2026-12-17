@@ -6,10 +6,10 @@ import io.github.kirya343.terminal.api.annotations.Command;
 import io.github.kirya343.terminal.api.annotations.CommandGroup;
 import io.github.kirya343.terminal.api.annotations.CommandPathParam;
 import io.github.kirya343.terminal.formatting.DiagnosticTextBuilder;
-import io.github.kirya343.terminal.result.CommandResult;
-import io.github.kirya343.terminal.result.StreamMode;
-import io.github.kirya343.terminal.result.StreamingResult;
-import io.github.kirya343.terminal.result.TextResult;
+import io.github.kirya343.terminal.command.result.CommandResult;
+import io.github.kirya343.terminal.command.result.StreamMode;
+import io.github.kirya343.terminal.command.result.StreamingResult;
+import io.github.kirya343.terminal.command.result.TextResult;
 import lombok.RequiredArgsConstructor;
 
 @Component 

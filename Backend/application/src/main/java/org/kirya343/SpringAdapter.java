@@ -11,8 +11,8 @@ import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.event.ContextClosedEvent;
 
 import io.github.kirya343.terminal.command.registration.CommandInstanceProvider;
-import io.github.kirya343.terminal.runtime.ApplicationAdapter;
-import io.github.kirya343.terminal.runtime.ApplicationLifecycle;
+import io.github.kirya343.terminal.application.ApplicationAdapter;
+import io.github.kirya343.terminal.application.ApplicationLifecycle;
 
 public class SpringAdapter implements ApplicationAdapter {
 

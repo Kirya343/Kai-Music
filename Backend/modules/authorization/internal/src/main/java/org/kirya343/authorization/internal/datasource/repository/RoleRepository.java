@@ -11,14 +11,12 @@ import org.springframework.transaction.annotation.Transactional;
 
 public interface RoleRepository extends JpaRepository<Role, String> {
 
-    @Query(value = """
-        SELECT DISTINCT r.*
-        FROM role r
-        JOIN users_roles ur ON ur.roles_id = r.id
-        LEFT JOIN role_permissions rp ON rp.role_id = r.id
-        LEFT JOIN permission p ON p.id = rp.permissions_id
-        WHERE ur.user_id = :userId
-        """, nativeQuery = true)
+    @Query("""
+        SELECT DISTINCT r
+        FROM Role r
+        LEFT JOIN FETCH r.permissions
+        WHERE :userId MEMBER OF r.userIds
+        """)
     Set<Role> findRolesWithPermissionsByUserId(@Param("userId") Long userId);
     
     @Modifying

@@ -87,7 +87,7 @@ public class PlaylistQueryService {
 
     public List<PlaylistDTO> getFullPlaylistsDTO(List<Long> playlistsIds) {
 
-        List<PlaylistModel> playlists = playlistRepository.findAllByIdWithId(playlistsIds);
+        List<PlaylistModel> playlists = playlistRepository.findAllById(playlistsIds);
 
         List<Long> ownersIds = playlists.stream().map(Playlist::getOwnerId).toList();
         

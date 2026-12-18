@@ -27,6 +27,14 @@ public class Role {
     @Column(unique = true)
     private String id;
 
+    @ElementCollection(fetch = FetchType.LAZY)
+    @CollectionTable(
+        name = "users_roles",
+        joinColumns = @JoinColumn(name = "roles_id")
+    )
+    @Column(name = "user_id", nullable = false)
+    private Set<Long> userIds = new HashSet<>();
+
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
         name = "role_inheritance",

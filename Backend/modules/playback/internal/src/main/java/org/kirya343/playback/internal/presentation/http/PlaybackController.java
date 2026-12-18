@@ -155,7 +155,7 @@ public class PlaybackController {
             new RoomPlaybackDTO(
                 rooms.stream().filter(r -> r.id() == worker.getTarget().id()).findFirst().orElse(null), 
                 worker.getPresence().countAll(), 
-                AudioDTO.ofAudioFile(worker.getContext().getAudio())
+                AudioDTO.ofAudioFile(worker.getContext() != null ? worker.getContext().getAudio() : null)
             )).toList();
 
     }

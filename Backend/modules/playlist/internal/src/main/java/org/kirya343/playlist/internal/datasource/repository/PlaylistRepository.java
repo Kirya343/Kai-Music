@@ -24,8 +24,8 @@ public interface PlaylistRepository extends
     );
 
     @Query("SELECT p FROM PlaylistModel p WHERE p.id IN :playlistIds")
-    @EntityGraph(attributePaths = { "queue" })
-    List<PlaylistModel> findAllByIdWithId(
+    @EntityGraph(attributePaths = { "queue", "savedBy" })
+    List<PlaylistModel> findAllById(
         @Param("playlistIds") List<Long> playlistIds
     );
 

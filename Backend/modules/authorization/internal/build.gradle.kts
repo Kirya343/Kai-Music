@@ -4,6 +4,8 @@ dependencies {
     implementation(project(":infrastructure:security:api"))
     implementation(project(":modules:user:api"))
 
+    implementation(libs.bouncycastle)
+
     // Spring Data JPA
     compileOnly("org.springframework.data:spring-data-jpa")
     compileOnly("org.hibernate.orm:hibernate-core")

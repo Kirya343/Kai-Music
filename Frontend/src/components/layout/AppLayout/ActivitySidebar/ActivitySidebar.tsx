@@ -214,7 +214,7 @@ export const ActivitySidebar: React.FC<ActivitySidebarProps> = ({
                             onClick={() =>
                                 playback.room.code ? handleJoinRoom(playback.room.code) : setCollapsed(false)
                             }
-                            title={`${playback.room.title}: ${playback.audio.artist} — ${playback.audio.title}`}
+                            title={`${playback.room.title}: ${playback.audio ? ` ${playback.audio.artist} — ${playback.audio.title}` : ""}`}
                         >
                             <Artwork
                                 title={playback.room.title}
@@ -375,9 +375,11 @@ export const ActivitySidebar: React.FC<ActivitySidebarProps> = ({
                                                         </button>
                                                     )}
                                                 </div>
-                                                <span>
-                                                    {item.audio.artist} — {item.audio.title}
-                                                </span>
+                                                {item.audio && (
+                                                    <span>
+                                                        {item.audio.artist} — {item.audio.title}
+                                                    </span>
+                                                )}
                                             </div>
                                         </div>
                                     ))}
